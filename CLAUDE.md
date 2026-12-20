@@ -18,27 +18,42 @@ Cette devise est la raison d'être d'AWAN. Toute décision produit/design/code d
 
 Quand l'utilisateur demande de builder l'APK (toute formulation : "build AWAN", "fais le build", "lance le build", etc.) :
 
-1. **Régénérer le seed** avec `npx tsx scripts/generate-seed.ts` — `TODAY` est automatiquement le jour du build
-2. Merger la branche feature courante dans `main` (si des changements non encore intégrés existent)
-3. Pusher `main` vers le remote
-4. Exécuter `npx expo prebuild --platform android` (régénère le dossier natif `android/` à partir d'`app.json` — remplace `cap sync`)
-5. Informer l'utilisateur de lancer `cd android && ./gradlew assembleDebug` en local (Android SDK non disponible dans cet environnement)
+`main` est protégée : job CI `verifier` (workflow `Tests`) obligatoire, règles appliquées aussi aux admins, pas de force-push. On ne fusionne jamais en local pour pousser `main` : un commit de fusion non testé est refusé. `main` n'avance que par pull request dont la CI est verte, ou par avance rapide vers un commit déjà vert sur sa branche.
+
+1. **Sur la branche de la tâche** (jamais sur `main`), régénérer le seed avec `npx tsx scripts/generate-seed.ts` : `TODAY` est automatiquement le jour du build. Committer.
+2. Pousser la branche : `git push -u origin <branche>`.
+3. Attendre la CI `Tests` verte sur la branche (`gh pr checks` ou `gh run watch`). Rouge = on corrige sur la branche, on ne contourne pas.
+4. Ouvrir la pull request vers `main` (`gh pr create`), puis la fusionner une fois verte et validée par l'utilisateur (`gh pr merge --merge --delete-branch`).
+5. Revenir sur `main` à jour (`git checkout main && git pull --ff-only`), puis exécuter `npx expo prebuild --platform android` (régénère le dossier natif `android/` à partir d'`app.json`, remplace `cap sync`).
+6. Informer l'utilisateur de lancer `cd android && ./gradlew assembleDebug` en local (Android SDK non disponible dans cet environnement). Alternative : workflow manuel `Build APK` (`.github/workflows/build-apk.yml`, `gh workflow run build-apk.yml -f build_type=debug`).
 
 ```bash
+git checkout <branche>                          # branche du jalon ou de la tâche
 npx tsx scripts/generate-seed.ts                # seed calé sur aujourd'hui
 git add public/data/seed-demo.json && git commit -m "chore(seed): régénération au $(date +%Y-%m-%d)"
-git checkout main
-git merge <feature-branch> --no-edit
-git push https://waaprojets-creator:<PAT>@github.com/waaprojets-creator/awan-app.git main
+git push -u origin <branche>
+gh pr create --base main --head <branche> --fill   # si la PR n'existe pas encore
+gh pr checks <branche> --watch                     # CI `Tests` verte obligatoire
+gh pr merge <branche> --merge --delete-branch      # après validation de l'utilisateur
+git checkout main && git pull --ff-only
 npx expo prebuild --platform android
-# → Dire à l'user : cd android && ./gradlew assembleDebug
+# Puis dire à l'utilisateur : cd android && ./gradlew assembleDebug
 ```
+
+Jamais de jeton (PAT) dans une URL ou une commande : l'authentification passe par `gh auth` (déjà configuré).
 
 > Note : Stack **Expo bare** depuis le cutover du 2026-06-08 — Capacitor a disparu du projet (`cap add`/`cap sync` n'existent plus ; ne jamais les invoquer). Les dossiers `android/`/`ios/` sont gitignorés et entièrement régénérés à chaque `prebuild` depuis `app.json` (source de vérité de la config native : package, icônes, plugins). Alternative cloud : `eas build --platform android --profile preview` — nécessite `eas-cli` (absent de `package.json`) et un compte EAS configuré (`eas.json` absent du repo) ; non disponible tel quel dans cet environnement.
 
 ## Branche de développement
 
-Développer sur `claude/account-access-questions-dV31p` (ou toute branche désignée), merger dans `main` avant chaque build.
+Une branche par jalon ou par tâche, créée depuis `main` à jour (ex. `feat/j1-...`, `fix/...`, `chore/...`). Jamais de commit direct sur `main`.
+
+1. `git checkout main && git pull --ff-only && git checkout -b <type>/<sujet>`
+2. Committer sur la branche, la pousser (`git push -u origin <branche>`).
+3. CI `Tests` verte sur la branche (tsc + vitest, fuseau Europe/Zurich).
+4. Pull request vers `main` (`gh pr create`), fusion par `gh pr merge` uniquement après CI verte et validation de l'utilisateur. Seule autre voie admise : avance rapide de `main` vers un commit déjà vert.
+
+**Règle CI :** chaque règle du CLAUDE.md qui a un test (ou une vérification automatisable : types, tests unitaires, dérive du design system...) doit être exécutée par la CI à chaque push. Une règle testée localement mais absente de la CI est considérée comme non appliquée. Ajouter une telle règle = ajouter son exécution dans `.github/workflows/tests.yml` dans la même pull request.
 
 ## Vision systémique — Objectifs par ordre de priorité
 
@@ -76,4 +91,4 @@ Avec : $T_{\text{éveil}}$ (112h/sem) = $T_{\text{production}}$ + $T_{\text{fric
 4. Zéro valeur inline (couleurs, polices, espacements) — uniquement variables CSS (`var(--color-awan-*)`, `var(--font-*)`) et constantes SP.
 5. Avant d'écrire une règle Coach, lire le schéma Zod de sa source de signal — vérifier le nom exact du champ (ex: `p` ≠ `proteinG`, `f` ≠ `fatG`, `whtr` ≠ `waist_height_ratio`).
 6. Tests obligatoires pour : toute règle Coach, le générateur de routine, tout nouveau service. Le test doit couvrir trigger=true ET trigger=false.
-7. Capture d'écran requise pour tout changement UI avant merge du sprint.
+7. Capture d'écran requise pour tout changement UI avant merge du sprint. Le workflow `UI Screenshots` n'est pas fonctionnel sous Expo bare (lancement manuel seulement, détail en tête de `.github/workflows/ui-screenshots.yml`) : en attendant sa réparation, la capture se fait sur téléphone et est jointe à la pull request.
