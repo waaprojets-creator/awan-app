@@ -57,9 +57,9 @@ L'utilisateur ne voit aucune différence visuelle à l'issue de ce jalon.
 
 - [ ] Build Android signé fonctionnel sous Expo
 - [ ] Nutrition, Sport, Islam : zéro régression (données intactes, flux complets)
-- [ ] SQLite WAL activé (`PRAGMA journal_mode = WAL; PRAGMA synchronous = NORMAL;`)
-- [ ] `npx tsc --noEmit` → 0 erreurs
-- [ ] Temps d'écriture SQLite mesuré < 2ms (vs ~5ms actuel)
+- [x] SQLite WAL activé (`PRAGMA journal_mode = WAL; PRAGMA synchronous = NORMAL;`) — vérifié sur émulateur le 20.12.2026 (fichier `-wal`, mode lu « wal »)
+- [x] `npx tsc --noEmit` → 0 erreurs (imposé par la CI)
+- [x] Temps d'écriture SQLite mesuré < 2ms (vs ~5ms actuel) — écriture synchrone : médiane 0,34–0,46 ms, 95 % < 1 ms sur émulateur le 20.12.2026 ; non mesuré sur téléphone
 
 ---
 
@@ -386,7 +386,7 @@ expo-sqlite WAL (< 0.5ms)
 
 | Jalon | Durée | Dimension AWAN | Avancement | Fait | Manque | Déclencheur |
 |---|---|---|---|---|---|---|
-| J0 | 3 sem | Fondation | ⚠️ À valider | Expo bare, WAL activé (`SqliteStorage.ts`), `tsc` 0 erreur, CI Tests obligatoire | Validation sur téléphone (en cours), écriture SQLite < 2 ms non mesurée | Immédiat |
+| J0 | 3 sem | Fondation | ⚠️ À valider | Expo bare, WAL vérifié, `tsc` 0 erreur, CI Tests obligatoire, écriture synchrone < 1 ms (émulateur) | Build de release signé, parcours complets Nutrition/Sport/Islam non testés, mesure sur téléphone | Immédiat |
 | J1 | 2 sem | Architecture | ❌ ≈ 0 % | `buildSchedule()` existe (thread UI) | Worker, dirty flag Coach, RRULE (tags `'recurring'` encore utilisés). `ScheduleTaskV4` existe déjà sans `rrule` : le schéma RRULE sera une V5 | Après J0 |
 | J2 | 4 sem | Temporelle | ⚠️ ≈ 40 % | `timeFrameworkService.ts` (T_production, T_friction, T_slack, C_et, 4 semaines glissantes), onglet Analyse > Budget (jauge C_et, alerte < 70 %) | Store hebdo, persistance SQLite (recalcul à chaque affichage), T_somatique, donut, alerte T_friction > 15 h, `week.summarized`, alerte Coach. **Définition de C_et à trancher** : code = (production + slack) / éveil, plan = complétées / planifiées | Après J1 |
 | J3 | 5 sem | Planning | ⚠️ ≈ 35 % | Timeline unifiée (`modules/planning/timeline.ts`, `TimelineView`) : tâches planifiées, sport, repas, prières accomplies, sommeil, mensurations, journal ; `planning.optimized` émis | Eau, événements libres, blocs `locked`, notifications headless (`expo-task-manager` absent), swipe + haptique, `planning.optimized` → Coach | Après J2 |

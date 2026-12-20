@@ -7,6 +7,9 @@ export interface SqliteStorageConfig {
   encrypted?: boolean; // kept for API compat — unused with expo-sqlite
 }
 
+const UPSERT_SQL = 'INSERT OR REPLACE INTO kv (key, value) VALUES (?, ?)';
+const SIZE_CACHE_TTL_MS = 2000;
+
 export class SqliteStorage implements IStorage {
   private db: SQLiteDatabase | null = null;
   private readonly dbName: string;
@@ -46,31 +49,45 @@ export class SqliteStorage implements IStorage {
     return row ? parse(JSON.parse(row.value)) : null;
   }
 
+  // Écriture courante : API synchrone (JSI), sans aller-retour asynchrone.
+  // Mesuré sur émulateur : 0,41 ms médiane contre 1,8–3,7 ms en asynchrone
+  // (critère J0 « écriture < 2 ms »). Bloque le fil JS le temps de l'écriture,
+  // négligeable à l'unité ; les écritures en masse (import) passent par
+  // transaction() qui reste asynchrone pour ne pas figer l'interface.
   async set<T>(key: string, value: T): Promise<void> {
+    const json = JSON.stringify(value);
+    const current = this.getSizeBytesSync();
+    if (current + json.length > MAX_DB_BYTES) {
+      throw new DbFullError(current);
+    }
+    try {
+      this.handle.runSync(UPSERT_SQL, [key, json]);
+    } catch (err) {
+      throw this.mapWriteError(err, current);
+    }
+    this.bumpSizeCache(json.length);
+  }
+
+  private async writeAsync<T>(key: string, value: T): Promise<void> {
     const json = JSON.stringify(value);
     const current = await this.getSizeBytes();
     if (current + json.length > MAX_DB_BYTES) {
       throw new DbFullError(current);
     }
     try {
-      await this.handle.runAsync(
-        'INSERT OR REPLACE INTO kv (key, value) VALUES (?, ?)',
-        [key, json],
-      );
+      await this.handle.runAsync(UPSERT_SQL, [key, json]);
     } catch (err) {
-      const msg = String(err);
-      if (msg.includes('disk I/O error') || msg.includes('database or disk is full') || msg.includes('SQLITE_FULL')) {
-        throw new DbFullError(current);
-      }
-      throw err;
+      throw this.mapWriteError(err, current);
     }
-    // Majoration au lieu d'invalidation : invalider forçait deux PRAGMA (page_count,
-    // page_size) avant chaque écriture suivante (3 allers-retours au lieu d'un).
-    // Gain mesuré faible sur émulateur (~0,4 ms) : l'essentiel du coût est l'INSERT
-    // asynchrone lui-même (critère J0 < 2 ms non atteint, voir PR).
-    // La majoration surestime la taille (un REPLACE n'agrandit pas toujours la base) :
-    // sûr pour la limite MAX_DB_BYTES, et la valeur réelle est relue après le TTL.
     this.bumpSizeCache(json.length);
+  }
+
+  private mapWriteError(err: unknown, current: number): unknown {
+    const msg = String(err);
+    if (msg.includes('disk I/O error') || msg.includes('database or disk is full') || msg.includes('SQLITE_FULL')) {
+      return new DbFullError(current);
+    }
+    return err;
   }
 
   async getAll<T>(prefix: string, parse: ParseFn<T>): Promise<T[]> {
@@ -96,13 +113,27 @@ export class SqliteStorage implements IStorage {
     this.cachedSize = null;
   }
 
+  // Majoration au lieu d'invalidation après une écriture : évite de relire la
+  // taille (deux PRAGMA) avant chaque écriture suivante. Surestime la taille
+  // (un REPLACE n'agrandit pas toujours la base) : sûr pour MAX_DB_BYTES, et la
+  // valeur réelle est relue après le TTL.
   private bumpSizeCache(bytes: number): void {
     if (this.cachedSize !== null) this.cachedSize += bytes;
   }
 
+  private getSizeBytesSync(): number {
+    const now = Date.now();
+    if (this.cachedSize !== null && now - this.cachedSizeAt < SIZE_CACHE_TTL_MS) return this.cachedSize;
+    const pc = this.handle.getFirstSync<{ page_count: number }>('PRAGMA page_count')?.page_count ?? 0;
+    const ps = this.handle.getFirstSync<{ page_size: number }>('PRAGMA page_size')?.page_size ?? 0;
+    this.cachedSize = pc * ps;
+    this.cachedSizeAt = now;
+    return this.cachedSize;
+  }
+
   async getSizeBytes(): Promise<number> {
     const now = Date.now();
-    if (this.cachedSize !== null && now - this.cachedSizeAt < 2000) return this.cachedSize;
+    if (this.cachedSize !== null && now - this.cachedSizeAt < SIZE_CACHE_TTL_MS) return this.cachedSize;
     const pages = await this.handle.getFirstAsync<{ page_count: number }>('PRAGMA page_count');
     const pageSize = await this.handle.getFirstAsync<{ page_size: number }>('PRAGMA page_size');
     const pc = pages?.page_count ?? 0;
@@ -176,7 +207,7 @@ export class SqliteStorage implements IStorage {
     await this.handle.withTransactionAsync(async () => {
       const tx: ITransaction = {
         get: (k, p) => this.get(k, p),
-        set: (k, v) => this.set(k, v),
+        set: (k, v) => this.writeAsync(k, v),
         delete: (k) => this.delete(k),
       };
       result = await fn(tx);
