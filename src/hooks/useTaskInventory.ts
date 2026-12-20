@@ -5,6 +5,7 @@ import { getStorage } from '@/data/storage/storageService';
 import { Planner } from '@/modules/planning/api';
 import { HabitService } from '@/services/habitService';
 import { HabitOccurrenceService } from '@/services/habitOccurrenceService';
+import { TaskDoneService } from '@/services/taskDoneService';
 import { assembleInventory, type TaskListItem } from '@/modules/tasks/inventory';
 import { ds } from '@/utils/storage';
 
@@ -28,13 +29,14 @@ export function useTaskInventory() {
   const reload = useCallback(async () => {
     const storage = await getStorage();
     const planner = new Planner(storage);
-    const [tasks, habits, occ] = await Promise.all([
+    const [tasks, habits, occ, doneTasks] = await Promise.all([
       planner.getAllTasks(),
       HabitService.getDefinitions(),
       HabitOccurrenceService.getByDate(today),
+      TaskDoneService.getByDate(today),
     ]);
     const doneHabitIds = new Set(occ.map(o => o.habitId));
-    if (mounted.current) setItems(assembleInventory(tasks, habits, doneHabitIds));
+    if (mounted.current) setItems(assembleInventory(tasks, habits, doneHabitIds, doneTasks));
   }, [today]);
 
   useEffect(() => {

@@ -137,10 +137,10 @@ Implémenter le cœur de l'équation AWAN :
 
 ### Critères de sortie
 
-- [ ] Bilan hebdomadaire affiché avec données réelles (non mockées)
-- [ ] Alerte T_friction visible dans le Coach si seuil dépassé
-- [ ] C_et calculé et affiché pour la semaine courante
-- [ ] Données persistées en SQLite, non recalculées à chaque render
+- [x] Bilan hebdomadaire affiché avec données réelles (non mockées) — onglet Analyse > Temps > Ratio, vérifié sur émulateur le 20.12.2026 (le seed de démo n'a aucune tâche datée dans la semaine : 0/0)
+- [x] Alerte T_friction visible dans le Coach si seuil dépassé — bandeau système de CoachScreen (testé : seuil 15 h vrai/faux ; affichage non vu sur émulateur faute de friction dans le seed)
+- [x] C_et calculé et affiché pour la semaine courante — C_et = occurrences cochées / planifiées ; l'ancien indicateur devient « part hors friction »
+- [x] Données persistées en SQLite, non recalculées à chaque render — `time.week.{lundi}`, invalidé par événement (`weekly-time.test.ts`)
 
 ---
 
@@ -397,7 +397,7 @@ expo-sqlite WAL (< 0.5ms)
 |---|---|---|---|---|---|---|
 | J0 | 3 sem | Fondation | ⚠️ À valider | Expo bare, WAL vérifié, `tsc` 0 erreur, CI Tests obligatoire, écriture synchrone < 1 ms (émulateur) | Build de release signé, parcours complets Nutrition/Sport/Islam non testés, mesure sur téléphone | Immédiat |
 | J1 | 2 sem | Architecture | ✅ critères atteints (émulateur) | RRULE + `ScheduleTaskV5`, dirty flags Coach, placement optimisé (300 tâches < 8 ms), Coach ~0,85 s au lieu de ~28 s, correctif `crypto` Hermes | Mesures sur téléphone réel ; pas de Worker (écart justifié, note J1) | Après J0 |
-| J2 | 4 sem | Temporelle | ⚠️ ≈ 40 % | `timeFrameworkService.ts` (T_production, T_friction, T_slack, C_et, 4 semaines glissantes), onglet Analyse > Budget (jauge C_et, alerte < 70 %) | Store hebdo, persistance SQLite (recalcul à chaque affichage), T_somatique, donut, alerte T_friction > 15 h, `week.summarized`, alerte Coach. **Définition de C_et à trancher** : code = (production + slack) / éveil, plan = complétées / planifiées | Après J1 |
+| J2 | 4 sem | Temporelle | ✅ critères atteints (émulateur) | Bilans hebdo persistés (`time.week`), C_et = cochées/planifiées, part hors friction, coches d'occurrences RRULE, anneau 4 catégories, 4 semaines glissantes, alertes friction/C_et (Budget + Coach), `week.summarized` | Seed de démo sans tâches datées (bilan 0/0) ; T_somatique = sommeil + tâches somatiques (pas de durée réelle de séance/prière) | Après J1 |
 | J3 | 5 sem | Planning | ⚠️ ≈ 35 % | Timeline unifiée (`modules/planning/timeline.ts`, `TimelineView`) : tâches planifiées, sport, repas, prières accomplies, sommeil, mensurations, journal ; `planning.optimized` émis | Eau, événements libres, blocs `locked`, notifications headless (`expo-task-manager` absent), swipe + haptique, `planning.optimized` → Coach | Après J2 |
 | J4 | 5 sem | Coach systémique | ⚠️ ≈ 15 % | 26 règles dont 2 cross (`cross.sleep_workout`, `cross.underfueled_training`), forecast `cross.recovery_priority` | Les 4 règles systémiques du plan (allostatique, surcharge, dérive système, dérive axiologique), diagnostic synthétique en tête du Coach | Après J2+J3 |
 | J5 | 2 sem | Sommeil profond | ❌ ≈ 5 % | `SleepEntryV2` : durée, qualité 1-5, coucher, lever, `sleepScore` | Latence, réveils, profondeur, score de récupération sommeil, corrélation J+1, formulaire étendu | Après J0 |

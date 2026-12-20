@@ -13,6 +13,7 @@ import { Heading } from '../components/ui/Heading';
 import { getStorage } from '../data/storage/storageService';
 import { Planner } from '../modules/planning/api';
 import { HabitService } from '../services/habitService';
+import { TaskDoneService } from '../services/taskDoneService';
 import { useTaskInventory } from '../hooks/useTaskInventory';
 import { applyFilters, collectFacets, EMPTY_FILTERS, type TaskFilters, type TaskListItem } from '../modules/tasks/inventory';
 import { TaskCreateModal } from '../components/tasks/TaskCreateModal';
@@ -37,7 +38,9 @@ export default function TasksScreen() {
     if (it.source === 'task') {
       const planner = new Planner(await getStorage());
       const t = await planner.getTask(it.refId);
-      if (t) await planner.saveTask({ ...t, status: t.status === 'done' ? 'active' : 'done' });
+      // Récurrente : on coche l'occurrence du jour ; « done » terminerait la série.
+      if (t?.rrule) await TaskDoneService.toggle(today, t.id);
+      else if (t) await planner.saveTask({ ...t, status: t.status === 'done' ? 'active' : 'done' });
     } else {
       await HabitService.toggle(today, it.refId, it.title);
     }
