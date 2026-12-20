@@ -1,5 +1,6 @@
 import { utcDateString } from '@/utils/date';
 import type { CoachContext } from '../types';
+import { loadSource } from '../engine/analyzer';
 import type { ForecastGenerator } from './types';
 import type { ForecastLatest } from '@/data/schemas/coach/forecast';
 import { uuid } from '@/utils/id';
@@ -34,14 +35,10 @@ export const sportDeloadPredicted: ForecastGenerator = {
 
   async generate(ctx: CoachContext): Promise<ForecastLatest[]> {
     const dates = new Set(rangeBack(ctx.date, 21));
-    const parse = ctx.resolveSource('sport.workoutLog');
-    const keys = await ctx.storage.list('sport.workoutLog');
+    const keys = await loadSource('sport.workoutLog', ctx);
     const sessions: SessionRecord[] = [];
 
-    for (const key of keys) {
-      const raw = await ctx.storage.get(key, parse);
-      if (raw === null) continue;
-      const rec = raw as Record<string, unknown>;
+    for (const rec of keys) {
       const date = typeof rec['date'] === 'string' ? rec['date'] : null;
       if (date === null || !dates.has(date)) continue;
       const rpe = typeof rec['sessionRPE'] === 'number' ? rec['sessionRPE'] : undefined;

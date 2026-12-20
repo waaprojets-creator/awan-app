@@ -1,5 +1,6 @@
 import { utcDateString } from '@/utils/date';
 import type { CoachContext } from '../types';
+import { loadSource } from '../engine/analyzer';
 import type { ForecastGenerator } from './types';
 import type { ForecastLatest } from '@/data/schemas/coach/forecast';
 import { rangeBack } from '../engine/dateRange';
@@ -34,15 +35,11 @@ export const sportNextPlannedSession: ForecastGenerator = {
 
   async generate(ctx: CoachContext): Promise<ForecastLatest[]> {
     // ── 1. Read routine assignedDays ─────────────────────────────────────────
-    const routineParse = ctx.resolveSource('sport.routine');
-    const routineKeys = await ctx.storage.list('sport.routine');
+    const routineKeys = await loadSource('sport.routine', ctx);
     const assignedDows = new Set<number>(); // day-of-week numbers 0-6
     const routineNames: string[] = [];
 
-    for (const key of routineKeys) {
-      const raw = await ctx.storage.get(key, routineParse);
-      if (raw === null) continue;
-      const rec = raw as Record<string, unknown>;
+    for (const rec of routineKeys) {
       const days = rec['assignedDays'];
       if (Array.isArray(days)) {
         for (const d of days) {
@@ -70,14 +67,10 @@ export const sportNextPlannedSession: ForecastGenerator = {
     if (targetDate === null) {
       // ── 3. Frequency fallback: infer average gap from recent sessions ────
       const sessionDates = new Set(rangeBack(ctx.date, 28));
-      const workoutParse = ctx.resolveSource('sport.workoutLog');
-      const workoutKeys = await ctx.storage.list('sport.workoutLog');
+      const workoutKeys = await loadSource('sport.workoutLog', ctx);
       const recentDates: string[] = [];
 
-      for (const key of workoutKeys) {
-        const raw = await ctx.storage.get(key, workoutParse);
-        if (raw === null) continue;
-        const rec = raw as Record<string, unknown>;
+      for (const rec of workoutKeys) {
         const date = typeof rec['date'] === 'string' ? rec['date'] : null;
         if (date !== null && sessionDates.has(date)) recentDates.push(date);
       }

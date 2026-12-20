@@ -1,5 +1,6 @@
 import { utcDateString } from '@/utils/date';
 import type { CoachContext } from '../types';
+import { loadSource } from '../engine/analyzer';
 import type { ForecastGenerator } from './types';
 import type { ForecastLatest } from '@/data/schemas/coach/forecast';
 import { rangeBack } from '../engine/dateRange';
@@ -35,15 +36,11 @@ export const nutritionRefeedWindow: ForecastGenerator = {
 
   async generate(ctx: CoachContext): Promise<ForecastLatest[]> {
     const dates = new Set(rangeBack(ctx.date, WINDOW_DAYS));
-    const parse = ctx.resolveSource('nutrition.meal');
-    const keys = await ctx.storage.list('nutrition.meal');
+    const keys = await loadSource('nutrition.meal', ctx);
 
     // Aggregate daily kcal totals
     const dailyKcal = new Map<string, number>();
-    for (const key of keys) {
-      const raw = await ctx.storage.get(key, parse);
-      if (raw === null) continue;
-      const rec = raw as Record<string, unknown>;
+    for (const rec of keys) {
       const date = typeof rec['date'] === 'string' ? rec['date'] : null;
       if (date === null || !dates.has(date)) continue;
       const kcal = typeof rec['kcal'] === 'number' ? rec['kcal'] : 0;

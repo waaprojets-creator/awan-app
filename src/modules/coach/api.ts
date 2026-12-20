@@ -12,7 +12,7 @@ import { migrateCoachDirty, type CoachDirtyLatest } from '@/data/schemas/coach/d
 import { runEngine } from './engine';
 import { loadDefaultRules } from './rulesLoader';
 import { loadDefaultForecastGenerators, type ForecastGenerator } from './forecasts';
-import type { CoachContext, SourceResolver } from './types';
+import type { CoachContext, SourceCache, SourceResolver } from './types';
 
 export interface CoachOptions {
   storage: IStorage;
@@ -67,7 +67,7 @@ export class Coach {
   async run(
     domain: Domain,
     date: string,
-    sourceCache = new Map<string, Record<string, unknown>[]>(),
+    sourceCache = new Map() as SourceCache,
   ): Promise<AssessmentLatest> {
     const ctx: CoachContext = {
       storage: this.storage,
@@ -82,7 +82,7 @@ export class Coach {
   }
 
   async runAll(date: string): Promise<AssessmentLatest[]> {
-    const sourceCache = new Map<string, Record<string, unknown>[]>();
+    const sourceCache = new Map() as SourceCache;
     const out: AssessmentLatest[] = [];
     for (const d of ALL_DOMAINS) {
       out.push(await this.run(d, date, sourceCache));
@@ -125,7 +125,7 @@ export class Coach {
   async runDirty(date: string): Promise<Domain[]> {
     const domains = await this.dirtyDomains(date);
     if (domains.length === 0) return [];
-    const sourceCache = new Map<string, Record<string, unknown>[]>();
+    const sourceCache = new Map() as SourceCache;
     for (const d of domains) await this.run(d, date, sourceCache);
     await this.storage.delete(dirtyKey(date));
     return domains;

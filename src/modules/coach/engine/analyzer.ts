@@ -79,15 +79,25 @@ export async function analyzeSignal(signal: Signal, ctx: CoachContext): Promise<
   }
 }
 
-async function loadSource(
+/**
+ * Charge une source en une requête (getAll) et la mémorise pour toute la passe.
+ * Le cache garde la lecture en cours (Promise), pas seulement son résultat : les
+ * règles sont évaluées en parallèle (scoreRules → Promise.all) et, sans cela,
+ * chacune relançait sa propre lecture complète (11 lectures de sport.session
+ * pour une passe sport, J1). Partagé avec les prévisions, qui lisaient
+ * auparavant chaque fiche par un get() distinct (930 requêtes pour les repas).
+ */
+export function loadSource(
   source: string,
   ctx: CoachContext,
 ): Promise<Record<string, unknown>[]> {
-  if (ctx.sourceCache.has(source)) return ctx.sourceCache.get(source)!;
+  const hit = ctx.sourceCache.get(source);
+  if (hit) return hit;
   const parse = ctx.resolveSource(source);
-  const records = await ctx.storage.getAll(source, (raw) => parse(raw) as Record<string, unknown>);
-  ctx.sourceCache.set(source, records);
-  return records;
+  const pending = ctx.storage.getAll(source, (raw) => parse(raw) as Record<string, unknown>);
+  ctx.sourceCache.set(source, pending);
+  pending.catch(() => { ctx.sourceCache.delete(source); });
+  return pending;
 }
 
 function requireField(s: Signal): string {
