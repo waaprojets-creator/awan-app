@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { View, Text, TextInput as RNTextInput, ScrollView, StyleSheet } from 'react-native';
 
 const TextInput = RNTextInput as React.ComponentType<any>;
@@ -15,7 +15,10 @@ import { TokenIcon, MODULE_ICON_KEY } from '../constants/tokenIcons';
 import { L } from '../constants/labels';
 import { useTheme } from '../hooks/useTheme';
 import { Fs, Fw, Ls, Sp, Clr, T } from '../theme/tokens';
-import { FontMono } from '../constants/typography';
+import { FontMono, FontSans } from '../constants/typography';
+import { ConativeService } from '../services/conativeService';
+import { DEPLETION_ITEMS, type DepletionKey } from '../modules/conative/conative';
+import type { DepletionCheckinLatest } from '../data/schemas/conative/depletionCheckin';
 
 const MODULE_LABELS: Record<string, string> = {
   nutrition:   (L as any).modules.nutrition?.name ?? 'NUTRITION',
@@ -39,6 +42,25 @@ export default function JournalScreen() {
   const [activeModule, setActiveModule] = useState<ModuleType>('nutrition');
   const [isFilterOpen, setIsFilterOpen] = useState(false);
   const [moodValue, setMoodValue] = useState(3);
+  // Relevé de fatigue décisionnelle (J8), un par jour.
+  const [depletion, setDepletion] = useState<Partial<Record<DepletionKey, number>>>({});
+  const [checkin, setCheckin] = useState<DepletionCheckinLatest | null>(null);
+  useEffect(() => {
+    let active = true;
+    setDepletion({});
+    ConativeService.getCheckin(selectedDate)
+      .then((c) => { if (active) setCheckin(c); })
+      .catch((err) => console.error('[Journal] checkin load failed:', err));
+    return () => { active = false; };
+  }, [selectedDate]);
+  const depletionComplete = DEPLETION_ITEMS.every((i) => depletion[i.key] !== undefined);
+  const saveCheckin = async () => {
+    if (!depletionComplete) return;
+    const answers = depletion as Record<DepletionKey, number>;
+    const [y, m, d] = selectedDate.split('-').map(Number);
+    const at = selectedDate === today ? new Date() : new Date(y ?? 1970, (m ?? 1) - 1, d ?? 1, 21);
+    setCheckin(await ConativeService.saveCheckin(answers, at));
+  };
 
   const entries = getEntriesByDate(selectedDate);
   const journalStore = useJournalStore(selectedDate);
@@ -139,6 +161,40 @@ export default function JournalScreen() {
                     </View>
                   </Touch>
                 ))}
+              </View>
+
+              {/* Fatigue décisionnelle (J8) */}
+              <View style={{ gap: Sp[2], marginBottom: Sp[3] }}>
+                <Text style={[T.label, { color: theme.mute }]}>
+                  {checkin ? `FATIGUE DÉCISIONNELLE · ${checkin.score}/100 · RELEVÉ FAIT` : 'FATIGUE DÉCISIONNELLE · 1 = PAS DU TOUT, 5 = TOUT À FAIT'}
+                </Text>
+                {!checkin && DEPLETION_ITEMS.map((item) => (
+                  <View key={item.key} style={{ gap: Sp[1] }}>
+                    <Text style={{ fontFamily: FontSans, fontSize: Fs.sm, color: theme.text }}>{item.label}</Text>
+                    <View style={styles.moodRow}>
+                      {([1, 2, 3, 4, 5] as const).map((v) => (
+                        <Touch
+                          key={v}
+                          onPress={() => setDepletion((p) => ({ ...p, [item.key]: v }))}
+                          style={[
+                            styles.moodBtn,
+                            depletion[item.key] === v
+                              ? { backgroundColor: theme.selected, borderColor: theme.selected }
+                              : { backgroundColor: Clr.white5, borderColor: Clr.white10 },
+                          ]}
+                        >
+                          <Text style={[styles.moodBtnText, { color: depletion[item.key] === v ? theme.bg : theme.mute }]}>{v}</Text>
+                        </Touch>
+                      ))}
+                    </View>
+                  </View>
+                ))}
+                {!checkin && (
+                  <Touch onPress={() => void saveCheckin()} disabled={!depletionComplete}
+                    style={{ paddingVertical: Sp[3], alignItems: 'center', borderWidth: 1, borderColor: depletionComplete ? theme.selected : Clr.white10, opacity: depletionComplete ? 1 : 0.5 }}>
+                    <Text style={[styles.moodBtnText, { color: depletionComplete ? theme.selected : theme.mute }]}>ENREGISTRER LE RELEVÉ</Text>
+                  </Touch>
+                )}
               </View>
 
               {/* Mood selector */}

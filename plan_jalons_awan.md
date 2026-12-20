@@ -342,7 +342,7 @@ Mesurer l'écart entre vouloir et faire. Ajouter le suivi visuel corporel.
 
 ### Critères de sortie
 
-- [ ] C_et par domaine visible dans le Coach
+- [x] C_et par domaine visible dans le Coach — carte VOULOIR / FAIRE (28 j) avec latence à l'effort et fatigue décisionnelle ; vue sur émulateur le 20.12.2026 (vide : pas de tâches dans la démo)
 - [ ] Photos capturées et affichées en timeline locale
 - [ ] Zéro photo quitte l'appareil (audit réseau vérifié)
 
@@ -403,7 +403,7 @@ expo-sqlite WAL (< 0.5ms)
 | J5 | 2 sem | Sommeil profond | ✅ critères atteints (partiellement vus sur émulateur) | SleepEntry V3 (latence, réveils, profondeur, recoveryScore sourcé NSF 2017), saisie étendue, récupération dans le résumé du jour, corrélation nuit → lendemain (tonnage, C_et) | Corrélation non vue à l'écran ; le Coach ne lit pas encore recoveryScore ; seuils NSF repris du communiqué (texte intégral non relu) | Après J0 |
 | J6 | 3 sem | Économétrique | ✅ critères atteints (partiellement vus sur émulateur) | Profil financier local, VHN (production cochée), runway, coût de délégation par tâche, badge « À déléguer », écran Économie, exclusion de la sauvegarde + audit CI | Badge et calcul avec profil non vus à l'écran ; profil financier perdu à la restauration d'une sauvegarde (voulu) ; coût saisissable à la création seulement | Après J2 |
 | J7 | 3 sem | Cognitive | ✅ critères atteints (partiellement vus sur émulateur) | Bouton Deep Work (Planifier), durée minimale réglable, blocs prioritaires et verrouillés, ratio réel/nominal dans le bilan (V2), N-Back 2-back derrière un réglage | N-Back non corrélé à la journée (score seulement stocké) ; ratio et partie N-Back non vus à l'écran | Après J3 |
-| J8 | 4 sem | Conative + Photos | ❌ ≈ 2 % | Événement `photo.captured` déclaré seulement | C_et par domaine, latence à l'effort, questionnaire ego depletion, `expo-camera`, stockage chiffré, timeline photos | Après J2 |
+| J8 | 4 sem | Conative + Anthropométrie visuelle | 🟡 conatif fait, photos à faire | C_et par domaine, latence à l'effort (création → complétion), relevé de fatigue décisionnelle 3 items (Journal) | Photos : `expo-camera` absent → recompilation du dev build nécessaire (accord requis) ; chiffrement à choisir | Après J2 |
 | J9 | 3-4 mois | Core natif | N/A | N/A | N/A | Si profiler l'exige |
 
 Les pourcentages sont une estimation grossière de la part des livrables présents, pas une mesure.
