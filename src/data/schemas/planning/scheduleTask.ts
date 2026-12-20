@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { IdSchema } from '../common/id';
 import { DateStringSchema, TimestampSchema } from '../common/date';
 import { createMigrator } from '../../migrations/runner';
+import { isValidRRule } from '@/utils/rrule';
 
 // ─── V1 (legacy) ─────────────────────────────────────────────────────────────
 
@@ -76,21 +77,32 @@ export const ScheduleTaskV4Schema = z.object({
   timeCategory: TimeCategorySchema,
 });
 
+// ─── V5 — récurrence RFC 5545 (J1) ───────────────────────────────────────────
+// `rrule` : une ligne RRULE sans DTSTART (ex. "FREQ=WEEKLY;BYDAY=MO,WE,FR"),
+// la série démarre à `scheduledDate` (ou `date` à défaut). null = tâche ponctuelle.
+
+export const ScheduleTaskV5Schema = ScheduleTaskV4Schema.extend({
+  v: z.literal(5),
+  rrule: z.string().refine(isValidRRule, 'RRULE invalide (RFC 5545, une ligne, sans DTSTART)').nullable(),
+});
+
 export type ScheduleTaskV1 = z.infer<typeof ScheduleTaskV1Schema>;
 export type ScheduleTaskV2 = z.infer<typeof ScheduleTaskV2Schema>;
 export type ScheduleTaskV3 = z.infer<typeof ScheduleTaskV3Schema>;
 export type ScheduleTaskV4 = z.infer<typeof ScheduleTaskV4Schema>;
+export type ScheduleTaskV5 = z.infer<typeof ScheduleTaskV5Schema>;
 
 export const ScheduleTaskSchema = z.discriminatedUnion('v', [
   ScheduleTaskV1Schema,
   ScheduleTaskV2Schema,
   ScheduleTaskV3Schema,
   ScheduleTaskV4Schema,
+  ScheduleTaskV5Schema,
 ]);
 export type ScheduleTask = z.infer<typeof ScheduleTaskSchema>;
 
-export const SCHEDULE_TASK_LATEST_VERSION = 4;
-export type ScheduleTaskLatest = ScheduleTaskV4;
+export const SCHEDULE_TASK_LATEST_VERSION = 5;
+export type ScheduleTaskLatest = ScheduleTaskV5;
 
 function fixedMinToHHMM(min: number): string {
   const h = Math.floor(min / 60).toString().padStart(2, '0');
@@ -123,6 +135,7 @@ export const migrateScheduleTask = createMigrator<ScheduleTask, ScheduleTaskLate
         timeCategory: old.timeCategory,
       };
     },
+    4: (old: ScheduleTaskV4): ScheduleTaskV5 => ({ ...old, v: 5, rrule: null }),
   },
   SCHEDULE_TASK_LATEST_VERSION,
 );

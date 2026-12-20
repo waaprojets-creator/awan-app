@@ -41,7 +41,16 @@ export interface UseCoachResult {
   getAssessment: (date: string, domain: Domain) => Promise<AssessmentLatest | null>;
 }
 
-export function useCoach(date?: string): UseCoachResult {
+export interface UseCoachOptions {
+  /**
+   * Recalcule les domaines marqués « à recalculer » à l'ouverture (dirty flags, J1).
+   * Réservé à l'écran Coach : les autres écrans lisent les évaluations stockées
+   * sans jamais lancer les règles.
+   */
+  runDirty?: boolean;
+}
+
+export function useCoach(date?: string, opts: UseCoachOptions = {}): UseCoachResult {
   const coachRef = useRef<Coach | null>(null);
   const [, forceUpdate] = useState(0);
   const [assessments, setAssessments] = useState<AssessmentLatest[]>([]);
@@ -83,6 +92,23 @@ export function useCoach(date?: string): UseCoachResult {
     return () => { off(); };
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [today, refresh, coachRef.current]);
+
+  const runDirty = opts.runDirty === true;
+  useEffect(() => {
+    const coach = coachRef.current;
+    if (!runDirty || !coach) return;
+    let cancelled = false;
+    setLoading(true);
+    coach.runDirty(today)
+      .then(async (ran) => { if (!cancelled && ran.length > 0) await refresh(today); })
+      .catch((err) => {
+        console.error('[Coach] runDirty failed:', err);
+        if (!cancelled) setError(err instanceof Error ? err.message : String(err));
+      })
+      .finally(() => { if (!cancelled) setLoading(false); });
+    return () => { cancelled = true; };
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [runDirty, today, refresh, coachRef.current]);
 
   const runAll = useCallback(async (d: string) => {
     const coach = coachRef.current;

@@ -422,7 +422,7 @@ export default function PlanningScreen() {
       if (!aiTitle.trim() || isNaN(dur) || dur < 5) return;
       const today = dsDate(new Date());
       await planner.saveTask({
-        v: 4,
+        v: 5,
         id: dateId(today),
         date: today,
         scheduledDate: today,
@@ -434,6 +434,7 @@ export default function PlanningScreen() {
         dependsOn: [],
         status: 'active',
         timeCategory: aiTimeCategory,
+        rrule: null,
       });
       setAiTitle('');
       setAiDuration('30');

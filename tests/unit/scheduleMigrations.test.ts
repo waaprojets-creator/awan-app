@@ -51,12 +51,12 @@ function makeV3(overrides: Partial<ScheduleTaskV3> = {}): ScheduleTaskV3 {
   };
 }
 
-// ─── V1 → V4 ─────────────────────────────────────────────────────────────────
+// ─── V1 → V5 ─────────────────────────────────────────────────────────────────
 
-describe('ScheduleTask V1 → V4', () => {
-  it('migrates to V4 and strips energyLevel', () => {
+describe('ScheduleTask V1 → V5', () => {
+  it('migrates to V5 and strips energyLevel', () => {
     const result = migrateScheduleTask(makeV1());
-    expect(result.v).toBe(4);
+    expect(result.v).toBe(5);
     expect('energyLevel' in result).toBe(false);
   });
 
@@ -84,11 +84,11 @@ describe('ScheduleTask V1 → V4', () => {
   });
 });
 
-// ─── V2 → V4 ─────────────────────────────────────────────────────────────────
+// ─── V2 → V5 ─────────────────────────────────────────────────────────────────
 
-describe('ScheduleTask V2 → V4', () => {
-  it('migrates to V4', () => {
-    expect(migrateScheduleTask(makeV2()).v).toBe(4);
+describe('ScheduleTask V2 → V5', () => {
+  it('migrates to V5', () => {
+    expect(migrateScheduleTask(makeV2()).v).toBe(5);
   });
 
   it('sets timeCategory to null', () => {
@@ -103,12 +103,12 @@ describe('ScheduleTask V2 → V4', () => {
   });
 });
 
-// ─── V3 → V4 ─────────────────────────────────────────────────────────────────
+// ─── V3 → V5 ─────────────────────────────────────────────────────────────────
 
-describe('ScheduleTask V3 → V4', () => {
+describe('ScheduleTask V3 → V5', () => {
   it('preserves timeCategory=production', () => {
     const result = migrateScheduleTask(makeV3({ timeCategory: 'production' }));
-    expect(result.v).toBe(4);
+    expect(result.v).toBe(5);
     expect(result.timeCategory).toBe('production');
   });
 

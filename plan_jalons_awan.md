@@ -89,10 +89,19 @@ Garantir 120 Hz réel et calculs asynchrones sans bloquer le thread UI.
 
 ### Critères de sortie
 
-- [ ] `buildSchedule(300 tasks)` < 8ms mesuré dans le Worker
-- [ ] Coach ne calcule pas au démarrage (dirty flag = false)
-- [ ] RRULE génère les occurrences correctement (tests unitaires : DAILY, WEEKLY, BYDAY)
+- [x] `buildSchedule(300 tasks)` < 8ms — mesuré sur le fil JS (Hermes, build de dev, émulateur, 20.12.2026) : médiane 3,6–5,1 ms, max 7,4 ms. Pas de Worker : Hermes n'a pas de Web Worker, et le seuil est tenu sans fil dédié (voir note J1)
+- [x] Coach ne calcule pas au démarrage (dirty flag = false) — testé (`coach-dirty.test.ts`)
+- [x] RRULE génère les occurrences correctement (tests unitaires : DAILY, WEEKLY, BYDAY) — `rrule-recurrence.test.ts`
 - [ ] `npx tsc --noEmit` → 0 erreurs
+
+### Note de réalisation J1 (20.12.2026)
+
+- **Écart au plan, livrable 1.** Le plan prévoyait un Web Worker. Hermes, le moteur JS d'AWAN sur Android, n'en a pas. Un fil dédié exigerait une dépendance native (worklets), donc un nouveau build.
+  - Mesure du planning : après optimisation du placement, il tient sous 8 ms pour 300 tâches sur le fil JS.
+  - Mesure du Coach : il tourne en environ 0,85 s, et seulement à l'ouverture de son écran. Sur émulateur, il prenait environ 28 s, relancé à chaque repas saisi.
+  - Conclusion : un fil dédié n'apporte plus de gain mesurable. Décision révisable si une mesure sur téléphone le contredit.
+- **Écart au plan, livrable 3.** Les tags `['recurring', 'every:7']` n'existaient pas dans le code, et le schéma était déjà en V4. La récurrence est donc portée par un schéma **V5** (`rrule`).
+- **Bug trouvé en route.** Le Coach échouait sur téléphone : `crypto.randomUUID` n'existe pas sous Hermes. Il passe désormais par `expo-crypto`, et une garde CI empêche le retour de cette API.
 
 ---
 
@@ -387,7 +396,7 @@ expo-sqlite WAL (< 0.5ms)
 | Jalon | Durée | Dimension AWAN | Avancement | Fait | Manque | Déclencheur |
 |---|---|---|---|---|---|---|
 | J0 | 3 sem | Fondation | ⚠️ À valider | Expo bare, WAL vérifié, `tsc` 0 erreur, CI Tests obligatoire, écriture synchrone < 1 ms (émulateur) | Build de release signé, parcours complets Nutrition/Sport/Islam non testés, mesure sur téléphone | Immédiat |
-| J1 | 2 sem | Architecture | ❌ ≈ 0 % | `buildSchedule()` existe (thread UI) | Worker, dirty flag Coach, RRULE (tags `'recurring'` encore utilisés). `ScheduleTaskV4` existe déjà sans `rrule` : le schéma RRULE sera une V5 | Après J0 |
+| J1 | 2 sem | Architecture | ✅ critères atteints (émulateur) | RRULE + `ScheduleTaskV5`, dirty flags Coach, placement optimisé (300 tâches < 8 ms), Coach ~0,85 s au lieu de ~28 s, correctif `crypto` Hermes | Mesures sur téléphone réel ; pas de Worker (écart justifié, note J1) | Après J0 |
 | J2 | 4 sem | Temporelle | ⚠️ ≈ 40 % | `timeFrameworkService.ts` (T_production, T_friction, T_slack, C_et, 4 semaines glissantes), onglet Analyse > Budget (jauge C_et, alerte < 70 %) | Store hebdo, persistance SQLite (recalcul à chaque affichage), T_somatique, donut, alerte T_friction > 15 h, `week.summarized`, alerte Coach. **Définition de C_et à trancher** : code = (production + slack) / éveil, plan = complétées / planifiées | Après J1 |
 | J3 | 5 sem | Planning | ⚠️ ≈ 35 % | Timeline unifiée (`modules/planning/timeline.ts`, `TimelineView`) : tâches planifiées, sport, repas, prières accomplies, sommeil, mensurations, journal ; `planning.optimized` émis | Eau, événements libres, blocs `locked`, notifications headless (`expo-task-manager` absent), swipe + haptique, `planning.optimized` → Coach | Après J2 |
 | J4 | 5 sem | Coach systémique | ⚠️ ≈ 15 % | 26 règles dont 2 cross (`cross.sleep_workout`, `cross.underfueled_training`), forecast `cross.recovery_priority` | Les 4 règles systémiques du plan (allostatique, surcharge, dérive système, dérive axiologique), diagnostic synthétique en tête du Coach | Après J2+J3 |

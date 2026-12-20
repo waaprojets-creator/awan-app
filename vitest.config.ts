@@ -14,6 +14,7 @@ export default defineConfig({
       'react-native-reanimated': path.resolve(__dirname, 'node_modules/react-native-reanimated/mock.js'),
       'react-native-gesture-handler': path.resolve(__dirname, 'src/__mocks__/react-native-gesture-handler.ts'),
       'expo-status-bar': path.resolve(__dirname, 'src/__mocks__/expo-status-bar.ts'),
+      'expo-crypto': path.resolve(__dirname, 'src/__mocks__/expo-crypto.ts'),
     },
   },
 });

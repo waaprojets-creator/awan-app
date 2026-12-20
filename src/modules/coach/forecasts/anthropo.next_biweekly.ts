@@ -1,5 +1,6 @@
 import { utcDateString } from '@/utils/date';
 import type { CoachContext } from '../types';
+import { loadSource } from '../engine/analyzer';
 import type { ForecastGenerator } from './types';
 import type { ForecastLatest } from '@/data/schemas/coach/forecast';
 
@@ -23,13 +24,9 @@ export const anthropoNextBiweekly: ForecastGenerator = {
   kind: 'measurement_due',
 
   async generate(ctx: CoachContext): Promise<ForecastLatest[]> {
-    const parse = ctx.resolveSource('anthropo.measurement');
-    const keys = await ctx.storage.list('anthropo.measurement');
+    const keys = await loadSource('anthropo.measurement', ctx);
     const dates: string[] = [];
-    for (const key of keys) {
-      const raw = await ctx.storage.get(key, parse);
-      if (raw === null) continue;
-      const rec = raw as Record<string, unknown>;
+    for (const rec of keys) {
       if (typeof rec['date'] === 'string') dates.push(rec['date']);
     }
 

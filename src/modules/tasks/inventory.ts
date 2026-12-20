@@ -34,7 +34,7 @@ export function taskToItem(t: ScheduleTaskLatest): TaskListItem {
     source: 'task',
     refId: t.id,
     title: t.title,
-    recurring: false,
+    recurring: t.rrule !== null,
     priority: t.priority,
     domain: t.domain || null,
     tags: t.tags ?? [],

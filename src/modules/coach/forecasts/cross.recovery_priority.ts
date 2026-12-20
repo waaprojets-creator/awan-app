@@ -1,5 +1,6 @@
 import { utcDateString } from '@/utils/date';
 import type { CoachContext } from '../types';
+import { loadSource } from '../engine/analyzer';
 import type { ForecastGenerator } from './types';
 import type { ForecastLatest } from '@/data/schemas/coach/forecast';
 import { rangeBack } from '../engine/dateRange';
@@ -39,14 +40,10 @@ export const crossRecoveryPriority: ForecastGenerator = {
   async generate(ctx: CoachContext): Promise<ForecastLatest[]> {
     // ── 1. Read recent sleep entries ─────────────────────────────────────────
     const sleepDates = new Set(rangeBack(ctx.date, SLEEP_WINDOW_DAYS));
-    const sleepParse = ctx.resolveSource('sleep.entry');
-    const sleepKeys = await ctx.storage.list('sleep.entry');
+    const sleepKeys = await loadSource('sleep.entry', ctx);
     const sleepHours: number[] = [];
 
-    for (const key of sleepKeys) {
-      const raw = await ctx.storage.get(key, sleepParse);
-      if (raw === null) continue;
-      const rec = raw as Record<string, unknown>;
+    for (const rec of sleepKeys) {
       const date = typeof rec['date'] === 'string' ? rec['date'] : null;
       if (date === null || !sleepDates.has(date)) continue;
       const durationH = typeof rec['durationH'] === 'number' ? rec['durationH'] : null;
@@ -68,12 +65,8 @@ export const crossRecoveryPriority: ForecastGenerator = {
     let sessionTomorrow = false;
 
     // Check routine assignedDays
-    const routineParse = ctx.resolveSource('sport.routine');
-    const routineKeys = await ctx.storage.list('sport.routine');
-    for (const key of routineKeys) {
-      const raw = await ctx.storage.get(key, routineParse);
-      if (raw === null) continue;
-      const rec = raw as Record<string, unknown>;
+    const routineKeys = await loadSource('sport.routine', ctx);
+    for (const rec of routineKeys) {
       const assignedDays = rec['assignedDays'];
       if (Array.isArray(assignedDays) && assignedDays.includes(tomorrowDow)) {
         sessionTomorrow = true;
@@ -84,13 +77,9 @@ export const crossRecoveryPriority: ForecastGenerator = {
     // Fallback: check frequency from recent workout logs
     if (!sessionTomorrow) {
       const workoutDates = new Set(rangeBack(ctx.date, 7));
-      const workoutParse = ctx.resolveSource('sport.workoutLog');
-      const workoutKeys = await ctx.storage.list('sport.workoutLog');
+      const workoutKeys = await loadSource('sport.workoutLog', ctx);
       let recentCount = 0;
-      for (const key of workoutKeys) {
-        const raw = await ctx.storage.get(key, workoutParse);
-        if (raw === null) continue;
-        const rec = raw as Record<string, unknown>;
+      for (const rec of workoutKeys) {
         const date = typeof rec['date'] === 'string' ? rec['date'] : null;
         if (date !== null && workoutDates.has(date)) recentCount++;
       }

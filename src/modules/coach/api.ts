@@ -7,11 +7,12 @@ import {
   migrateAssessment,
 } from '@/data/schemas/coach/assessment';
 import type { Domain, RuleLatest } from '@/data/schemas/coach/rule';
+import { migrateCoachDirty, type CoachDirtyLatest } from '@/data/schemas/coach/dirty';
 
 import { runEngine } from './engine';
 import { loadDefaultRules } from './rulesLoader';
 import { loadDefaultForecastGenerators, type ForecastGenerator } from './forecasts';
-import type { CoachContext, SourceResolver } from './types';
+import type { CoachContext, SourceCache, SourceResolver } from './types';
 
 export interface CoachOptions {
   storage: IStorage;
@@ -44,6 +45,10 @@ function assessmentKey(date: string, domain: Domain): string {
   return `coach.assessment.${date}.${domain}`;
 }
 
+function dirtyKey(date: string): string {
+  return `coach.dirty.${date}`;
+}
+
 export class Coach {
   private readonly storage: IStorage;
   private readonly rules: RuleLatest[];
@@ -62,7 +67,7 @@ export class Coach {
   async run(
     domain: Domain,
     date: string,
-    sourceCache = new Map<string, Record<string, unknown>[]>(),
+    sourceCache = new Map() as SourceCache,
   ): Promise<AssessmentLatest> {
     const ctx: CoachContext = {
       storage: this.storage,
@@ -77,7 +82,7 @@ export class Coach {
   }
 
   async runAll(date: string): Promise<AssessmentLatest[]> {
-    const sourceCache = new Map<string, Record<string, unknown>[]>();
+    const sourceCache = new Map() as SourceCache;
     const out: AssessmentLatest[] = [];
     for (const d of ALL_DOMAINS) {
       out.push(await this.run(d, date, sourceCache));
@@ -90,16 +95,58 @@ export class Coach {
   }
 
   /**
-   * Wires EventBus → engine. Returns an unsubscribe function.
-   * - workout.completed / meal.logged / measurement.recorded → run domain
-   * - day.ended → run all domains (incl. correlator)
+   * Marque des domaines « à recalculer » pour `date` (dirty flag, J1).
+   * `cross` est toujours marqué : ses règles croisent tous les domaines.
+   */
+  async markDirty(date: string, domains: Domain[]): Promise<void> {
+    const current = await this.storage.get(dirtyKey(date), migrateCoachDirty);
+    const set = new Set<Domain>([...(current?.domains ?? []), ...domains, 'cross']);
+    const next: CoachDirtyLatest = { v: 1, date, domains: ALL_DOMAINS.filter((d) => set.has(d)) };
+    await this.storage.set(dirtyKey(date), next);
+  }
+
+  /**
+   * Domaines à recalculer pour `date` : marqués, ou sans évaluation stockée
+   * (premier passage du jour). Ordre stable : celui de ALL_DOMAINS.
+   */
+  async dirtyDomains(date: string): Promise<Domain[]> {
+    const flagged = new Set((await this.storage.get(dirtyKey(date), migrateCoachDirty))?.domains ?? []);
+    const out: Domain[] = [];
+    for (const d of ALL_DOMAINS) {
+      if (flagged.has(d) || (await this.getAssessment(date, d)) === null) out.push(d);
+    }
+    return out;
+  }
+
+  /**
+   * Recalcule uniquement les domaines à recalculer, puis lève le drapeau.
+   * Appelé à l'ouverture de l'écran Coach : aucune règle ne tourne ailleurs.
+   */
+  async runDirty(date: string): Promise<Domain[]> {
+    const domains = await this.dirtyDomains(date);
+    if (domains.length === 0) return [];
+    const sourceCache = new Map() as SourceCache;
+    for (const d of domains) await this.run(d, date, sourceCache);
+    await this.storage.delete(dirtyKey(date));
+    return domains;
+  }
+
+  /**
+   * Wires EventBus → dirty flags. Returns an unsubscribe function.
+   * Les saisies ne lancent plus le moteur : elles marquent leur domaine, et
+   * le calcul est différé à l'ouverture de l'écran Coach (runDirty).
+   * - workout.completed / meal.logged / measurement.recorded → marque le domaine
+   * - day.ended → marque tous les domaines du jour
    */
   subscribe(): () => void {
+    const mark = (date: string, domains: Domain[]) => {
+      this.markDirty(date, domains).catch((err) => console.error('[Coach] markDirty failed:', err));
+    };
     const offs = [
-      eventBus.on('workout.completed', ({ date }) => { void this.run('sport', date); }),
-      eventBus.on('meal.logged',       ({ date }) => { void this.run('nutrition', date); }),
-      eventBus.on('measurement.recorded', ({ date }) => { void this.run('anthropo', date); }),
-      eventBus.on('day.ended',         ({ date }) => { void this.runAll(date); }),
+      eventBus.on('workout.completed', ({ date }) => mark(date, ['sport'])),
+      eventBus.on('meal.logged',       ({ date }) => mark(date, ['nutrition'])),
+      eventBus.on('measurement.recorded', ({ date }) => mark(date, ['anthropo'])),
+      eventBus.on('day.ended',         ({ date }) => mark(date, ALL_DOMAINS)),
     ];
     this.unsubscribers.push(...offs);
     return () => {

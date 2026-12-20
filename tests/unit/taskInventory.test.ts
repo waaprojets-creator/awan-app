@@ -14,7 +14,7 @@ const DATE = '2026-05-10';
 
 function task(o: Partial<ScheduleTaskLatest> = {}): ScheduleTaskLatest {
   return {
-    v: 4, id: 't1', date: DATE, title: 'Tâche', durationMin: 30, priority: 3,
+    v: 5, rrule: null, id: 't1', date: DATE, title: 'Tâche', durationMin: 30, priority: 3,
     domain: 'travail', tags: [], dependsOn: [], status: null, timeCategory: null, ...o,
   };
 }

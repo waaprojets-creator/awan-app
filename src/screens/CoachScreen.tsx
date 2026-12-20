@@ -112,7 +112,7 @@ function EmptyState({ message }: { message: string }) {
 export default function CoachScreen(_props: NavProps): React.ReactElement {
   const theme = useTheme();
   const today = ds(new Date());
-  const { assessments, loading, error, runAll } = useCoach(today);
+  const { assessments, loading, error, runAll } = useCoach(today, { runDirty: true });
   const [activeTab, setActiveTab] = useState<TabKey>('sport');
 
   const filtered: AssessmentLatest[] = useMemo(

@@ -8,13 +8,16 @@ import type { Domain } from '@/data/schemas/coach/rule';
  */
 export type SourceResolver = (source: string) => ParseFn<unknown>;
 
+export type SourceCache = Map<string, Promise<Record<string, unknown>[]>>;
+
 export interface CoachContext {
   storage: IStorage;
   resolveSource: SourceResolver;
   /** ISO YYYY-MM-DD date the assessment is anchored on */
   date: string;
   /** Memoises bulk-loaded source records across signal evaluations in one run. */
-  sourceCache: Map<string, Record<string, unknown>[]>;
+  /** Lectures de sources mémorisées par passe (voir loadSource). */
+  sourceCache: SourceCache;
 }
 
 export interface DomainSignalContext {
