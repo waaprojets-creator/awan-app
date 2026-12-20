@@ -12,6 +12,7 @@ const REFRESH_EVENTS: ReadonlyArray<keyof EventMap> = [
   'measurement.recorded',
   'day.ended',
   'planning.optimized',
+  'task.modified',
   'journal.logged',
   'prayer.logged',
   'quran.logged',

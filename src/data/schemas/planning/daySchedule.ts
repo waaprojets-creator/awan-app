@@ -7,6 +7,8 @@ export const ScheduledSlotSchema = z.object({
   taskId: z.string(),
   startMin: z.number().int().min(0).max(1439),
   endMin: z.number().int().min(0).max(1440),
+  /** Bloc sanctuarisé (J3) : placé à son heure, jamais déplacé. Optionnel : rétrocompatible. */
+  locked: z.boolean().optional(),
 });
 
 export type ScheduledSlot = z.infer<typeof ScheduledSlotSchema>;

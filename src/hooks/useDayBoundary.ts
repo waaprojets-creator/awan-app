@@ -4,6 +4,7 @@ import { toDateString } from '@/utils/date';
 import { perfMonitor } from '@/utils/perfMonitor';
 import { PerfService } from '@/services/perfService';
 import { WeeklyTimeService } from '@/services/weeklyTimeService';
+import { TaskNotificationService } from '@/services/taskNotificationService';
 import { isoWeekStart } from '@/modules/time/timeFrame';
 
 /**
@@ -17,6 +18,7 @@ export function useDayBoundary(): void {
   const lastDate = useRef(toDateString(new Date()));
 
   useEffect(() => WeeklyTimeService.subscribe(), []);
+  useEffect(() => TaskNotificationService.register(), []);
 
   useEffect(() => {
     const id = setInterval(() => {

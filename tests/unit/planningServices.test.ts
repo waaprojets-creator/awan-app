@@ -90,7 +90,10 @@ describe('TimelineService.getByDate (intégration)', () => {
     expect(nutritionIdx).toBeLessThan(sportIdx);
   });
 
-  it('date sans donnée → liste vide', async () => {
-    expect(await TimelineService.getByDate('2026-01-01')).toEqual([]);
+  it('date sans donnée → seulement les 7 prières à venir, à leur heure théorique (J3)', async () => {
+    const items = await TimelineService.getByDate('2026-01-01');
+    expect(items).toHaveLength(7);
+    expect(items.every(i => i.type === 'islam' && i.origin === 'planned' && i.done === false && i.locked === true)).toBe(true);
+    expect(items.every(i => i.startMin !== null)).toBe(true);
   });
 });

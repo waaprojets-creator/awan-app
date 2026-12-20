@@ -1,7 +1,10 @@
 import React, { useState, useCallback } from 'react';
-import { View, Text, StyleSheet, ScrollView } from 'react-native';
+import { View, Text, StyleSheet, ScrollView, Vibration } from 'react-native';
 import Animated, { FadeInDown } from 'react-native-reanimated';
-import { ChevronLeft, ChevronRight, Calendar } from 'lucide-react-native';
+import { ChevronLeft, ChevronRight, Calendar, Lock, Check, Clock } from 'lucide-react-native';
+import ReanimatedSwipeable from 'react-native-gesture-handler/ReanimatedSwipeable';
+import { TaskActionService } from '../../services/taskActionService';
+import { POSTPONE_MIN } from '../../services/taskNotificationService';
 
 import { useTheme } from '../../hooks/useTheme';
 import { FontSans, FontMono } from '../../constants/typography';
@@ -106,6 +109,7 @@ export function TimelineView() {
             item={item}
             index={i}
             tint={item.startMin != null ? stateAtMinute(segments, item.startMin) : null}
+            date={ds(cursor)}
           />
         ))}
       </ScrollView>
@@ -113,7 +117,62 @@ export function TimelineView() {
   );
 }
 
-function Row({ item, index, tint }: { item: TimelineItem; index: number; tint: LifeState | null }) {
+const TASK_ID_PREFIX = 'tache.';
+
+// Retour haptique : vibreur natif Android (API intégrée, sans module natif
+// supplémentaire). Succès = impulsion brève ; refus = double impulsion.
+const HAPTIC_OK_MS = 30;
+const HAPTIC_REFUSED_PATTERN = [0, 40, 60, 40];
+
+/** Tâche planifiée encore à faire : seule ligne qui accepte le swipe (J3). */
+function isSwipeable(item: TimelineItem): boolean {
+  return item.type === 'tache' && item.origin === 'planned' && item.done === false;
+}
+
+/**
+ * Glisser vers la droite = fait · vers la gauche = reporter de 15 min (J3).
+ * Vibration native ; la timeline se recharge via l'événement émis.
+ */
+function SwipeRow({ item, date, children }: { item: TimelineItem; date: string; children: React.ReactNode }) {
+  const theme = useTheme();
+  const taskId = item.id.slice(TASK_ID_PREFIX.length);
+  const onOpen = useCallback((direction: 'left' | 'right', sw: { close: () => void }) => {
+    // 'left' = panneau gauche ouvert = glissé vers la droite.
+    const run = direction === 'left'
+      ? TaskActionService.complete(taskId, date)
+      : TaskActionService.postpone(taskId, date, POSTPONE_MIN);
+    run.then((ok) => {
+      if (ok) Vibration.vibrate(HAPTIC_OK_MS);
+      else Vibration.vibrate(HAPTIC_REFUSED_PATTERN);
+      if (!ok) sw.close();
+    }).catch((err) => { console.error('[Timeline] swipe failed:', err); sw.close(); });
+  }, [taskId, date]);
+
+  return (
+    <ReanimatedSwipeable
+      friction={2}
+      leftThreshold={Sp[20]}
+      rightThreshold={Sp[20]}
+      onSwipeableOpen={onOpen}
+      renderLeftActions={() => (
+        <View style={[s.action, { backgroundColor: theme.statusOk }]}>
+          <Check size={16} color={theme.bg} />
+          <Text style={[s.actionText, { color: theme.bg }]}>{L.common.done.toUpperCase()}</Text>
+        </View>
+      )}
+      renderRightActions={() => (
+        <View style={[s.action, s.actionRight, { backgroundColor: theme.statusWarn }]}>
+          <Text style={[s.actionText, { color: theme.bg }]}>{`+${POSTPONE_MIN} MIN`}</Text>
+          <Clock size={16} color={theme.bg} />
+        </View>
+      )}
+    >
+      {children}
+    </ReanimatedSwipeable>
+  );
+}
+
+function Row({ item, index, tint, date }: { item: TimelineItem; index: number; tint: LifeState | null; date: string }) {
   const theme = useTheme();
   // « libre » = état par défaut → pas de teinte (seuls les états notables ressortent).
   const tintColor = tint && tint !== 'libre' ? stateColor(theme, tint) : null;
@@ -124,18 +183,20 @@ function Row({ item, index, tint }: { item: TimelineItem; index: number; tint: L
       ? (item.done ? L.common.done.toUpperCase() : L.common.todo.toUpperCase())
       : 'LOG';
 
-  return (
-    <Animated.View entering={FadeInDown.duration(220).delay(Math.min(index * 20, 200))}>
-      <View style={[s.row, { borderBottomColor: theme.borderSoft }]}>
+  const row = (
+      <View style={[s.row, { borderBottomColor: theme.borderSoft, backgroundColor: theme.bg }]}>
         {/* Calque état en fond (opacité 10%) — les tâches restent au premier plan */}
         {tintColor ? (
           <View pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: tintColor, opacity: STATE_BG_OPACITY }]} />
         ) : null}
         <Text style={[s.time, { color: item.startMin != null ? theme.text : theme.mute }]}>{time}</Text>
-        <View style={[s.bar, { backgroundColor: color }]} />
+        <View style={[s.bar, { backgroundColor: color }, item.locked ? s.barLocked : null]} />
         <View style={{ flex: 1 }}>
           <View style={s.metaRow}>
-            <Text style={[s.type, { color }]}>{TASK_TYPE_META[item.type].label}</Text>
+            <View style={s.typeRow}>
+              <Text style={[s.type, { color }]}>{TASK_TYPE_META[item.type].label}</Text>
+              {item.locked ? <Lock size={10} color={theme.selected} accessibilityLabel="Bloc sanctuarisé" /> : null}
+            </View>
             <Text style={[s.tag, { color: theme.mute }]}>{tag}</Text>
           </View>
           <Text
@@ -150,6 +211,11 @@ function Row({ item, index, tint }: { item: TimelineItem; index: number; tint: L
           <Text style={[s.end, { color: theme.mute }]}>{minToHHMM(item.endMin)}</Text>
         ) : null}
       </View>
+  );
+
+  return (
+    <Animated.View entering={FadeInDown.duration(220).delay(Math.min(index * 20, 200))}>
+      {isSwipeable(item) ? <SwipeRow item={item} date={date}>{row}</SwipeRow> : row}
     </Animated.View>
   );
 }
@@ -202,6 +268,22 @@ const s = StyleSheet.create({
     paddingTop: Sp[0.25],
   },
   bar: { width: 3, alignSelf: 'stretch' },
+  barLocked: { width: Sp[1.5] },
+  typeRow: { flexDirection: 'row', alignItems: 'center', gap: Sp[1] },
+  action: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Sp[2],
+    paddingHorizontal: Sp[5],
+    flex: 1,
+  },
+  actionRight: { justifyContent: 'flex-end' },
+  actionText: {
+    fontFamily: FontMono,
+    fontSize: Fs.xs,
+    fontWeight: Fw.display,
+    letterSpacing: Ls.xs_02,
+  },
   metaRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   type: {
     fontFamily: FontMono,

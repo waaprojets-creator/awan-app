@@ -2,6 +2,7 @@ import type { ScheduleTaskLatest } from '@/data/schemas/planning/scheduleTask';
 import type { DayScheduleLatest, ScheduledSlot } from '@/data/schemas/planning/daySchedule';
 import { dateId } from '@/utils/id';
 import { tasksForDate } from '../occurrences';
+import { isSanctuarized } from '../sanctuary';
 
 export interface SchedulerConfig {
   dayStartMin: number;
@@ -34,21 +35,28 @@ export function buildSchedule(
   };
   const unscheduled: string[] = [];
 
-  // Priority 1 avec timeHHMM = ancres immovables
-  for (const task of active) {
-    if (task.priority !== 1 || !task.timeHHMM) continue;
-    const start = timeToMin(task.timeHHMM);
+  // Ancres : blocs sanctuarisés à heure fixe d'abord (sport, prières, Deep Work :
+  // jamais déplacés, quelle que soit leur priorité), puis priorité 1 à heure fixe.
+  // Une ancre ordinaire en conflit avec un bloc sanctuarisé reste non placée.
+  const isAnchor = (t: ScheduleTaskLatest) => !!t.timeHHMM && (t.priority === 1 || isSanctuarized(t));
+  const anchors = [
+    ...active.filter(t => isAnchor(t) && isSanctuarized(t)),
+    ...active.filter(t => isAnchor(t) && !isSanctuarized(t)),
+  ];
+  for (const task of anchors) {
+    const start = timeToMin(task.timeHHMM!);
     const end = start + task.durationMin;
     if (hasConflict(start, end, placed)) {
       unscheduled.push(task.id);
     } else {
-      place({ taskId: task.id, startMin: start, endMin: end });
+      const locked = isSanctuarized(task);
+      place({ taskId: task.id, startMin: start, endMin: end, ...(locked ? { locked } : {}) });
     }
   }
 
-  // Priority 1 sans timeHHMM + priority 2-3 = placement greedy par score
+  // Le reste (sans heure fixe, ou heure indicative en priorité 2-3) = placement greedy
   const flexible = active
-    .filter(t => !(t.priority === 1 && t.timeHHMM))
+    .filter(t => !isAnchor(t))
     .sort((a, b) => a.priority - b.priority); // priority 1 < 2 < 3
 
   for (const task of flexible) {

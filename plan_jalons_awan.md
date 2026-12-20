@@ -179,10 +179,10 @@ sur un seul axe chronologique. Les notifications headless fonctionnent sans WebV
 
 ### Critères de sortie
 
-- [ ] Timeline affiche tâches + repas + prières + sport en même vue
-- [ ] Notification "Fait" écrit en SQLite sans ouvrir l'app (testé en arrière-plan)
-- [ ] Blocs sanctuarisés non déplaçables par le scheduler
-- [ ] `planning.optimized` déclenche le Coach (log observable)
+- [x] Timeline affiche tâches + repas + prières + sport en même vue — + eau, prières à venir à l'heure théorique ; vérifié sur émulateur le 20.12.2026 (24 activités)
+- [ ] Notification "Fait" écrit en SQLite sans ouvrir l'app (testé en arrière-plan) — ⚠️ partiel : actions « Fait » / « Reporter +15 min » sans ouverture, testées en unitaire ; **non testé sur appareil**. Limite vérifiée dans le code natif d'expo-notifications 0.29 : app tuée, l'action est mise en file et appliquée au lancement suivant (pas de réveil JS)
+- [x] Blocs sanctuarisés non déplaçables par le scheduler — sport, islam, étiquette Deep Work ; prioritaires sur les ancres ordinaires (`planning-j3.test.ts`)
+- [x] `planning.optimized` déclenche le Coach (log observable) — marque le domaine sport si séance ce jour (`[Coach] planning.optimized …`), recalcul à l'ouverture du Coach (dirty flags J1)
 
 ---
 
@@ -398,7 +398,7 @@ expo-sqlite WAL (< 0.5ms)
 | J0 | 3 sem | Fondation | ⚠️ À valider | Expo bare, WAL vérifié, `tsc` 0 erreur, CI Tests obligatoire, écriture synchrone < 1 ms (émulateur) | Build de release signé, parcours complets Nutrition/Sport/Islam non testés, mesure sur téléphone | Immédiat |
 | J1 | 2 sem | Architecture | ✅ critères atteints (émulateur) | RRULE + `ScheduleTaskV5`, dirty flags Coach, placement optimisé (300 tâches < 8 ms), Coach ~0,85 s au lieu de ~28 s, correctif `crypto` Hermes | Mesures sur téléphone réel ; pas de Worker (écart justifié, note J1) | Après J0 |
 | J2 | 4 sem | Temporelle | ✅ critères atteints (émulateur) | Bilans hebdo persistés (`time.week`), C_et = cochées/planifiées, part hors friction, coches d'occurrences RRULE, anneau 4 catégories, 4 semaines glissantes, alertes friction/C_et (Budget + Coach), `week.summarized` | Seed de démo sans tâches datées (bilan 0/0) ; T_somatique = sommeil + tâches somatiques (pas de durée réelle de séance/prière) | Après J1 |
-| J3 | 5 sem | Planning | ⚠️ ≈ 35 % | Timeline unifiée (`modules/planning/timeline.ts`, `TimelineView`) : tâches planifiées, sport, repas, prières accomplies, sommeil, mensurations, journal ; `planning.optimized` émis | Eau, événements libres, blocs `locked`, notifications headless (`expo-task-manager` absent), swipe + haptique, `planning.optimized` → Coach | Après J2 |
+| J3 | 5 sem | Planning complet | ⚠️ 3/4 critères (émulateur) | Timeline unifiée (tâches, repas, eau, prières faites et à venir, sport), blocs sanctuarisés verrouillés, swipe fait/reporter avec vibration, rappels de tâches avec actions sans ouverture, réaction planning → Coach | Action de notification non testée sur appareil ; app tuée = action appliquée au lancement suivant (limite expo-notifications) ; report refusé pour une occurrence récurrente | Après J2 |
 | J4 | 5 sem | Coach systémique | ⚠️ ≈ 15 % | 26 règles dont 2 cross (`cross.sleep_workout`, `cross.underfueled_training`), forecast `cross.recovery_priority` | Les 4 règles systémiques du plan (allostatique, surcharge, dérive système, dérive axiologique), diagnostic synthétique en tête du Coach | Après J2+J3 |
 | J5 | 2 sem | Sommeil profond | ❌ ≈ 5 % | `SleepEntryV2` : durée, qualité 1-5, coucher, lever, `sleepScore` | Latence, réveils, profondeur, score de récupération sommeil, corrélation J+1, formulaire étendu | Après J0 |
 | J6 | 3 sem | Économétrique | ❌ 0 % | Rien | VHN, runway, coût de délégation, badge « À déléguer », écran dédié | Après J2 |
