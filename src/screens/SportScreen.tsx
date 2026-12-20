@@ -23,7 +23,7 @@ import { ds } from '../utils/storage';
 import { L } from '../constants/labels';
 import { useTheme } from '../hooks/useTheme';
 import { FontSans, FontMono } from '../constants/typography';
-import { Fs, Fw, Ls, Clr } from '../theme/tokens';
+import { Fs, Fw, Ls, Clr, Sp } from '../theme/tokens';
 import type { RoutineDraft, ActiveSession, SessionSummary } from './sport/types';
 import { ACTIVE_SESSION_KEY, ROUTINE_DRAFT_KEY, ss } from './sport/shared';
 import { WorkoutHistory } from './sport/WorkoutHistory';
@@ -181,28 +181,28 @@ export default function SportScreen() {
  if (view === 'recovery' && pendingRoutine) {
  return (
    <View style={{ flex: 1, backgroundColor: theme.bg }}>
-     <View style={{ paddingHorizontal: 24, paddingTop: 16, paddingBottom: 8 }}>
+     <View style={{ paddingHorizontal: Sp[6], paddingTop: Sp[4], paddingBottom: Sp[2] }}>
        <ScreenHeader tag="SPORT · RÉCUPÉRATION" title={pendingRoutine.routine.name} />
      </View>
-     <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 24, gap: 32 }}>
+     <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: Sp[6], gap: Sp[8] }}>
        <View style={{ width: '100%' }}>
-         <Text style={[ss.sm, { textAlign: 'center', color: theme.mute, marginBottom: 24 }]}>SCORE DE RÉCUPÉRATION DU JOUR</Text>
-         <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 12 }}>
+         <Text style={[ss.sm, { textAlign: 'center', color: theme.mute, marginBottom: Sp[6] }]}>SCORE DE RÉCUPÉRATION DU JOUR</Text>
+         <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: Sp[3] }}>
            {[1,2,3,4,5,6,7,8,9,10].map(n => {
              const active = recoveryScore === n;
              return (
-               <Touch key={n} onPress={() => setRecoveryScore(n)} style={{ width: 44, height: 44, alignItems: 'center', justifyContent: 'center', backgroundColor: active ? theme.selected : theme.surface, borderWidth: active ? 0 : 1, borderColor: 'rgba(128,128,128,0.25)' }}>
-                 <Text style={{ fontFamily: FontMono, fontSize: 14, fontWeight: Fw.value, color: active ? '#000' : theme.title }}>{n}</Text>
+               <Touch key={n} onPress={() => setRecoveryScore(n)} style={{ width: 44, height: 44, alignItems: 'center', justifyContent: 'center', backgroundColor: active ? theme.selected : theme.surface, borderWidth: active ? 0 : 1, borderColor: Clr.grey25 }}>
+                 <Text style={{ fontFamily: FontMono, fontSize: Fs.body, fontWeight: Fw.value, color: active ? Clr.black : theme.title }}>{n}</Text>
                </Touch>
              );
            })}
          </View>
-         <View style={[ss.rowBetween, { marginTop: 16, paddingHorizontal: 8 }]}>
+         <View style={[ss.rowBetween, { marginTop: Sp[4], paddingHorizontal: Sp[2] }]}>
            <Text style={[ss.smThin, { color: theme.mute }]}>épuisé</Text>
            <Text style={[ss.smThin, { color: theme.mute }]}>parfait</Text>
          </View>
        </View>
-       <View style={{ gap: 12, width: '100%' }}>
+       <View style={{ gap: Sp[3], width: '100%' }}>
          <Touch
            onPress={async () => {
              if (!pendingRoutine) return;
@@ -212,11 +212,11 @@ export default function SportScreen() {
                handleSessionUpdate(s => ({ ...s, recoveryScore }));
              }
            }}
-           style={{ backgroundColor: theme.selected, padding: 16, alignItems: 'center' }}
+           style={{ backgroundColor: theme.selected, padding: Sp[4], alignItems: 'center' }}
          >
-           <Text style={{ fontSize: Fs.lg, fontWeight: Fw.display, color: '#000', textTransform: 'uppercase', letterSpacing: Ls.lg_02, fontFamily: FontMono }}>{recoveryScore !== null ? `DÉMARRER — RÉCUP ${recoveryScore}/10` : 'DÉMARRER SANS NOTER'}</Text>
+           <Text style={{ fontSize: Fs.lg, fontWeight: Fw.display, color: Clr.black, textTransform: 'uppercase', letterSpacing: Ls.lg_02, fontFamily: FontMono }}>{recoveryScore !== null ? `DÉMARRER — RÉCUP ${recoveryScore}/10` : 'DÉMARRER SANS NOTER'}</Text>
          </Touch>
-         <Touch onPress={() => { setPendingRoutine(null); setView('list'); }} style={{ padding: 16, alignItems: 'center', borderWidth: 1, borderColor: 'rgba(128,128,128,0.25)' }}>
+         <Touch onPress={() => { setPendingRoutine(null); setView('list'); }} style={{ padding: Sp[4], alignItems: 'center', borderWidth: 1, borderColor: Clr.grey25 }}>
            <Text style={[ss.mdBlack, { color: theme.mute }]}>ANNULER</Text>
          </Touch>
        </View>
@@ -299,14 +299,14 @@ export default function SportScreen() {
  <View style={{ flex: 1, backgroundColor: theme.bg }}>
  {resumeModal && (
  <Modal visible={true} transparent animationType="fade">
- <View style={[ss.sheetOverlay, { backgroundColor: 'rgba(0,0,0,0.75)' }]}>
- <View style={[ss.sheet, { backgroundColor: theme.surface, padding: 24, paddingBottom: 40 }]}>
- <Text style={[ss.label, { color: theme.selected, marginBottom: 8 }]}>SÉANCE EN COURS</Text>
- <Text style={{ fontSize: 18, fontWeight: Fw.value, color: theme.title, textTransform: 'uppercase', marginBottom: 4, fontFamily: FontSans }}>{resumeModal.routineName}</Text>
- <Text style={[ss.mdBlack, { color: theme.mute, marginBottom: 24 }]}>Démarrée à {new Date(resumeModal.startTime).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}</Text>
- <View style={[ss.row, { gap: 12 }]}>
+ <View style={[ss.sheetOverlay, { backgroundColor: Clr.black75 }]}>
+ <View style={[ss.sheet, { backgroundColor: theme.surface, padding: Sp[6], paddingBottom: Sp[10] }]}>
+ <Text style={[ss.label, { color: theme.selected, marginBottom: Sp[2] }]}>SÉANCE EN COURS</Text>
+ <Text style={{ fontSize: Fs.t18, fontWeight: Fw.value, color: theme.title, textTransform: 'uppercase', marginBottom: Sp[1], fontFamily: FontSans }}>{resumeModal.routineName}</Text>
+ <Text style={[ss.mdBlack, { color: theme.mute, marginBottom: Sp[6] }]}>Démarrée à {new Date(resumeModal.startTime).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}</Text>
+ <View style={[ss.row, { gap: Sp[3] }]}>
  <Touch style={{ flex: 1, height: 56, backgroundColor: theme.selected, alignItems: 'center', justifyContent: 'center' }} onPress={() => { setActiveSession(resumeModal); setResumeModal(null); setView('active'); }}>
- <Text style={[ss.label, { color: '#000' }]}>REPRENDRE</Text>
+ <Text style={[ss.label, { color: Clr.black }]}>REPRENDRE</Text>
  </Touch>
  <Touch style={{ flex: 1, height: 56, backgroundColor: Clr.white5, borderWidth: 1, borderColor: Clr.white10, alignItems: 'center', justifyContent: 'center' }} onPress={() => { safeStorage.remove(ACTIVE_SESSION_KEY); setResumeModal(null); }}>
  <Text style={[ss.label, { color: theme.mute }]}>ABANDONNER</Text>
@@ -318,12 +318,12 @@ export default function SportScreen() {
  )}
  {!resumeModal && draftResumeModal && (
  <Modal visible={true} transparent animationType="fade">
- <View style={[ss.sheetOverlay, { backgroundColor: 'rgba(0,0,0,0.75)' }]}>
- <View style={[ss.sheet, { backgroundColor: theme.surface, padding: 24, paddingBottom: 40 }]}>
- <Text style={[ss.label, { color: theme.selected, marginBottom: 8 }]}>ROUTINE EN COURS D'ÉDITION</Text>
- <Text style={{ fontSize: 18, fontWeight: Fw.value, color: theme.title, textTransform: 'uppercase', marginBottom: 4, fontFamily: FontSans }}>{draftResumeModal.name.trim() || 'SANS NOM'}</Text>
- <Text style={[ss.mdBlack, { color: theme.mute, marginBottom: 24 }]}>{draftResumeModal.exercises.length} EXERCICES · Sauvegardé à {draftResumeModal.savedAt ? new Date(draftResumeModal.savedAt).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }) : '—'}</Text>
- <View style={[ss.row, { gap: 12 }]}>
+ <View style={[ss.sheetOverlay, { backgroundColor: Clr.black75 }]}>
+ <View style={[ss.sheet, { backgroundColor: theme.surface, padding: Sp[6], paddingBottom: Sp[10] }]}>
+ <Text style={[ss.label, { color: theme.selected, marginBottom: Sp[2] }]}>ROUTINE EN COURS D'ÉDITION</Text>
+ <Text style={{ fontSize: Fs.t18, fontWeight: Fw.value, color: theme.title, textTransform: 'uppercase', marginBottom: Sp[1], fontFamily: FontSans }}>{draftResumeModal.name.trim() || 'SANS NOM'}</Text>
+ <Text style={[ss.mdBlack, { color: theme.mute, marginBottom: Sp[6] }]}>{draftResumeModal.exercises.length} EXERCICES · Sauvegardé à {draftResumeModal.savedAt ? new Date(draftResumeModal.savedAt).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }) : '—'}</Text>
+ <View style={[ss.row, { gap: Sp[3] }]}>
  <Touch style={{ flex: 1, height: 56, backgroundColor: theme.selected, alignItems: 'center', justifyContent: 'center' }} onPress={() => {
  const draft = draftResumeModal;
  setDraftToResume(draft);
@@ -332,7 +332,7 @@ export default function SportScreen() {
  setEditingRoutine(existing);
  setView(existing ? 'edit' : 'create');
  }}>
- <Text style={[ss.label, { color: '#000' }]}>REPRENDRE</Text>
+ <Text style={[ss.label, { color: Clr.black }]}>REPRENDRE</Text>
  </Touch>
  <Touch style={{ flex: 1, height: 56, backgroundColor: Clr.white5, borderWidth: 1, borderColor: Clr.white10, alignItems: 'center', justifyContent: 'center' }} onPress={() => { try { safeStorage.remove(ROUTINE_DRAFT_KEY); } catch { /* ignore */ } setDraftResumeModal(null); }}>
  <Text style={[ss.label, { color: theme.mute }]}>ABANDONNER</Text>
@@ -342,19 +342,19 @@ export default function SportScreen() {
  </View>
  </Modal>
  )}
- <ScrollView contentContainerStyle={{ paddingBottom: 120 }} style={{ flex: 1, backgroundColor: theme.bg }} showsVerticalScrollIndicator={false}>
- <View style={{ paddingHorizontal: 24, paddingTop: 16, paddingBottom: 24 }}>
+ <ScrollView contentContainerStyle={{ paddingBottom: Sp[30] }} style={{ flex: 1, backgroundColor: theme.bg }} showsVerticalScrollIndicator={false}>
+ <View style={{ paddingHorizontal: Sp[6], paddingTop: Sp[4], paddingBottom: Sp[6] }}>
  <ScreenHeader tag="BODY · SPORT" title="SPORT" />
  {(() => {
    const p = PeriodizationService.getOrInit();
    return (
-     <View style={{ marginBottom: 16, paddingHorizontal: 4 }}>
+     <View style={{ marginBottom: Sp[4], paddingHorizontal: Sp[1] }}>
        <Text style={[ss.sm, { color: theme.mute }]}>PHASE {p.phase} · SEMAINE {p.mesoWeek} · {PeriodizationService.getPhaseLabel(p.phase)}</Text>
      </View>
    );
  })()}
 
- <View style={{ flexDirection: 'row', gap: 12, marginBottom: 24 }}>
+ <View style={{ flexDirection: 'row', gap: Sp[3], marginBottom: Sp[6] }}>
  {(() => {
  const cnt = sessionsThisWeek(workoutStore.sessions as any);
  const pct = Math.min(100, cnt * 25);
@@ -376,14 +376,14 @@ export default function SportScreen() {
  <VolumeHeatmapSection sessions={workoutStore.sessions as WorkoutSessionLatest[]} />
 
  {nextRoutine && (
- <Card style={{ padding: 24, backgroundColor: 'rgba(212,175,55,0.05)', borderColor: Clr.gold20, marginBottom: 24 }} onPress={() => { setPendingRoutine({ routine: nextRoutine }); setRecoveryScore(null); setView('recovery'); }}>
+ <Card style={{ padding: Sp[6], backgroundColor: Clr.gold5, borderColor: Clr.gold20, marginBottom: Sp[6] }} onPress={() => { setPendingRoutine({ routine: nextRoutine }); setRecoveryScore(null); setView('recovery'); }}>
  <View style={ss.rowBetween}>
  <View style={{ flex: 1 }}>
- <Text style={[ss.label, { color: theme.selected, marginBottom: 4 }]}>PROCHAINE SÉANCE</Text>
- <Heading level={3} style={{ marginBottom: 4 }}>{nextRoutine.name}</Heading>
- <View style={[ss.row, { gap: 12, marginTop: 8 }]}>
+ <Text style={[ss.label, { color: theme.selected, marginBottom: Sp[1] }]}>PROCHAINE SÉANCE</Text>
+ <Heading level={3} style={{ marginBottom: Sp[1] }}>{nextRoutine.name}</Heading>
+ <View style={[ss.row, { gap: Sp[3], marginTop: Sp[2] }]}>
  {nextRoutine.cycleLetter && (
- <View style={{ backgroundColor: Clr.gold12, paddingHorizontal: 8, paddingVertical: 2, borderWidth: 1, borderColor: Clr.gold30 }}>
+ <View style={{ backgroundColor: Clr.gold12, paddingHorizontal: Sp[2], paddingVertical: Sp[0.5], borderWidth: 1, borderColor: Clr.gold30 }}>
  <Text style={{ fontSize: Fs.sm, fontWeight: Fw.display, color: theme.selected, letterSpacing: Ls.sm_02, fontFamily: FontMono }}>CYCLE {nextRoutine.cycleLetter}</Text>
  </View>
  )}
@@ -397,36 +397,36 @@ export default function SportScreen() {
  </Card>
  )}
 
- <View style={[ss.row, { marginBottom: 12, gap: 12 }]}>
+ <View style={[ss.row, { marginBottom: Sp[3], gap: Sp[3] }]}>
  <Touch style={{ flex: 1, height: 56, backgroundColor: theme.selected, alignItems: 'center', justifyContent: 'center' }} onPress={() => { setEditingRoutine(null); setView('create'); }}>
- <View style={[ss.row, { gap: 8 }]}>
+ <View style={[ss.row, { gap: Sp[2] }]}>
  <Plus size={18} color="black" strokeWidth={3} />
- <Text style={[ss.label, { color: '#000' }]}>NOUVELLE ROUTINE</Text>
+ <Text style={[ss.label, { color: Clr.black }]}>NOUVELLE ROUTINE</Text>
  </View>
  </Touch>
- <Touch style={{ paddingHorizontal: 20, height: 56, backgroundColor: Clr.white5, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: Clr.white10 }} onPress={() => setView('history')}>
+ <Touch style={{ paddingHorizontal: Sp[5], height: 56, backgroundColor: Clr.white5, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: Clr.white10 }} onPress={() => setView('history')}>
  <History size={18} color={theme.mute} />
  </Touch>
  </View>
- <Touch style={{ marginBottom: 12, height: 48, backgroundColor: Clr.white5, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: Clr.white10 }} onPress={() => setView('workouts')}>
+ <Touch style={{ marginBottom: Sp[3], height: 48, backgroundColor: Clr.white5, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: Clr.white10 }} onPress={() => setView('workouts')}>
  <Text style={[ss.label, { color: theme.mute }]}>{L.sport.myRoutines} →</Text>
  </Touch>
- <Touch style={[ss.row, { marginBottom: 24, height: 48, backgroundColor: Clr.white5, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: Clr.white10, gap: 8 }]} onPress={handleExportIA}>
+ <Touch style={[ss.row, { marginBottom: Sp[6], height: 48, backgroundColor: Clr.white5, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: Clr.white10, gap: Sp[2] }]} onPress={handleExportIA}>
  <Download size={14} color={theme.mute} />
  <Text style={[ss.label, { color: theme.mute }]}>EXPORT ANALYSE IA</Text>
  </Touch>
 
- <View style={{ marginBottom: 80 }}>
+ <View style={{ marginBottom: Sp[20] }}>
  <Heading level={4} mono subtitle="Protocoles Enregistrés">ROUTINES</Heading>
  {workoutStore.routines.length === 0 ? (
- <Card style={{ paddingVertical: 64, alignItems: 'center', backgroundColor: Clr.white5, borderWidth: 1, borderColor: Clr.white10, borderStyle: 'dashed' }}>
- <Dumbbell size={48} color={Clr.white10} style={{ marginBottom: 24 }} />
- <Text style={[ss.label, { color: theme.mute, marginBottom: 8 }]}>AUCUNE ROUTINE</Text>
+ <Card style={{ paddingVertical: Sp[16], alignItems: 'center', backgroundColor: Clr.white5, borderWidth: 1, borderColor: Clr.white10, borderStyle: 'dashed' }}>
+ <Dumbbell size={48} color={Clr.white10} style={{ marginBottom: Sp[6] }} />
+ <Text style={[ss.label, { color: theme.mute, marginBottom: Sp[2] }]}>AUCUNE ROUTINE</Text>
  </Card>
  ) : (
  <View>
  {workoutStore.routines.map(r => (
- <View key={r.id} style={{ marginBottom: 16 }}>
+ <View key={r.id} style={{ marginBottom: Sp[4] }}>
  <RoutineCard
  routine={r}
  isConfirmingDelete={confirmDeleteId === r.id}

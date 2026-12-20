@@ -6,7 +6,7 @@ import { Touch } from '../../components/ui/Touch';
 import type { RoutineLatest } from '../../data/schemas/sport/routine';
 import { useTheme } from '../../hooks/useTheme';
 import { FontMono, FontSans } from '../../constants/typography';
-import { Fs, Fw, Ls, Clr } from '../../theme/tokens';
+import { Fs, Fw, Ls, Clr, Sp } from '../../theme/tokens';
 import { ss } from './shared';
 
 interface RoutineCardProps {
@@ -24,17 +24,17 @@ export const RoutineCard = React.memo(function RoutineCard({
 }: RoutineCardProps) {
   const theme = useTheme();
   return (
-    <Card style={{ padding: 24, backgroundColor: theme.surface }} onPress={() => onStart(r)}>
-      <View style={[ss.rowBetween, { marginBottom: 8 }]}>
-        <Text style={{ fontSize: 18, fontWeight: Fw.value, color: theme.title, textTransform: 'uppercase', letterSpacing: -0.45, flex: 1, fontFamily: FontSans }}>{r.name}</Text>
-        <View style={[ss.row, { gap: 8 }]}>
+    <Card style={{ padding: Sp[6], backgroundColor: theme.surface }} onPress={() => onStart(r)}>
+      <View style={[ss.rowBetween, { marginBottom: Sp[2] }]}>
+        <Text style={{ fontSize: Fs.t18, fontWeight: Fw.value, color: theme.title, textTransform: 'uppercase', letterSpacing: Ls.tn0_45, flex: 1, fontFamily: FontSans }}>{r.name}</Text>
+        <View style={[ss.row, { gap: Sp[2] }]}>
           <Touch onPress={(e: any) => { e?.stopPropagation?.(); onEdit(r); }}>
             <Info size={16} color={theme.mute} />
           </Touch>
           {isConfirmingDelete ? (
-            <View style={[ss.row, { gap: 8 }]}>
+            <View style={[ss.row, { gap: Sp[2] }]}>
               <Touch onPress={(e: any) => { e?.stopPropagation?.(); onDeleteExecute(r.id); }}>
-                <Text style={{ color: theme.danger, fontSize: 11, fontWeight: Fw.display, letterSpacing: 1.1 }}>SUPPR</Text>
+                <Text style={{ color: theme.danger, fontSize: Fs.lg, fontWeight: Fw.display, letterSpacing: Ls.t1_1 }}>SUPPR</Text>
               </Touch>
               <Touch onPress={(e: any) => { e?.stopPropagation?.(); onDeleteCancel(); }}>
                 <X size={14} color={theme.mute} />
@@ -47,13 +47,13 @@ export const RoutineCard = React.memo(function RoutineCard({
           )}
         </View>
       </View>
-      <View style={[ss.row, { gap: 12 }]}>
+      <View style={[ss.row, { gap: Sp[3] }]}>
         {r.cycleLetter && (
-          <View style={{ backgroundColor: Clr.gold10, paddingHorizontal: 8, paddingVertical: 2, borderWidth: 1, borderColor: Clr.gold20 }}>
+          <View style={{ backgroundColor: Clr.gold10, paddingHorizontal: Sp[2], paddingVertical: Sp[0.5], borderWidth: 1, borderColor: Clr.gold20 }}>
             <Text style={{ fontSize: Fs.sm, fontWeight: Fw.display, color: theme.selected, letterSpacing: Ls.sm_02, fontFamily: FontMono }}>CYCLE {r.cycleLetter}</Text>
           </View>
         )}
-        <View style={{ backgroundColor: Clr.white5, paddingHorizontal: 8, paddingVertical: 2 }}>
+        <View style={{ backgroundColor: Clr.white5, paddingHorizontal: Sp[2], paddingVertical: Sp[0.5] }}>
           <Text style={{ fontSize: Fs.sm, fontWeight: Fw.display, color: theme.mute, letterSpacing: Ls.sm_02, fontFamily: FontMono }}>{r.exercises.length} EX</Text>
         </View>
       </View>

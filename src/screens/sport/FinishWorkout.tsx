@@ -10,7 +10,7 @@ import { sessionDensity, bestOneRmFromSession } from '../../services/workoutAnal
 import { useTheme } from '../../hooks/useTheme';
 import { ds } from '../../utils/storage';
 import { FontMono, FontSans } from '../../constants/typography';
-import { Fs, Fw, Clr } from '../../theme/tokens';
+import { Fs, Fw, Clr, Sp } from '../../theme/tokens';
 import { ss } from './shared';
 import type { ActiveSession, SessionSummary } from './types';
 
@@ -92,7 +92,7 @@ export function FinishWorkout({
   return (
     <View style={{ flex: 1, backgroundColor: theme.bg }}>
       <View style={[ss.topBar, { backgroundColor: Clr.white5 }]}>
-        <View style={[ss.row, { gap: 16 }]}>
+        <View style={[ss.row, { gap: Sp[4] }]}>
           <Touch onPress={onCancel} style={ss.iconBtn}>
             <ChevronLeft size={20} color={theme.mute} />
           </Touch>
@@ -100,75 +100,75 @@ export function FinishWorkout({
         </View>
       </View>
 
-      <ScrollView contentContainerStyle={{ padding: 24, paddingBottom: 140 }} style={{ flex: 1 }}>
-        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 12, marginBottom: 32 }}>
+      <ScrollView contentContainerStyle={{ padding: Sp[6], paddingBottom: Sp[35] }} style={{ flex: 1 }}>
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: Sp[3], marginBottom: Sp[8] }}>
           <Card style={[ss.statHalf, { backgroundColor: Clr.white5 }]}>
-            <Text style={[ss.label, { color: theme.mute, marginBottom: 4 }]}>SETS WORKING</Text>
-            <Text style={{ fontSize: 24, fontFamily: FontMono, fontWeight: Fw.value, color: theme.selected }}>{stats.workingCount}</Text>
+            <Text style={[ss.label, { color: theme.mute, marginBottom: Sp[1] }]}>SETS WORKING</Text>
+            <Text style={{ fontSize: Fs.t24, fontFamily: FontMono, fontWeight: Fw.value, color: theme.selected }}>{stats.workingCount}</Text>
           </Card>
           <Card style={[ss.statHalf, { backgroundColor: Clr.white5 }]}>
-            <Text style={[ss.label, { color: theme.mute, marginBottom: 4 }]}>VOLUME (kg)</Text>
-            <Text style={{ fontSize: 24, fontFamily: FontMono, fontWeight: Fw.value, color: theme.selected }}>{Math.round(stats.volume)}</Text>
+            <Text style={[ss.label, { color: theme.mute, marginBottom: Sp[1] }]}>VOLUME (kg)</Text>
+            <Text style={{ fontSize: Fs.t24, fontFamily: FontMono, fontWeight: Fw.value, color: theme.selected }}>{Math.round(stats.volume)}</Text>
             {prevVolume !== null && (
-              <Text style={{ fontFamily: FontMono, fontSize: Fs.md, marginTop: 4, color: stats.volume >= prevVolume ? theme.statusOk : theme.danger }}>{stats.volume >= prevVolume ? '▲' : '▼'} {Math.abs(Math.round(stats.volume - prevVolume))} kg vs S-1</Text>
+              <Text style={{ fontFamily: FontMono, fontSize: Fs.md, marginTop: Sp[1], color: stats.volume >= prevVolume ? theme.statusOk : theme.danger }}>{stats.volume >= prevVolume ? '▲' : '▼'} {Math.abs(Math.round(stats.volume - prevVolume))} kg vs S-1</Text>
             )}
           </Card>
           {stats.density !== null && (
             <Card style={[ss.statHalf, { backgroundColor: Clr.white5 }]}>
-              <Text style={[ss.label, { color: theme.mute, marginBottom: 4 }]}>DENSITÉ</Text>
-              <Text style={{ fontSize: 24, fontFamily: FontMono, fontWeight: Fw.value, color: theme.selected }}>{stats.density}</Text>
-              <Text style={[ss.sm, { color: theme.mute, marginTop: 4, fontFamily: FontMono }]}>kg·rep/min actif</Text>
+              <Text style={[ss.label, { color: theme.mute, marginBottom: Sp[1] }]}>DENSITÉ</Text>
+              <Text style={{ fontSize: Fs.t24, fontFamily: FontMono, fontWeight: Fw.value, color: theme.selected }}>{stats.density}</Text>
+              <Text style={[ss.sm, { color: theme.mute, marginTop: Sp[1], fontFamily: FontMono }]}>kg·rep/min actif</Text>
             </Card>
           )}
           {stats.topOneRm && stats.topExerciseName && (
             <Card style={[ss.statHalf, { backgroundColor: Clr.white5 }]}>
-              <Text style={[ss.label, { color: theme.mute, marginBottom: 4 }]}>EST. 1RM</Text>
-              <Text style={{ fontSize: 24, fontFamily: FontMono, fontWeight: Fw.value, color: theme.selected }}>{stats.topOneRm[1]}</Text>
-              <Text style={[ss.sm, { color: theme.mute, marginTop: 4, fontFamily: FontMono }]}>kg · {stats.topExerciseName}</Text>
+              <Text style={[ss.label, { color: theme.mute, marginBottom: Sp[1] }]}>EST. 1RM</Text>
+              <Text style={{ fontSize: Fs.t24, fontFamily: FontMono, fontWeight: Fw.value, color: theme.selected }}>{stats.topOneRm[1]}</Text>
+              <Text style={[ss.sm, { color: theme.mute, marginTop: Sp[1], fontFamily: FontMono }]}>kg · {stats.topExerciseName}</Text>
             </Card>
           )}
         </View>
 
-        <View style={{ marginBottom: 32 }}>
-          <Text style={[ss.label, { color: theme.mute, marginBottom: 12 }]}>FORME / ÉNERGIE (1-5)</Text>
-          <View style={[ss.row, { gap: 8 }]}>
+        <View style={{ marginBottom: Sp[8] }}>
+          <Text style={[ss.label, { color: theme.mute, marginBottom: Sp[3] }]}>FORME / ÉNERGIE (1-5)</Text>
+          <View style={[ss.row, { gap: Sp[2] }]}>
             {[1, 2, 3, 4, 5].map(n => {
               const active = feeling === n;
               return (
                 <Touch key={n} onPress={() => setFeeling(n)} style={{ flex: 1, height: 56, borderWidth: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: active ? theme.selected : Clr.white5, borderColor: active ? theme.selected : Clr.white5 }}>
-                  <Text style={{ fontSize: 16, fontWeight: Fw.display, color: active ? '#000' : theme.mute }}>{n}</Text>
+                  <Text style={{ fontSize: Fs.base, fontWeight: Fw.display, color: active ? Clr.black : theme.mute }}>{n}</Text>
                 </Touch>
               );
             })}
           </View>
         </View>
 
-        <View style={{ marginBottom: 32 }}>
-          <Text style={[ss.label, { color: theme.mute, marginBottom: 12 }]}>SESSION-RPE (1-10)</Text>
-          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
+        <View style={{ marginBottom: Sp[8] }}>
+          <Text style={[ss.label, { color: theme.mute, marginBottom: Sp[3] }]}>SESSION-RPE (1-10)</Text>
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: Sp[2] }}>
             {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(n => {
               const active = sessionRPE === n;
               return (
                 <Touch key={n} onPress={() => setSessionRPE(n)} style={{ width: 48, height: 48, borderWidth: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: active ? theme.selected : Clr.white5, borderColor: active ? theme.selected : Clr.white5 }}>
-                  <Text style={{ fontSize: 14, fontWeight: Fw.display, color: active ? '#000' : theme.mute }}>{n}</Text>
+                  <Text style={{ fontSize: Fs.body, fontWeight: Fw.display, color: active ? Clr.black : theme.mute }}>{n}</Text>
                 </Touch>
               );
             })}
           </View>
         </View>
 
-        <View style={{ marginBottom: 32 }}>
-          <Text style={[ss.label, { color: theme.mute, marginBottom: 12 }]}>NOTE LIBRE</Text>
-          <TextInput style={{ backgroundColor: Clr.white5, borderWidth: 1, borderColor: Clr.white5, padding: 20, color: theme.title, fontWeight: Fw.value, fontSize: 14, minHeight: 100, textAlignVertical: 'top', fontFamily: FontSans }} value={note} onChangeText={setNote} placeholder="Ressenti, observations..." placeholderTextColor="#3a3a3a" multiline />
+        <View style={{ marginBottom: Sp[8] }}>
+          <Text style={[ss.label, { color: theme.mute, marginBottom: Sp[3] }]}>NOTE LIBRE</Text>
+          <TextInput style={{ backgroundColor: Clr.white5, borderWidth: 1, borderColor: Clr.white5, padding: Sp[5], color: theme.title, fontWeight: Fw.value, fontSize: Fs.body, minHeight: 100, textAlignVertical: 'top', fontFamily: FontSans }} value={note} onChangeText={setNote} placeholder="Ressenti, observations..." placeholderTextColor={Clr.graphite} multiline />
         </View>
 
         <Touch disabled={saving} onPress={() => handleSave({ feeling, sessionRPE, note: note.trim() || undefined })} style={{ height: 64, backgroundColor: theme.selected, alignItems: 'center', justifyContent: 'center', opacity: saving ? 0.5 : 1 }}>
-          <View style={[ss.row, { gap: 12 }]}>
+          <View style={[ss.row, { gap: Sp[3] }]}>
             <CheckCircle2 size={20} color="black" strokeWidth={3} />
-            <Text style={[ss.label, { color: '#000' }]}>ENREGISTRER LA SÉANCE</Text>
+            <Text style={[ss.label, { color: Clr.black }]}>ENREGISTRER LA SÉANCE</Text>
           </View>
         </Touch>
-        <Touch disabled={saving} onPress={() => handleSave({ feeling, sessionRPE, note: note.trim() || undefined, exitedAt: Date.now() })} style={{ marginTop: 12, height: 56, backgroundColor: Clr.white5, borderWidth: 1, borderColor: Clr.white10, alignItems: 'center', justifyContent: 'center', opacity: saving ? 0.5 : 1 }}>
+        <Touch disabled={saving} onPress={() => handleSave({ feeling, sessionRPE, note: note.trim() || undefined, exitedAt: Date.now() })} style={{ marginTop: Sp[3], height: 56, backgroundColor: Clr.white5, borderWidth: 1, borderColor: Clr.white10, alignItems: 'center', justifyContent: 'center', opacity: saving ? 0.5 : 1 }}>
           <Text style={[ss.label, { color: theme.mute }]}>QUITTER VESTIAIRE →</Text>
         </Touch>
       </ScrollView>

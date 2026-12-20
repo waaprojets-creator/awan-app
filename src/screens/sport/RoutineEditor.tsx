@@ -17,7 +17,7 @@ import { uid } from '../../utils/storage';
 
 import { useTheme } from '../../hooks/useTheme';
 import { FontMono, FontSans } from '../../constants/typography';
-import { Fs, Fw, Clr } from '../../theme/tokens';
+import { Fs, Fw, Clr, Sp, Ls } from '../../theme/tokens';
 import { ss, CYCLE_LETTERS } from './shared';
 import type { RoutineDraft } from './types';
 import { useRoutineDraftPersistence } from '../../hooks/useRoutineDraftPersistence';
@@ -110,7 +110,7 @@ export function RoutineEditor({
   return (
     <View style={{ flex: 1, backgroundColor: theme.bg }}>
       <View style={[ss.topBar, { backgroundColor: Clr.white5 }]}>
-        <View style={[ss.row, { gap: 16 }]}>
+        <View style={[ss.row, { gap: Sp[4] }]}>
           <Touch onPress={onCancel} style={ss.iconBtn}>
             <ChevronLeft size={20} color={theme.mute} />
           </Touch>
@@ -121,37 +121,37 @@ export function RoutineEditor({
         </View>
       </View>
 
-      <ScrollView contentContainerStyle={{ paddingBottom: 140, padding: 24 }} style={{ flex: 1, minHeight: 0 }}>
-        <View style={{ marginBottom: 24 }}>
-          <Text style={[ss.label, { color: theme.mute, marginBottom: 12 }]}>NOM</Text>
-          <TextInput style={{ backgroundColor: Clr.white5, borderWidth: 1, borderColor: Clr.white5, padding: 20, color: theme.title, fontWeight: Fw.value, fontSize: 16, fontFamily: FontSans }} value={name} onChangeText={(v: string) => { setName(v); if (saveError) setSaveError(''); }} placeholder="Push, Pull, Legs..." placeholderTextColor="#3a3a3a" />
+      <ScrollView contentContainerStyle={{ paddingBottom: Sp[35], padding: Sp[6] }} style={{ flex: 1, minHeight: 0 }}>
+        <View style={{ marginBottom: Sp[6] }}>
+          <Text style={[ss.label, { color: theme.mute, marginBottom: Sp[3] }]}>NOM</Text>
+          <TextInput style={{ backgroundColor: Clr.white5, borderWidth: 1, borderColor: Clr.white5, padding: Sp[5], color: theme.title, fontWeight: Fw.value, fontSize: Fs.base, fontFamily: FontSans }} value={name} onChangeText={(v: string) => { setName(v); if (saveError) setSaveError(''); }} placeholder="Push, Pull, Legs..." placeholderTextColor={Clr.graphite} />
           {saveError ? (
-            <Text style={{ fontFamily: FontMono, fontSize: 10, color: theme.danger, letterSpacing: 1.5, marginTop: 6 }}>⚠ {saveError.toUpperCase()}</Text>
+            <Text style={{ fontFamily: FontMono, fontSize: Fs.md, color: theme.danger, letterSpacing: Ls.t1_5, marginTop: Sp[1.5] }}>⚠ {saveError.toUpperCase()}</Text>
           ) : null}
         </View>
 
-        <View style={{ marginBottom: 24 }}>
-          <Text style={[ss.label, { color: theme.mute, marginBottom: 12 }]}>CYCLE A/B/C/D</Text>
-          <View style={[ss.row, { gap: 8 }]}>
+        <View style={{ marginBottom: Sp[6] }}>
+          <Text style={[ss.label, { color: theme.mute, marginBottom: Sp[3] }]}>CYCLE A/B/C/D</Text>
+          <View style={[ss.row, { gap: Sp[2] }]}>
             {CYCLE_LETTERS.map(l => {
               const active = cycleLetter === l;
               return (
                 <Touch key={l ?? 'none'} onPress={() => setCycleLetter(l)} style={{ flex: 1, height: 48, borderWidth: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: active ? theme.selected : Clr.white5, borderColor: active ? theme.selected : Clr.white5 }}>
-                  <Text style={{ fontSize: 14, fontWeight: Fw.display, color: active ? '#000' : theme.mute }}>{l ?? '—'}</Text>
+                  <Text style={{ fontSize: Fs.body, fontWeight: Fw.display, color: active ? Clr.black : theme.mute }}>{l ?? '—'}</Text>
                 </Touch>
               );
             })}
           </View>
         </View>
 
-        <View style={{ marginBottom: 24 }}>
-          <Text style={[ss.label, { color: theme.mute, marginBottom: 12 }]}>REPOS PAR DÉFAUT (sec)</Text>
-          <View style={[ss.row, { gap: 12 }]}>
+        <View style={{ marginBottom: Sp[6] }}>
+          <Text style={[ss.label, { color: theme.mute, marginBottom: Sp[3] }]}>REPOS PAR DÉFAUT (sec)</Text>
+          <View style={[ss.row, { gap: Sp[3] }]}>
             <Touch onPress={() => setDefaultRestSec(Math.max(0, defaultRestSec - 15))} style={{ width: 48, height: 48, backgroundColor: Clr.white5, alignItems: 'center', justifyContent: 'center' }}>
               <Minus size={16} color={theme.mute} />
             </Touch>
             <View style={{ flex: 1, backgroundColor: theme.surface, height: 48, alignItems: 'center', justifyContent: 'center' }}>
-              <Text style={{ color: theme.selected, fontFamily: FontMono, fontWeight: Fw.value, fontSize: 18 }}>{defaultRestSec}s</Text>
+              <Text style={{ color: theme.selected, fontFamily: FontMono, fontWeight: Fw.value, fontSize: Fs.t18 }}>{defaultRestSec}s</Text>
             </View>
             <Touch onPress={() => setDefaultRestSec(defaultRestSec + 15)} style={{ width: 48, height: 48, backgroundColor: Clr.white5, alignItems: 'center', justifyContent: 'center' }}>
               <Plus size={16} color={theme.mute} />
@@ -159,22 +159,22 @@ export function RoutineEditor({
           </View>
         </View>
 
-        <View style={{ marginBottom: 24 }}>
+        <View style={{ marginBottom: Sp[6] }}>
           <Heading level={4} mono subtitle={`${exercises.length} indexé(s)`}>EXERCICES</Heading>
           {exercises.length === 0 && (
-            <View style={{ paddingVertical: 48, borderWidth: 2, borderColor: Clr.white5, borderStyle: 'dashed', alignItems: 'center' }}>
-              <Text style={{ fontSize: Fs.md, fontWeight: Fw.value, color: theme.mute, textTransform: 'uppercase', letterSpacing: 2, fontStyle: 'italic' }}>Aucun exercice</Text>
+            <View style={{ paddingVertical: Sp[12], borderWidth: 2, borderColor: Clr.white5, borderStyle: 'dashed', alignItems: 'center' }}>
+              <Text style={{ fontSize: Fs.md, fontWeight: Fw.value, color: theme.mute, textTransform: 'uppercase', letterSpacing: Ls.md_02, fontStyle: 'italic' }}>Aucun exercice</Text>
             </View>
           )}
           {exercises.map((ex, idx) => (
-            <View key={ex.rid} style={{ marginBottom: 12 }}>
-              <Card variant="flat" style={{ padding: 16, backgroundColor: Clr.white5 }}>
-                <View style={[ss.rowBetween, { alignItems: 'flex-start', marginBottom: 12 }]}>
+            <View key={ex.rid} style={{ marginBottom: Sp[3] }}>
+              <Card variant="flat" style={{ padding: Sp[4], backgroundColor: Clr.white5 }}>
+                <View style={[ss.rowBetween, { alignItems: 'flex-start', marginBottom: Sp[3] }]}>
                   <View style={{ flex: 1 }}>
-                    <Text style={{ fontSize: 14, fontWeight: Fw.value, color: theme.title, textTransform: 'uppercase', letterSpacing: -0.35, fontFamily: FontSans }}>{ex.name}</Text>
+                    <Text style={{ fontSize: Fs.body, fontWeight: Fw.value, color: theme.title, textTransform: 'uppercase', letterSpacing: Ls.tn0_35, fontFamily: FontSans }}>{ex.name}</Text>
                     <Text style={[ss.sm, { color: theme.mute }]}>{MUSCLES[ex.primaryMuscle ?? '']} • {ex.equipment}</Text>
                   </View>
-                  <View style={[ss.row, { gap: 8 }]}>
+                  <View style={[ss.row, { gap: Sp[2] }]}>
                     <Touch onPress={() => { const full = searchExercises('').find(e => e.id === ex.exerciseId); if (full) setViewingEx(full); }} style={{ width: 32, height: 32, backgroundColor: Clr.white5, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: Clr.white10 }}>
                       <Info size={14} color={theme.mute} />
                     </Touch>
@@ -183,7 +183,7 @@ export function RoutineEditor({
                     </Touch>
                   </View>
                 </View>
-                <View style={[ss.row, { gap: 8 }]}>
+                <View style={[ss.row, { gap: Sp[2] }]}>
                   <NumField label="SETS" value={ex.plannedSets} onChange={v => updateExercise(idx, { plannedSets: v })} step={1} min={1} />
                   <NumField label="REPS" value={ex.plannedReps} onChange={v => updateExercise(idx, { plannedReps: v })} step={1} min={1} />
                   <NumField label="REPOS (s)" value={ex.restSec} onChange={v => updateExercise(idx, { restSec: v })} step={15} min={0} />
@@ -191,8 +191,8 @@ export function RoutineEditor({
               </Card>
             </View>
           ))}
-          <Touch style={{ marginTop: 16, height: 56, backgroundColor: Clr.white5, borderWidth: 1, borderColor: `${theme.selected}66`, borderStyle: 'dashed', alignItems: 'center', justifyContent: 'center' }} onPress={() => { void loadExerciseCatalog().then(() => setIsPicking(true)); }}>
-            <View style={[ss.row, { gap: 12 }]}>
+          <Touch style={{ marginTop: Sp[4], height: 56, backgroundColor: Clr.white5, borderWidth: 1, borderColor: `${theme.selected}66`, borderStyle: 'dashed', alignItems: 'center', justifyContent: 'center' }} onPress={() => { void loadExerciseCatalog().then(() => setIsPicking(true)); }}>
+            <View style={[ss.row, { gap: Sp[3] }]}>
               <Plus size={18} color={theme.selected} />
               <Text style={[ss.label, { color: theme.selected }]}>AJOUTER UN EXERCICE</Text>
             </View>
@@ -210,13 +210,13 @@ function NumField({ label, value, onChange, step, min }: { label: string; value:
   const theme = useTheme();
   return (
     <View style={{ flex: 1 }}>
-      <Text style={[ss.sm, { color: theme.mute, marginBottom: 4 }]}>{label}</Text>
-      <View style={[ss.row, { gap: 4 }]}>
+      <Text style={[ss.sm, { color: theme.mute, marginBottom: Sp[1] }]}>{label}</Text>
+      <View style={[ss.row, { gap: Sp[1] }]}>
         <Touch onPress={() => onChange(Math.max(min, value - step))} style={{ width: 32, height: 40, backgroundColor: theme.surface, alignItems: 'center', justifyContent: 'center' }}>
           <Minus size={12} color={theme.mute} />
         </Touch>
         <View style={{ flex: 1, backgroundColor: theme.surface, height: 40, alignItems: 'center', justifyContent: 'center' }}>
-          <Text style={{ color: theme.title, fontFamily: FontMono, fontWeight: Fw.value, fontSize: 14 }}>{value}</Text>
+          <Text style={{ color: theme.title, fontFamily: FontMono, fontWeight: Fw.value, fontSize: Fs.body }}>{value}</Text>
         </View>
         <Touch onPress={() => onChange(value + step)} style={{ width: 32, height: 40, backgroundColor: theme.surface, alignItems: 'center', justifyContent: 'center' }}>
           <Plus size={12} color={theme.mute} />
@@ -231,7 +231,7 @@ const MuscleFilterButton = React.memo(function MuscleFilterButton({
 }: { muscleId: string; label: string; isActive: boolean; onPress: (id: string) => void }) {
   const theme = useTheme();
   return (
-    <Touch onPress={() => onPress(muscleId)} style={{ paddingHorizontal: 16, paddingVertical: 8, borderWidth: 1, backgroundColor: isActive ? Clr.gold20 : Clr.white5, borderColor: isActive ? theme.selected : Clr.white5 }}>
+    <Touch onPress={() => onPress(muscleId)} style={{ paddingHorizontal: Sp[4], paddingVertical: Sp[2], borderWidth: 1, backgroundColor: isActive ? Clr.gold20 : Clr.white5, borderColor: isActive ? theme.selected : Clr.white5 }}>
       <Text style={[ss.mdBlack, { color: isActive ? theme.selected : theme.mute }]}>{label}</Text>
     </Touch>
   );
@@ -259,20 +259,20 @@ function ExercisePicker({
     <Modal visible={visible} animationType="slide" transparent>
       <View style={{ flex: 1, backgroundColor: theme.bg }}>
         <View style={[ss.topBar, { backgroundColor: Clr.white5 }]}>
-          <View style={[ss.rowBetween, { marginBottom: 24 }]}>
+          <View style={[ss.rowBetween, { marginBottom: Sp[6] }]}>
             <Heading level={2} style={{ marginBottom: 0 }} subtitle="Free Exercise DB">CATALOGUE</Heading>
             <Touch onPress={() => { onClose(); setSearch(''); setFilterMuscle(null); }} style={ss.iconBtn}>
               <X size={20} color={theme.mute} />
             </Touch>
           </View>
 
-          <View style={[ss.row, { backgroundColor: Clr.white5, borderWidth: 1, borderColor: Clr.white5, paddingHorizontal: 16, paddingVertical: 4, marginBottom: 16 }]}>
-            <Search size={16} color={theme.mute} style={{ marginRight: 12 }} />
-            <TextInput style={{ flex: 1, height: 48, fontSize: 14, fontWeight: Fw.value, color: theme.title, backgroundColor: 'transparent', fontFamily: FontSans }} placeholder="Rechercher..." placeholderTextColor="rgba(255,255,255,0.2)" value={search} onChangeText={setSearch} />
+          <View style={[ss.row, { backgroundColor: Clr.white5, borderWidth: 1, borderColor: Clr.white5, paddingHorizontal: Sp[4], paddingVertical: Sp[1], marginBottom: Sp[4] }]}>
+            <Search size={16} color={theme.mute} style={{ marginRight: Sp[3] }} />
+            <TextInput style={{ flex: 1, height: 48, fontSize: Fs.body, fontWeight: Fw.value, color: theme.title, backgroundColor: 'transparent', fontFamily: FontSans }} placeholder="Rechercher..." placeholderTextColor={Clr.white20} value={search} onChangeText={setSearch} />
           </View>
 
-          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ flexDirection: 'row', gap: 8 }}>
-            <Touch onPress={() => setFilterMuscle(null)} style={{ paddingHorizontal: 16, paddingVertical: 8, borderWidth: 1, backgroundColor: !filterMuscle ? Clr.gold20 : Clr.white5, borderColor: !filterMuscle ? theme.selected : Clr.white5 }}>
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ flexDirection: 'row', gap: Sp[2] }}>
+            <Touch onPress={() => setFilterMuscle(null)} style={{ paddingHorizontal: Sp[4], paddingVertical: Sp[2], borderWidth: 1, backgroundColor: !filterMuscle ? Clr.gold20 : Clr.white5, borderColor: !filterMuscle ? theme.selected : Clr.white5 }}>
               <Text style={[ss.mdBlack, { color: !filterMuscle ? theme.selected : theme.mute }]}>Tous</Text>
             </Touch>
             {Object.entries(MUSCLES).map(([id, label]) => (
@@ -285,11 +285,11 @@ function ExercisePicker({
           data={results}
           keyExtractor={(item: ExerciseEntry) => item.id}
           style={{ flex: 1 }}
-          contentContainerStyle={{ padding: 24, paddingBottom: 100 }}
+          contentContainerStyle={{ padding: Sp[6], paddingBottom: Sp[25] }}
           renderItem={({ item: ex }: { item: ExerciseEntry }) => (
-            <Card variant="flat" style={[ss.row, { gap: 12, paddingVertical: 16, paddingHorizontal: 20, backgroundColor: Clr.white5, marginBottom: 12 }]} onPress={() => onPick(ex)}>
+            <Card variant="flat" style={[ss.row, { gap: Sp[3], paddingVertical: Sp[4], paddingHorizontal: Sp[5], backgroundColor: Clr.white5, marginBottom: Sp[3] }]} onPress={() => onPick(ex)}>
               <View style={{ flex: 1 }}>
-                <Text style={{ fontSize: 16, fontWeight: Fw.value, color: theme.title, textTransform: 'uppercase', letterSpacing: -0.4, fontFamily: FontSans }}>{ex.n}</Text>
+                <Text style={{ fontSize: Fs.base, fontWeight: Fw.value, color: theme.title, textTransform: 'uppercase', letterSpacing: Ls.tn0_4, fontFamily: FontSans }}>{ex.n}</Text>
                 <Text style={[ss.mdBlack, { color: theme.mute }]}>{MUSCLES[ex.pm[0] ?? '']} • {ex.eq}</Text>
               </View>
               {onViewDetail && (
@@ -318,38 +318,38 @@ function ExerciseDetail({ exercise, onClose }: { exercise: ExerciseEntry | null;
   const catMap: Record<string, string> = { strength: 'Force', stretching: 'Étirement', cardio: 'Cardio', plyometrics: 'Pliométrie', powerlifting: 'Force max', strongman: 'Homme fort', olympic_weightlifting: 'Haltérophilie' };
 
   const Badge = ({ children, gold }: { children: React.ReactNode; gold?: boolean }) => (
-    <View style={{ backgroundColor: gold ? Clr.gold10 : Clr.white5, borderWidth: 1, borderColor: gold ? Clr.gold20 : Clr.white10, paddingHorizontal: 12, paddingVertical: 6 }}>
+    <View style={{ backgroundColor: gold ? Clr.gold10 : Clr.white5, borderWidth: 1, borderColor: gold ? Clr.gold20 : Clr.white10, paddingHorizontal: Sp[3], paddingVertical: Sp[1.5] }}>
       <Text style={[ss.mdBlack, { color: gold ? theme.selected : theme.mute }]}>{children}</Text>
     </View>
   );
 
   return (
     <Modal visible={true} transparent animationType="fade" onRequestClose={onClose}>
-      <View style={[ss.sheetOverlay, { backgroundColor: 'rgba(0,0,0,0.75)' }]}>
+      <View style={[ss.sheetOverlay, { backgroundColor: Clr.black75 }]}>
         <Pressable style={StyleSheet.absoluteFill} onPress={onClose} />
         <View style={[ss.sheet, { backgroundColor: theme.surface, maxHeight: '75%' }]}>
           <View style={ss.grabberWrap}><View style={ss.grabber} /></View>
-          <View style={[ss.rowBetween, { alignItems: 'flex-start', paddingHorizontal: 24, paddingBottom: 16, borderBottomWidth: 1, borderBottomColor: Clr.white5 }]}>
-            <View style={{ flex: 1, paddingRight: 16 }}>
-              <Text style={[ss.label, { color: theme.selected, marginBottom: 4 }]}>{musclePrimary.toUpperCase()}</Text>
-              <Text style={{ fontSize: 20, fontWeight: Fw.value, color: theme.title, textTransform: 'uppercase', letterSpacing: -0.4, fontFamily: FontSans }}>{exercise.n}</Text>
+          <View style={[ss.rowBetween, { alignItems: 'flex-start', paddingHorizontal: Sp[6], paddingBottom: Sp[4], borderBottomWidth: 1, borderBottomColor: Clr.white5 }]}>
+            <View style={{ flex: 1, paddingRight: Sp[4] }}>
+              <Text style={[ss.label, { color: theme.selected, marginBottom: Sp[1] }]}>{musclePrimary.toUpperCase()}</Text>
+              <Text style={{ fontSize: Fs.t20, fontWeight: Fw.value, color: theme.title, textTransform: 'uppercase', letterSpacing: Ls.tn0_4, fontFamily: FontSans }}>{exercise.n}</Text>
             </View>
-            <Touch onPress={onClose} style={{ width: 36, height: 36, backgroundColor: Clr.white5, alignItems: 'center', justifyContent: 'center', marginTop: 4 }}>
+            <Touch onPress={onClose} style={{ width: 36, height: 36, backgroundColor: Clr.white5, alignItems: 'center', justifyContent: 'center', marginTop: Sp[1] }}>
               <X size={18} color={theme.mute} />
             </Touch>
           </View>
 
-          <ScrollView style={{ maxHeight: 400 }} contentContainerStyle={{ padding: 24, paddingBottom: 40 }}>
-            <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginBottom: 24 }}>
+          <ScrollView style={{ maxHeight: 400 }} contentContainerStyle={{ padding: Sp[6], paddingBottom: Sp[10] }}>
+            <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: Sp[2], marginBottom: Sp[6] }}>
               {exercise.eq && <Badge>{exercise.eq}</Badge>}
               {exercise.lvl && <Badge>{levelMap[exercise.lvl] ?? exercise.lvl}</Badge>}
               {exercise.cat && <Badge gold>{catMap[exercise.cat] ?? exercise.cat}</Badge>}
               {exercise.force && <Badge>{forceMap[exercise.force] ?? exercise.force}</Badge>}
             </View>
             {muscleSecondary && (
-              <View style={{ marginBottom: 20 }}>
-                <Text style={[ss.label, { color: theme.mute, marginBottom: 8 }]}>MUSCLES SECONDAIRES</Text>
-                <Text style={{ fontSize: 14, fontWeight: Fw.value, color: theme.title, fontFamily: FontSans }}>{muscleSecondary}</Text>
+              <View style={{ marginBottom: Sp[5] }}>
+                <Text style={[ss.label, { color: theme.mute, marginBottom: Sp[2] }]}>MUSCLES SECONDAIRES</Text>
+                <Text style={{ fontSize: Fs.body, fontWeight: Fw.value, color: theme.title, fontFamily: FontSans }}>{muscleSecondary}</Text>
               </View>
             )}
           </ScrollView>

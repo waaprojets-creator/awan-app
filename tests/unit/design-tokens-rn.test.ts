@@ -21,12 +21,6 @@ const DEFINITION_FILES = new Set([
   'src/constants/typography.ts',
 ]);
 
-/** Exclusion TEMPORAIRE : SportScreen.tsx est entièrement réécrit par la PR #6 (découpage).
- *  À retirer dans la PR #6, qui doit purger ses fichiers avant fusion. */
-const TEMPORARY_EXCLUSIONS = new Set([
-  'src/screens/SportScreen.tsx',
-]);
-
 const SPACING_KEYS =
   'padding|paddingHorizontal|paddingVertical|paddingTop|paddingBottom|paddingLeft|paddingRight|paddingStart|paddingEnd|' +
   'margin|marginHorizontal|marginVertical|marginTop|marginBottom|marginLeft|marginRight|marginStart|marginEnd|gap|rowGap|columnGap';
@@ -56,7 +50,7 @@ const SRC_FILES = walk(join(ROOT, 'src'))
   .filter(f => ['.ts', '.tsx', '.js', '.jsx'].includes(extname(f)))
   .map(f => relative(ROOT, f).split('\\').join('/'))
   .filter(f => !f.includes('/__mocks__/'))
-  .filter(f => !DEFINITION_FILES.has(f) && !TEMPORARY_EXCLUSIONS.has(f));
+  .filter(f => !DEFINITION_FILES.has(f));
 
 function offenders(src: string): string[] {
   const out: string[] = [];

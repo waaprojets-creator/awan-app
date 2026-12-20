@@ -3,7 +3,7 @@ import type { SetKind } from '../../data/schemas/sport/exerciseSet';
 import type { CycleLetter } from '../../data/schemas/sport/routine';
 import type { AwanTheme } from '../../hooks/useTheme';
 import { FontMono } from '../../constants/typography';
-import { Fs, Fw, Ls, Clr } from '../../theme/tokens';
+import { Fs, Fw, Ls, Clr, Sp } from '../../theme/tokens';
 import type { MuscleId } from '../../components/BodySvg';
 
 export const ACTIVE_SESSION_KEY = 'awan.sport.activeSession';
@@ -22,8 +22,8 @@ export function setKindColor(kind: SetKind, theme: AwanTheme): string {
   switch (kind) {
     case 'warmup': return theme.mute;
     case 'working': return theme.selected;
-    case 'drop': return '#FB923C';
-    case 'failure': return '#F87171';
+    case 'drop': return Clr.amber;
+    case 'failure': return Clr.rose;
   }
 }
 
@@ -100,11 +100,11 @@ export const ss = StyleSheet.create({
   xs: { fontFamily: FontMono, fontSize: Fs.xs, fontWeight: Fw.display, textTransform: 'uppercase', letterSpacing: Ls.xs_02 },
   xxs: { fontFamily: FontMono, fontSize: Fs.xxs, fontWeight: Fw.display, textTransform: 'uppercase', letterSpacing: Ls.xxs_02 },
   iconBtn: { width: 40, height: 40, backgroundColor: Clr.white5, alignItems: 'center', justifyContent: 'center' },
-  topBar: { paddingHorizontal: 24, paddingTop: 48, paddingBottom: 24, borderBottomWidth: 1, borderBottomColor: Clr.white5 },
+  topBar: { paddingHorizontal: Sp[6], paddingTop: Sp[12], paddingBottom: Sp[6], borderBottomWidth: 1, borderBottomColor: Clr.white5 },
   sheetOverlay: { flex: 1, justifyContent: 'flex-end' },
   sheet: { width: '100%', maxWidth: 512, alignSelf: 'center', borderTopWidth: 1, borderTopColor: Clr.white10, overflow: 'hidden' },
-  grabberWrap: { alignItems: 'center', paddingTop: 12, paddingBottom: 4 },
+  grabberWrap: { alignItems: 'center', paddingTop: Sp[3], paddingBottom: Sp[1] },
   grabber: { width: 40, height: 4, backgroundColor: Clr.white20 },
-  statHalf: { width: '47%', flexGrow: 1, padding: 16 },
+  statHalf: { width: '47%', flexGrow: 1, padding: Sp[4] },
 });
 
