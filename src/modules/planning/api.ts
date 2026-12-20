@@ -24,8 +24,12 @@ export class Planner {
     private readonly config: Partial<SchedulerConfig> = {},
   ) {}
 
-  async saveTask(task: ScheduleTaskLatest): Promise<void> {
-    await this.storage.set(taskKey(task), task);
+  async saveTask(task: ScheduleTaskLatest, now: number = Date.now()): Promise<void> {
+    // Latence à l'effort (J8) : instant de complétion, effacé si la tâche est rouverte.
+    const stamped: ScheduleTaskLatest = task.status === 'done'
+      ? { ...task, completedAt: task.completedAt ?? now }
+      : task.completedAt != null ? { ...task, completedAt: null } : task;
+    await this.storage.set(taskKey(stamped), stamped);
     eventBus.emit('task.modified', { taskId: task.id });
   }
 
@@ -108,6 +112,7 @@ export class Planner {
       status: params.scheduledDate ? 'active' : null,
       timeCategory: null,
       rrule: params.rrule ?? null,
+      createdAt: Date.now(),
     };
     await this.saveTask(task);
     return task;

@@ -11,6 +11,9 @@ import { WeeklyTimeService } from '../services/weeklyTimeService';
 import type { WeekTimeSummaryLatest } from '../data/schemas/time/weekTime';
 import { eventBus } from '../data/events/bus';
 import { ds } from '../utils/storage';
+import { ConativeService, CONATIVE_WINDOW_DAYS, type ConativeSummary } from '../services/conativeService';
+import { CET_ALERT, CET_TARGET } from '../modules/time/timeFrame';
+import { DEPLETION_ALERT } from '../modules/conative/conative';
 import { getAdviceText } from '../constants/coachAdvice';
 import type { AssessmentLatest, Advice, RuleResult } from '../data/schemas/coach/assessment';
 import type { ForecastLatest } from '../data/schemas/coach/forecast';
@@ -68,6 +71,39 @@ function DiagnosisCard({ diagnosis }: { diagnosis: SystemDiagnosis }) {
             {`Proposition : ${diagnosis.proposals.join(' ; ')}.`}
           </Text>
         )}
+      </View>
+    </View>
+  );
+}
+
+/** Conatif (J8) : C_et par domaine, latence à l'effort, fatigue décisionnelle. */
+function ConativeCard({ summary }: { summary: ConativeSummary }) {
+  const theme = useTheme();
+  const tone = (cet: number) => (cet >= CET_TARGET ? theme.statusOk : cet >= CET_ALERT ? theme.statusWarn : theme.danger);
+  const lat = summary.latency;
+  const latLabel = lat.medianH === null ? 'pas encore mesurée'
+    : lat.medianH < 24 ? `${lat.medianH.toFixed(1).replace('.', ',')} h` : `${(lat.medianH / 24).toFixed(1).replace('.', ',')} j`;
+  const chk = summary.lastCheckin;
+  const line = { fontFamily: FontSans, fontSize: Fs.sm, fontWeight: Fw.body, color: theme.text, lineHeight: Math.round(Fs.sm * 1.6) };
+  return (
+    <View style={[s.card, { borderColor: Clr.white10, backgroundColor: theme.surface, marginBottom: Sp[6] }]}>
+      <View style={{ paddingTop: Sp[0.5] }}><CalendarClock size={20} color={theme.selected} /></View>
+      <View style={{ flex: 1, gap: Sp[1] }}>
+        <Text style={[T.label, { color: theme.selected }]}>{`VOULOIR / FAIRE · ${CONATIVE_WINDOW_DAYS} J`}</Text>
+        {summary.byDomain.length === 0 ? (
+          <Text style={line}>Aucune tâche planifiée sur la période.</Text>
+        ) : summary.byDomain.map((d) => (
+          <View key={d.domain} style={{ flexDirection: 'row', justifyContent: 'space-between', gap: Sp[3] }}>
+            <Text style={line}>{d.domain.toUpperCase()}</Text>
+            <Text style={{ fontFamily: FontMono, fontSize: Fs.sm, fontWeight: Fw.display, color: tone(d.cet) }}>
+              {`${Math.round(d.cet * 100)} % · ${d.completed}/${d.planned}`}
+            </Text>
+          </View>
+        ))}
+        <Text style={line}>{`Latence à l'effort (création → fait, médiane) : ${latLabel}${lat.n > 0 ? ` sur ${lat.n} tâche${lat.n > 1 ? 's' : ''}` : ''}.`}</Text>
+        <Text style={[line, chk && chk.score >= DEPLETION_ALERT ? { color: theme.danger } : null]}>
+          {chk ? `Fatigue décisionnelle (${chk.date}) : ${chk.score}/100.` : 'Fatigue décisionnelle : aucun relevé cette semaine (Journal).'}
+        </Text>
       </View>
     </View>
   );
@@ -150,6 +186,19 @@ export default function CoachScreen(_props: NavProps): React.ReactElement {
   const [activeTab, setActiveTab] = useState<TabKey>('sport');
   const [week, setWeek] = useState<WeekTimeSummaryLatest | null>(null);
   const [diagnosis, setDiagnosis] = useState<SystemDiagnosis | null>(null);
+  const [conative, setConative] = useState<ConativeSummary | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    const load = () => {
+      ConativeService.summary(today)
+        .then((c) => { if (active) setConative(c); })
+        .catch((err) => console.error('[CoachScreen] conative failed:', err));
+    };
+    load();
+    const offs = [eventBus.on('task.modified', load), eventBus.on('conative.checkin', load)];
+    return () => { active = false; for (const off of offs) off(); };
+  }, [today]);
 
   // Diagnostic système (J4) : la semaine passée doit être bilantée (persistée)
   // pour que les règles système la lisent ; relu après chaque évaluation.
@@ -194,6 +243,7 @@ export default function CoachScreen(_props: NavProps): React.ReactElement {
       <ScreenHeader tag="SYSTÈME · COACH" title="CONSEILLER IA" />
 
       {diagnosis !== null && <DiagnosisCard diagnosis={diagnosis} />}
+      {conative !== null && <ConativeCard summary={conative} />}
 
       <Touch onPress={() => void runAll(today)} disabled={loading} style={{ marginBottom: error ? 8 : 24 }}>
         <View style={[s.analyzeBtn, { borderColor: `${theme.selected}4D`, backgroundColor: `${theme.selected}0D`, opacity: loading ? 0.5 : 1 }]}>

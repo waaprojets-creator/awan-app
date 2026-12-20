@@ -89,6 +89,13 @@ export const ScheduleTaskV5Schema = ScheduleTaskV4Schema.extend({
    * Optionnel : rétrocompatible sans migration (absent = non renseigné).
    */
   delegationCostPerHour: z.number().positive().nullable().optional(),
+  /**
+   * Horodatages (J8, latence à l'effort), optionnels et rétrocompatibles :
+   * absents sur les tâches antérieures, qui sont alors exclues de la mesure.
+   * `completedAt` est posé par Planner.saveTask au passage à « done ».
+   */
+  createdAt: TimestampSchema.optional(),
+  completedAt: TimestampSchema.nullable().optional(),
 });
 
 export type ScheduleTaskV1 = z.infer<typeof ScheduleTaskV1Schema>;

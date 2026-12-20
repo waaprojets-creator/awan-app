@@ -445,6 +445,7 @@ export default function PlanningScreen() {
         delegationCostPerHour: aiTimeCategory === 'friction' && Number(aiDelegationCost.replace(',', '.')) > 0
           ? Number(aiDelegationCost.replace(',', '.'))
           : null,
+        createdAt: Date.now(),
       });
       setAiTitle('');
       setAiDuration('30');
