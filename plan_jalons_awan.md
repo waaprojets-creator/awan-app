@@ -310,9 +310,9 @@ Le Deep Work est le multiplicateur de tout le reste. Le protéger est non-négoc
 
 ### Critères de sortie
 
-- [ ] Blocs Deep Work inviolables par le scheduler
-- [ ] Ratio T_production réel/nominal affiché dans le bilan hebdomadaire
-- [ ] N-Back désactivé par défaut, activable dans les paramètres
+- [x] Blocs Deep Work inviolables par le scheduler — bloc étiqueté « deep work » placé avant toute autre tâche, verrouillé, jamais chevauché (testé)
+- [x] Ratio T_production réel/nominal affiché dans le bilan hebdomadaire — carte DEEP WORK · RÉEL / NOMINAL (Analyse > Temps), bilan hebdo V2 ; non vu à l'écran
+- [x] N-Back désactivé par défaut, activable dans les paramètres — Réglages > Cognitif, vu sur émulateur le 20.12.2026 ; partie non jouée à l'écran
 
 ---
 
@@ -402,7 +402,7 @@ expo-sqlite WAL (< 0.5ms)
 | J4 | 5 sem | Coach systémique | ✅ critères atteints (émulateur) | Moteur : conditions combinées (`all`), `requireData`, sources dérivées (`system.week`, `islam.prayer.missed`) ; 5 règles système sourcées ; diagnostic synthétique en tête du Coach (cause + propositions) | Adhérence nutrition non mesurée (remplacée par le sommeil) ; intégration VHN reportée à J6 ; perf sport = tonnage (charge réalisée, pas force) | Après J2 + J3 |
 | J5 | 2 sem | Sommeil profond | ✅ critères atteints (partiellement vus sur émulateur) | SleepEntry V3 (latence, réveils, profondeur, recoveryScore sourcé NSF 2017), saisie étendue, récupération dans le résumé du jour, corrélation nuit → lendemain (tonnage, C_et) | Corrélation non vue à l'écran ; le Coach ne lit pas encore recoveryScore ; seuils NSF repris du communiqué (texte intégral non relu) | Après J0 |
 | J6 | 3 sem | Économétrique | ✅ critères atteints (partiellement vus sur émulateur) | Profil financier local, VHN (production cochée), runway, coût de délégation par tâche, badge « À déléguer », écran Économie, exclusion de la sauvegarde + audit CI | Badge et calcul avec profil non vus à l'écran ; profil financier perdu à la restauration d'une sauvegarde (voulu) ; coût saisissable à la création seulement | Après J2 |
-| J7 | 3 sem | Cognitive | ❌ 0 % | Rien | Type Deep Work verrouillé, ratio réel / nominal, N-Back optionnel | Après J3 |
+| J7 | 3 sem | Cognitive | ✅ critères atteints (partiellement vus sur émulateur) | Bouton Deep Work (Planifier), durée minimale réglable, blocs prioritaires et verrouillés, ratio réel/nominal dans le bilan (V2), N-Back 2-back derrière un réglage | N-Back non corrélé à la journée (score seulement stocké) ; ratio et partie N-Back non vus à l'écran | Après J3 |
 | J8 | 4 sem | Conative + Photos | ❌ ≈ 2 % | Événement `photo.captured` déclaré seulement | C_et par domaine, latence à l'effort, questionnaire ego depletion, `expo-camera`, stockage chiffré, timeline photos | Après J2 |
 | J9 | 3-4 mois | Core natif | N/A | N/A | N/A | Si profiler l'exige |
 

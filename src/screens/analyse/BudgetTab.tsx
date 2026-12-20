@@ -10,7 +10,7 @@ import type { StatusVariant } from '../../components/ui/InstrumentCard';
 import { Touch } from '../../components/ui/Touch';
 import { useWeeklyTimeStore } from '../../hooks/useWeeklyTimeStore';
 import {
-  CET_ALERT, CET_TARGET, periodRange, shiftPeriod,
+  CET_ALERT, CET_TARGET, periodRange, shiftPeriod, deepWorkRatio,
   type Granularity, type TimeFrame,
 } from '../../modules/time/timeFrame';
 import { ds } from '../../utils/date';
@@ -251,6 +251,7 @@ export function BudgetTab() {
 
   const cetPct = frame.Cet === null ? '—' : `${(frame.Cet * 100).toFixed(1)}%`;
   const cetColor = frame.Cet === null ? theme.mute : STATUS_COLOR_MAP[cetStatus(frame.Cet)];
+  const deepRatio = deepWorkRatio(frame.deepWorkDoneH, frame.deepWorkPlannedH);
   const horsFrictionPct = frame.partHorsFriction === null ? '—' : `${(frame.partHorsFriction * 100).toFixed(1)}%`;
   const slices: Slice[] = [
     { label: 'PRODUCTION', hours: frame.T_production, color: theme.selected },
@@ -347,6 +348,16 @@ export function BudgetTab() {
           <View style={s.gridCell}>
             <InstrumentCard label="T SLACK" value={frame.T_slack.toFixed(1)} unit={unitLabel} status={slackStatus(frame.T_slack)} index={4} />
           </View>
+        </View>
+        {/* Deep Work réel / nominal (J7) : heures cochées / heures planifiées */}
+        <View style={{ marginTop: Sp[3] }}>
+          <InstrumentCard
+            label="DEEP WORK · RÉEL / NOMINAL"
+            value={deepRatio === null ? '—' : `${Math.round(deepRatio * 100)}%`}
+            status={deepRatio === null ? 'mute' : deepRatio >= CET_TARGET ? 'ok' : deepRatio >= CET_ALERT ? 'warn' : 'error'}
+            delta={`${(frame.deepWorkDoneH ?? 0).toFixed(1)}h faites / ${(frame.deepWorkPlannedH ?? 0).toFixed(1)}h planifiées`}
+            index={5}
+          />
         </View>
       </Card>
 

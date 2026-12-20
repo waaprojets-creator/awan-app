@@ -3,6 +3,7 @@ import { View, Text, ScrollView, TextInput as RNTextInput, Alert, Switch, Modal,
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTheme, useThemeMode } from '../hooks/useTheme';
 import { useAppStore } from '../store/appStore';
+import { DEEP_WORK_MIN_OPTIONS } from '../data/store/appStore';
 import { useAppState } from '../context/AppStateContext';
 import { Shield, Database, Key, Trash2, Navigation, Brain, BookOpen, Check, X, Activity } from 'lucide-react-native';
 import { HexagonLogo } from '../constants/icons';
@@ -28,6 +29,7 @@ const AWAN_LS_KEYS = [
   'awan.seed.loaded', 'awan.theme', 'awan.sport.activeSession',
   'awan.sport.bestOneRM', 'awan.sport.routineDraft', 'awan.mensuration.goals',
   'awan.nutrition.profile', 'awan.user.location', 'awan.coach.profiles',
+  'awan.nback-enabled', 'awan.deepwork-min',
 ];
 
 type CoachProfile = 'bodybuilding' | 'sports_medicine' | 'nutrition' | 'streetworkout';
@@ -141,6 +143,10 @@ export default function SettingsScreen() {
   const setTheme = useAppStore((s: any) => s.setTheme);
   const showNetworkBanner = useAppStore((s: any) => s.showNetworkBanner);
   const toggleNetworkBanner = useAppStore((s: any) => s.toggleNetworkBanner);
+  const nBackEnabled = useAppStore((s: any) => s.nBackEnabled);
+  const toggleNBack = useAppStore((s: any) => s.toggleNBack);
+  const deepWorkMinMin = useAppStore((s: any) => s.deepWorkMinMin);
+  const setDeepWorkMin = useAppStore((s: any) => s.setDeepWorkMin);
   const jitFactor = useAppStore((s: any) => s.jitFactor);
   const setJitFactor = useAppStore((s: any) => s.setJitFactor);
   const [purgeModal, setPurgeModal] = useState(false);
@@ -300,6 +306,44 @@ export default function SettingsScreen() {
                 ))}
               </View>
             </Card>
+          </View>
+
+          {/* COGNITIF (J7) */}
+          <View style={s.section}>
+            <Heading level={4} mono subtitle="Deep Work · N-Back" style={s.sectionHeading}>COGNITIF</Heading>
+            <View style={[s.card, { backgroundColor: theme.surface, borderColor: Clr.white5 }]}>
+              <View style={s.switchRow}>
+                <View style={{ flex: 1 }}>
+                  <Text style={[s.labelTitle, { color: theme.title }]}>DURÉE MINIMALE DEEP WORK</Text>
+                  <Text style={[s.labelDesc, { color: theme.mute }]}>Un bloc Deep Work plus court est allongé à cette durée</Text>
+                </View>
+                <View style={{ flexDirection: 'row', gap: Sp[1] }}>
+                  {DEEP_WORK_MIN_OPTIONS.map((m) => (
+                    <Touch key={m} onPress={() => setDeepWorkMin(m)}
+                      style={{ paddingHorizontal: Sp[2], paddingVertical: Sp[1.5], borderWidth: 1, borderColor: deepWorkMinMin === m ? theme.selected : Clr.white10 }}>
+                      <Text style={[s.labelDesc, { color: deepWorkMinMin === m ? theme.selected : theme.mute }]}>{m}</Text>
+                    </Touch>
+                  ))}
+                </View>
+              </View>
+              <View style={s.switchRow}>
+                <View style={{ flex: 1 }}>
+                  <Text style={[s.labelTitle, { color: theme.title }]}>N-BACK</Text>
+                  <Text style={[s.labelDesc, { color: theme.mute }]}>Exercice de mémoire de travail (désactivé par défaut)</Text>
+                </View>
+                <Switch
+                  value={nBackEnabled}
+                  onValueChange={toggleNBack}
+                  trackColor={{ false: Clr.white8, true: theme.statusWarn }}
+                  thumbColor={Clr.white}
+                />
+              </View>
+              {nBackEnabled && (
+                <Touch onPress={() => navigation.navigate('NBack' as never)} style={{ paddingVertical: Sp[3], alignItems: 'center', borderWidth: 1, borderColor: Clr.white10 }}>
+                  <Text style={[s.labelTitle, { color: theme.selected }]}>LANCER UNE PARTIE</Text>
+                </Touch>
+              )}
+            </View>
           </View>
 
           {/* CONNECTIVITÉ */}

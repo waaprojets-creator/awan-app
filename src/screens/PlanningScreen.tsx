@@ -35,6 +35,7 @@ import { ImportModal } from './planning/ImportModal';
 import { TimelineBar } from './planning/TimelineBar';
 import { SelDaySection } from './planning/SelDaySection';
 import { sp } from './planning/styles';
+import { useAppStore } from '../data/store/appStore';
 
 export default function PlanningScreen() {
   const insets = useSafeAreaInsets();
@@ -69,6 +70,9 @@ export default function PlanningScreen() {
   const [aiTimeCategory, setAiTimeCategory] = useState<'production' | 'friction' | 'slack' | 'somatique' | null>(null);
   // J6 : coût horaire de délégation, saisi pour une tâche de friction.
   const [aiDelegationCost, setAiDelegationCost] = useState('');
+  // J7 : bloc Deep Work (production, sanctuarisé, durée minimale réglable).
+  const [aiDeepWork, setAiDeepWork] = useState(false);
+  const deepWorkMinMin = useAppStore((st) => st.deepWorkMinMin);
 
   const [dayCounts, setDayCounts] = useState<Record<string, number>>({});
   const [todayCount, setTodayCount] = useState(0);
@@ -420,8 +424,9 @@ export default function PlanningScreen() {
     const taskMap = new Map(planner.tasks.map(t => [t.id, t]));
 
     const addAiTask = async () => {
-      const dur = parseInt(aiDuration, 10);
-      if (!aiTitle.trim() || isNaN(dur) || dur < 5) return;
+      const parsed = parseInt(aiDuration, 10);
+      if (!aiTitle.trim() || isNaN(parsed) || parsed < 5) return;
+      const dur = aiDeepWork ? Math.max(parsed, deepWorkMinMin) : parsed;
       const today = dsDate(new Date());
       await planner.saveTask({
         v: 5,
@@ -432,10 +437,10 @@ export default function PlanningScreen() {
         durationMin: dur,
         priority: aiPriority,
         domain: 'general',
-        tags: [],
+        tags: aiDeepWork ? ['deep work'] : [],
         dependsOn: [],
         status: 'active',
-        timeCategory: aiTimeCategory,
+        timeCategory: aiDeepWork ? 'production' : aiTimeCategory,
         rrule: null,
         delegationCostPerHour: aiTimeCategory === 'friction' && Number(aiDelegationCost.replace(',', '.')) > 0
           ? Number(aiDelegationCost.replace(',', '.'))
@@ -445,6 +450,7 @@ export default function PlanningScreen() {
       setAiDuration('30');
       setAiTimeCategory(null);
       setAiDelegationCost('');
+      setAiDeepWork(false);
     };
 
     return (
@@ -505,7 +511,13 @@ export default function PlanningScreen() {
                   })}
                 </View>
               </View>
-              {aiTimeCategory === 'friction' && (
+              <Touch onPress={() => { const next = !aiDeepWork; setAiDeepWork(next); if (next) setAiTimeCategory('production'); }}
+                style={{ height: 40, alignItems: 'center', justifyContent: 'center', borderWidth: 1, backgroundColor: aiDeepWork ? Clr.white10 : Clr.white5, borderColor: aiDeepWork ? theme.selected : theme.border }}>
+                <Text style={{ fontSize: Fs.xs, fontWeight: Fw.display, fontFamily: FontMono, color: aiDeepWork ? theme.selected : theme.mute }}>
+                  {aiDeepWork ? `DEEP WORK · BLOC PROTÉGÉ · ${deepWorkMinMin} MIN MINIMUM` : 'DEEP WORK'}
+                </Text>
+              </Touch>
+              {aiTimeCategory === 'friction' && !aiDeepWork && (
                 <View>
                   <Text style={[sp.label, { color: theme.mute, marginBottom: Sp[2] }]}>COÛT POUR DÉLÉGUER (PAR HEURE, FACULTATIF)</Text>
                   <TextInput

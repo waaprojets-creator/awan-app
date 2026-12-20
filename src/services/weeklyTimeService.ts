@@ -30,11 +30,12 @@ async function loadInputs(from: string, to: string): Promise<TimeInputs> {
 
 function toSummary(f: TimeFrame): WeekTimeSummaryLatest {
   return {
-    v: 1, weekStart: f.from, weekEnd: f.to, computedAt: Date.now(),
+    v: 2, weekStart: f.from, weekEnd: f.to, computedAt: Date.now(),
     sommeilH: f.sommeilH, T_production: f.T_production, T_friction: f.T_friction,
     T_slack: f.T_slack, T_somatique: f.T_somatique, T_eveil: f.T_eveil, nonClasseH: f.nonClasseH,
     planned: f.planned, completed: f.completed, Cet: f.Cet, partHorsFriction: f.partHorsFriction,
     alertFriction: f.alertFriction, alertCet: f.alertCet,
+    deepWorkPlannedH: f.deepWorkPlannedH, deepWorkDoneH: f.deepWorkDoneH,
   };
 }
 
@@ -66,7 +67,8 @@ export const WeeklyTimeService = {
   async getWeek(weekStart: string): Promise<WeekTimeSummaryLatest> {
     const start = isoWeekStart(weekStart);
     const stored = await (await getStorage()).get(key(start), migrateWeekTimeSummary);
-    return stored ?? WeeklyTimeService.summarize(start);
+    // Bilan antérieur à V2 (Deep Work inconnu) : recalculé une fois.
+    return stored && stored.deepWorkPlannedH !== null ? stored : WeeklyTimeService.summarize(start);
   },
 
   /** `count` semaines finissant par celle de `lastWeekStart`, de la plus ancienne à la plus récente. */
@@ -113,7 +115,8 @@ export const WeeklyTimeService = {
 export function summaryToFrame(s: WeekTimeSummaryLatest): TimeFrame {
   return {
     from: s.weekStart, to: s.weekEnd, days: 7, periodHours: 168,
-    sommeilH: s.sommeilH, T_production: s.T_production, productionDoneH: null, T_friction: s.T_friction,
+    sommeilH: s.sommeilH, T_production: s.T_production, productionDoneH: null,
+    deepWorkPlannedH: s.deepWorkPlannedH, deepWorkDoneH: s.deepWorkDoneH, T_friction: s.T_friction,
     T_slack: s.T_slack, T_somatique: s.T_somatique, T_eveil: s.T_eveil, nonClasseH: s.nonClasseH,
     planned: s.planned, completed: s.completed, Cet: s.Cet, partHorsFriction: s.partHorsFriction,
     frictionLimitH: FRICTION_MAX_H_PER_WEEK, alertFriction: s.alertFriction, alertCet: s.alertCet,

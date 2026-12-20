@@ -6,6 +6,24 @@ type Theme = 'dark' | 'light' | 'black';
 const THEME_KEY          = 'awan.theme';
 const JIT_KEY            = 'awan.jit-factor';
 const NETWORK_BANNER_KEY = 'awan.network-banner';
+const NBACK_KEY          = 'awan.nback-enabled';
+const DEEPWORK_MIN_KEY   = 'awan.deepwork-min';
+
+/** Durée minimale d'un bloc Deep Work (J7), en minutes. */
+export const DEEP_WORK_MIN_DEFAULT = 90;
+export const DEEP_WORK_MIN_OPTIONS = [60, 90, 120] as const;
+
+function savedNBack(): boolean {
+  try { return safeStorage.get(NBACK_KEY) === 'true'; }
+  catch { return false; }
+}
+
+function savedDeepWorkMin(): number {
+  try {
+    const v = parseInt(safeStorage.get(DEEPWORK_MIN_KEY) ?? '', 10);
+    return (DEEP_WORK_MIN_OPTIONS as readonly number[]).includes(v) ? v : DEEP_WORK_MIN_DEFAULT;
+  } catch { return DEEP_WORK_MIN_DEFAULT; }
+}
 
 function savedTheme(): Theme {
   try {
@@ -33,6 +51,9 @@ interface AppState {
   jitFactor: number;
   isOfflineForced: boolean;
   showNetworkBanner: boolean;
+  /** N-Back (J7) : désactivé par défaut. */
+  nBackEnabled: boolean;
+  deepWorkMinMin: number;
   dataVersion: number;
   unlock: () => void;
   lock: () => void;
@@ -43,6 +64,8 @@ interface AppState {
   setJitFactor: (v: number) => void;
   toggleOffline: () => void;
   toggleNetworkBanner: () => void;
+  toggleNBack: () => void;
+  setDeepWorkMin: (min: number) => void;
   bumpDataVersion: () => void;
 }
 
@@ -55,6 +78,8 @@ export const useAppStore = create<AppState>((set) => ({
   jitFactor: savedJitFactor(),
   isOfflineForced: false,
   showNetworkBanner: savedNetworkBanner(),
+  nBackEnabled: savedNBack(),
+  deepWorkMinMin: savedDeepWorkMin(),
   dataVersion: 0,
   unlock: () => set({ isUnlocked: true }),
   lock:   () => set({ isUnlocked: false }),
@@ -65,6 +90,8 @@ export const useAppStore = create<AppState>((set) => ({
     theme: savedTheme(),
     jitFactor: savedJitFactor(),
     showNetworkBanner: savedNetworkBanner(),
+    nBackEnabled: savedNBack(),
+    deepWorkMinMin: savedDeepWorkMin(),
     ready: true,
   }),
   bumpDataVersion: () => set((s) => ({ dataVersion: s.dataVersion + 1 })),
@@ -83,6 +110,15 @@ export const useAppStore = create<AppState>((set) => ({
     set({ jitFactor: v });
   },
   toggleOffline: () => set((s) => ({ isOfflineForced: !s.isOfflineForced })),
+  toggleNBack: () => set((s) => {
+    const next = !s.nBackEnabled;
+    try { safeStorage.set(NBACK_KEY, String(next)); } catch { /* ok */ }
+    return { nBackEnabled: next };
+  }),
+  setDeepWorkMin: (min) => {
+    try { safeStorage.set(DEEPWORK_MIN_KEY, String(min)); } catch { /* ok */ }
+    set({ deepWorkMinMin: min });
+  },
   toggleNetworkBanner: () => set((s) => {
     const next = !s.showNetworkBanner;
     try { safeStorage.set(NETWORK_BANNER_KEY, String(next)); } catch { /* ok */ }

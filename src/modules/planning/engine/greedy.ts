@@ -55,16 +55,19 @@ export function buildSchedule(
   }
 
   // Le reste (sans heure fixe, ou heure indicative en priorité 2-3) = placement greedy
+  // Blocs sanctuarisés sans heure (Deep Work notamment, J7) placés d'abord :
+  // leur créneau est réservé avant toute tâche ordinaire, friction comprise,
+  // et verrouillé. Puis priorité 1 < 2 < 3.
   const flexible = active
     .filter(t => !isAnchor(t))
-    .sort((a, b) => a.priority - b.priority); // priority 1 < 2 < 3
+    .sort((a, b) => Number(isSanctuarized(b)) - Number(isSanctuarized(a)) || a.priority - b.priority);
 
   for (const task of flexible) {
     const slot = findBestSlot(task, placed, occupied, cfg);
     if (!slot) {
       unscheduled.push(task.id);
     } else {
-      place(slot);
+      place(isSanctuarized(task) ? { ...slot, locked: true } : slot);
     }
   }
 

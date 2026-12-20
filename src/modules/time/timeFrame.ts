@@ -1,5 +1,6 @@
 import type { ScheduleTaskLatest } from '@/data/schemas/planning/scheduleTask';
 import { plannedOn, isOccurrenceDone } from '@/modules/planning/occurrences';
+import { isDeepWork } from '@/modules/planning/sanctuary';
 import { addDaysIso } from '@/utils/date';
 
 /** Cible CLAUDE.md : T_friction < 15 h par semaine (alerte au-delà). */
@@ -28,6 +29,9 @@ export interface TimeFrame {
    * null pour une vue reconstruite d'un bilan stocké (non persisté).
    */
   productionDoneH: number | null;
+  /** Deep Work (J7) : nominal = heures planifiées, réel = heures cochées. */
+  deepWorkPlannedH: number | null;
+  deepWorkDoneH: number | null;
   T_friction: number;
   T_slack: number;
   T_somatique: number;
@@ -49,6 +53,11 @@ const r1 = (v: number) => Math.round(v * 10) / 10;
 const r3 = (v: number) => Math.round(v * 1000) / 1000;
 
 /** Bilan temporel du jour `from` au jour `to` inclus, à partir de données réelles. */
+/** Ratio Deep Work réel / nominal (J7) ; null si rien de planifié ou inconnu. */
+export function deepWorkRatio(doneH: number | null, plannedH: number | null): number | null {
+  return doneH === null || plannedH === null || plannedH <= 0 ? null : doneH / plannedH;
+}
+
 export function computeTimeFrame(from: string, to: string, inputs: TimeInputs): TimeFrame {
   let days = 0;
   let sommeil = 0;
@@ -56,6 +65,8 @@ export function computeTimeFrame(from: string, to: string, inputs: TimeInputs): 
   let planned = 0;
   let completed = 0;
   let productionDoneMin = 0;
+  let deepPlannedMin = 0;
+  let deepDoneMin = 0;
 
   for (let d = from; d <= to; d = addDaysIso(d, 1)) {
     days++;
@@ -67,6 +78,10 @@ export function computeTimeFrame(from: string, to: string, inputs: TimeInputs): 
       if (isDone) completed++;
       if (t.timeCategory) minutes[t.timeCategory] += t.durationMin;
       if (isDone && t.timeCategory === 'production') productionDoneMin += t.durationMin;
+      if (isDeepWork(t)) {
+        deepPlannedMin += t.durationMin;
+        if (isDone) deepDoneMin += t.durationMin;
+      }
     }
   }
 
@@ -85,6 +100,8 @@ export function computeTimeFrame(from: string, to: string, inputs: TimeInputs): 
     sommeilH: r1(sommeilH),
     T_production: r1(prod),
     productionDoneH: r1(productionDoneMin / 60),
+    deepWorkPlannedH: r1(deepPlannedMin / 60),
+    deepWorkDoneH: r1(deepDoneMin / 60),
     T_friction: r1(fric),
     T_slack: r1(slack),
     T_somatique: r1(sommeilH + soma),
