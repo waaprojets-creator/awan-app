@@ -1,5 +1,5 @@
 # AWAN — Plan Général & Jalons
-**Document de pilotage — 2026-06-04**
+**Document de pilotage, 2026-06-04 (tableau de bord mis à jour le 2026-12-20)**
 
 ---
 
@@ -382,20 +382,24 @@ expo-sqlite WAL (< 0.5ms)
 
 ## Tableau de bord des jalons
 
-| Jalon | Durée | Dimension AWAN | État actuel | Déclencheur |
-|---|---|---|---|---|
-| J0 | 3 sem | Fondation | Capacitor WebView | Immédiat |
-| J1 | 2 sem | Architecture | Calculs sync, pas de WAL | Après J0 |
-| J2 | 4 sem | Temporelle | ❌ Non implémentée | Après J1 |
-| J3 | 5 sem | Planning | ⚠️ Scheduler sans UI | Après J2 |
-| J4 | 5 sem | Coach systémique | ⚠️ 0 règle cross-domaine | Après J2+J3 |
-| J5 | 2 sem | Sommeil profond | ⚠️ Score grossier | Après J0 |
-| J6 | 3 sem | Économétrique | ❌ Non implémentée | Après J2 |
-| J7 | 3 sem | Cognitive | ❌ Non implémentée | Après J3 |
-| J8 | 4 sem | Conative + Photos | ❌/⚠️ Embryonnaire | Après J2 |
-| J9 | 3-4 mois | Core natif | N/A | Si profiler l'exige |
+**État au 20.12.2026** (commit `85e100f`, recherche dans le code par mots-clés, rien testé sur téléphone ; un élément nommé autrement a pu échapper).
 
-**Durée totale J0→J8 : ~31 semaines**
+| Jalon | Durée | Dimension AWAN | Avancement | Fait | Manque | Déclencheur |
+|---|---|---|---|---|---|---|
+| J0 | 3 sem | Fondation | ⚠️ À valider | Expo bare, WAL activé (`SqliteStorage.ts`), `tsc` 0 erreur, CI Tests obligatoire | Validation sur téléphone (en cours), écriture SQLite < 2 ms non mesurée | Immédiat |
+| J1 | 2 sem | Architecture | ❌ ≈ 0 % | `buildSchedule()` existe (thread UI) | Worker, dirty flag Coach, RRULE (tags `'recurring'` encore utilisés). `ScheduleTaskV4` existe déjà sans `rrule` : le schéma RRULE sera une V5 | Après J0 |
+| J2 | 4 sem | Temporelle | ⚠️ ≈ 40 % | `timeFrameworkService.ts` (T_production, T_friction, T_slack, C_et, 4 semaines glissantes), onglet Analyse > Budget (jauge C_et, alerte < 70 %) | Store hebdo, persistance SQLite (recalcul à chaque affichage), T_somatique, donut, alerte T_friction > 15 h, `week.summarized`, alerte Coach. **Définition de C_et à trancher** : code = (production + slack) / éveil, plan = complétées / planifiées | Après J1 |
+| J3 | 5 sem | Planning | ⚠️ ≈ 35 % | Timeline unifiée (`modules/planning/timeline.ts`, `TimelineView`) : tâches planifiées, sport, repas, prières accomplies, sommeil, mensurations, journal ; `planning.optimized` émis | Eau, événements libres, blocs `locked`, notifications headless (`expo-task-manager` absent), swipe + haptique, `planning.optimized` → Coach | Après J2 |
+| J4 | 5 sem | Coach systémique | ⚠️ ≈ 15 % | 26 règles dont 2 cross (`cross.sleep_workout`, `cross.underfueled_training`), forecast `cross.recovery_priority` | Les 4 règles systémiques du plan (allostatique, surcharge, dérive système, dérive axiologique), diagnostic synthétique en tête du Coach | Après J2+J3 |
+| J5 | 2 sem | Sommeil profond | ❌ ≈ 5 % | `SleepEntryV2` : durée, qualité 1-5, coucher, lever, `sleepScore` | Latence, réveils, profondeur, score de récupération sommeil, corrélation J+1, formulaire étendu | Après J0 |
+| J6 | 3 sem | Économétrique | ❌ 0 % | Rien | VHN, runway, coût de délégation, badge « À déléguer », écran dédié | Après J2 |
+| J7 | 3 sem | Cognitive | ❌ 0 % | Rien | Type Deep Work verrouillé, ratio réel / nominal, N-Back optionnel | Après J3 |
+| J8 | 4 sem | Conative + Photos | ❌ ≈ 2 % | Événement `photo.captured` déclaré seulement | C_et par domaine, latence à l'effort, questionnaire ego depletion, `expo-camera`, stockage chiffré, timeline photos | Après J2 |
+| J9 | 3-4 mois | Core natif | N/A | N/A | N/A | Si profiler l'exige |
+
+Les pourcentages sont une estimation grossière de la part des livrables présents, pas une mesure.
+
+**Durée totale J0→J8 : ~31 semaines** (estimation initiale du 04.06.2026, non réévaluée)
 **J9 : conditionnel, non planifié**
 
 ---
