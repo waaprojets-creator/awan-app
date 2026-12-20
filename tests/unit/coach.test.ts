@@ -15,7 +15,7 @@ const resolver = () => passthrough;
 describe('rulesLoader', () => {
   it('loads all bundled rules through the migrator', () => {
     const rules = loadDefaultRules();
-    expect(rules).toHaveLength(26);
+    expect(rules).toHaveLength(31);
     for (const r of rules) expect(r.v).toBe(1);
     const ids = rules.map((r) => r.id);
     expect(ids).toContain('sport.no_workout_7d');

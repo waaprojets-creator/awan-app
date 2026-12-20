@@ -2,7 +2,7 @@ import type { Condition } from '@/data/schemas/coach/signal';
 import type { Rule } from '@/data/schemas/coach/rule';
 import type { RuleResult } from '@/data/schemas/coach/assessment';
 import type { CoachContext } from '../types';
-import { analyzeSignal } from './analyzer';
+import { analyzeSignalDetailed } from './analyzer';
 
 /**
  * Evaluates a rule's condition against its analyzed signal value.
@@ -13,18 +13,22 @@ export async function scoreRule(rule: Rule, ctx: CoachContext): Promise<RuleResu
   if (!rule.enabled) {
     return { ruleId: rule.id, triggered: false, signalValue: 0, severity: rule.severity };
   }
-  const idx = rule.signalIndex;
-  const signal = rule.signals[idx];
-  if (!signal) {
-    throw new Error(`Rule ${rule.id}: signalIndex ${idx} out of range`);
+  const checks = [{ signalIndex: rule.signalIndex, condition: rule.condition }, ...(rule.all ?? [])];
+  let triggered = true;
+  let primary = 0;
+  for (const [i, check] of checks.entries()) {
+    const signal = rule.signals[check.signalIndex];
+    if (!signal) {
+      throw new Error(`Rule ${rule.id}: signalIndex ${check.signalIndex} out of range`);
+    }
+    const { value, n } = await analyzeSignalDetailed(signal, ctx);
+    if (i === 0) primary = value;
+    if ((rule.requireData && n === 0) || !matchesCondition(value, check.condition)) {
+      triggered = false;
+      break; // ET logique : inutile d'évaluer la suite (valeur principale déjà lue)
+    }
   }
-  const value = await analyzeSignal(signal, ctx);
-  return {
-    ruleId: rule.id,
-    triggered: matchesCondition(value, rule.condition),
-    signalValue: value,
-    severity: rule.severity,
-  };
+  return { ruleId: rule.id, triggered, signalValue: primary, severity: rule.severity };
 }
 
 export function matchesCondition(value: number, c: Condition): boolean {

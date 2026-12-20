@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "cross.prayers_missed",
+  "domain": "cross",
+  "name": "Dérive axiologique — prières obligatoires manquées",
+  "source": "https://doi.org/10.5402/2012/278730",
+  "signals": [
+    {
+      "type": "sum",
+      "source": "islam.prayer.missed",
+      "field": "missed",
+      "window": {
+        "days": 8
+      }
+    }
+  ],
+  "condition": {
+    "op": "gt",
+    "value": 2
+  },
+  "signalIndex": 0,
+  "requireData": true,
+  "severity": "warn",
+  "adviceKey": "coach.cross.prayers_missed",
+  "enabled": true
+}

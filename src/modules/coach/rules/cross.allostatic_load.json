@@ -1,0 +1,51 @@
+{
+  "v": 1,
+  "id": "cross.allostatic_load",
+  "domain": "cross",
+  "name": "Charge allostatique — friction élevée et intentions non tenues",
+  "source": "https://doi.org/10.1056/NEJM199801153380307",
+  "signals": [
+    {
+      "type": "latest",
+      "source": "system.week",
+      "window": {
+        "days": 14
+      },
+      "filter": {
+        "complete": true,
+        "timeKnown": true
+      },
+      "field": "T_friction"
+    },
+    {
+      "type": "latest",
+      "source": "system.week",
+      "window": {
+        "days": 14
+      },
+      "filter": {
+        "complete": true,
+        "cetKnown": true
+      },
+      "field": "Cet"
+    }
+  ],
+  "condition": {
+    "op": "gt",
+    "value": 15
+  },
+  "signalIndex": 0,
+  "all": [
+    {
+      "signalIndex": 1,
+      "condition": {
+        "op": "lt",
+        "value": 0.7
+      }
+    }
+  ],
+  "requireData": true,
+  "severity": "alert",
+  "adviceKey": "coach.cross.allostatic_load",
+  "enabled": true
+}

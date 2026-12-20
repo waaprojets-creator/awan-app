@@ -1,6 +1,7 @@
 import type { Signal } from '@/data/schemas/coach/signal';
 import type { CoachContext } from '../types';
 import { rangeBack } from './dateRange';
+import { isVirtualSource, loadVirtualSource } from './virtualSources';
 
 /**
  * Reads raw records under signal.source for the requested time window and
@@ -10,6 +11,17 @@ import { rangeBack } from './dateRange';
  * to avoid N+1 storage reads across multiple signals sharing the same source.
  */
 export async function analyzeSignal(signal: Signal, ctx: CoachContext): Promise<number> {
+  return (await analyzeSignalDetailed(signal, ctx)).value;
+}
+
+/**
+ * Valeur du signal et nombre de fiches lues dans la fenêtre (`n`). `n === 0`
+ * distingue « aucune donnée » d'une vraie valeur nulle (règles `requireData`).
+ */
+export async function analyzeSignalDetailed(
+  signal: Signal,
+  ctx: CoachContext,
+): Promise<{ value: number; n: number }> {
   const allSourceRecords = await loadSource(signal.source, ctx);
 
   const dates = new Set(rangeBack(ctx.date, signal.window.days));
@@ -17,7 +29,15 @@ export async function analyzeSignal(signal: Signal, ctx: CoachContext): Promise<
     const recDate = typeof rec['date'] === 'string' ? rec['date'] : null;
     return recDate !== null && dates.has(recDate) && matchesFilter(rec, signal.filter);
   });
+  return { value: computeValue(signal, ctx, records, allSourceRecords), n: records.length };
+}
 
+function computeValue(
+  signal: Signal,
+  ctx: CoachContext,
+  records: Record<string, unknown>[],
+  allSourceRecords: Record<string, unknown>[],
+): number {
   switch (signal.type) {
     case 'count':
       return records.length;
@@ -93,8 +113,9 @@ export function loadSource(
 ): Promise<Record<string, unknown>[]> {
   const hit = ctx.sourceCache.get(source);
   if (hit) return hit;
-  const parse = ctx.resolveSource(source);
-  const pending = ctx.storage.getAll(source, (raw) => parse(raw) as Record<string, unknown>);
+  const pending = isVirtualSource(source)
+    ? loadVirtualSource(source, ctx.storage, ctx.date)
+    : ctx.storage.getAll(source, (raw) => ctx.resolveSource(source)(raw) as Record<string, unknown>);
   ctx.sourceCache.set(source, pending);
   pending.catch(() => { ctx.sourceCache.delete(source); });
   return pending;

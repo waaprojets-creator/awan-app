@@ -18,6 +18,11 @@ import anthropoNoMeasurement from './rules/anthropo.no_measurement_21d.json';
 import anthropoWeightGainRapid from './rules/anthropo.weight_gain_rapid.json';
 import sleepShort from './rules/sleep.short_avg.json';
 import crossSleepWorkout from './rules/cross.sleep_workout.json';
+import crossAllostaticLoad from './rules/cross.allostatic_load.json';
+import crossSleepPerformanceOverload from './rules/cross.sleep_performance_overload.json';
+import crossRecoveryDeficit from './rules/cross.recovery_deficit.json';
+import crossPrayersMissed from './rules/cross.prayers_missed.json';
+import crossSleepIntentions from './rules/cross.sleep_intentions.json';
 import crossUnderfueledTraining from './rules/cross.underfueled_training.json';
 import sportLowRecovery from './rules/sport.low_recovery.json';
 import sportDeloadDue from './rules/sport.deload_due.json';
@@ -55,6 +60,11 @@ const RAW_BUNDLED: unknown[] = [
   sportInsufficientRest48h,
   nutritionFiberLow,
   nutritionPeriworkoutProtein,
+  crossAllostaticLoad,
+  crossSleepPerformanceOverload,
+  crossRecoveryDeficit,
+  crossPrayersMissed,
+  crossSleepIntentions,
 ];
 
 /**

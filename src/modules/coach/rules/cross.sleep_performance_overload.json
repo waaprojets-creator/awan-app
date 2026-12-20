@@ -1,0 +1,46 @@
+{
+  "v": 1,
+  "id": "cross.sleep_performance_overload",
+  "domain": "cross",
+  "name": "Surcharge — dette de sommeil et charge d'entraînement en baisse",
+  "source": "https://doi.org/10.1007/s40279-014-0260-0",
+  "signals": [
+    {
+      "type": "avg",
+      "source": "sleep.entry",
+      "field": "durationH",
+      "window": {
+        "days": 7
+      }
+    },
+    {
+      "type": "ratio",
+      "source": "sport.session",
+      "field": "tonnage",
+      "window": {
+        "days": 7
+      },
+      "ratioWindow": {
+        "days": 28
+      }
+    }
+  ],
+  "condition": {
+    "op": "lt",
+    "value": 6.14
+  },
+  "signalIndex": 0,
+  "all": [
+    {
+      "signalIndex": 1,
+      "condition": {
+        "op": "lt",
+        "value": 0.85
+      }
+    }
+  ],
+  "requireData": true,
+  "severity": "alert",
+  "adviceKey": "coach.cross.sleep_performance_overload",
+  "enabled": true
+}
