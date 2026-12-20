@@ -29,7 +29,7 @@ const AWAN_LS_KEYS = [
   'awan.seed.loaded', 'awan.theme', 'awan.sport.activeSession',
   'awan.sport.bestOneRM', 'awan.sport.routineDraft', 'awan.mensuration.goals',
   'awan.nutrition.profile', 'awan.user.location', 'awan.coach.profiles',
-  'awan.nback-enabled', 'awan.deepwork-min',
+  'awan.nback-enabled', 'awan.deepwork-min', 'awan.voice-online',
 ];
 
 type CoachProfile = 'bodybuilding' | 'sports_medicine' | 'nutrition' | 'streetworkout';
@@ -147,6 +147,8 @@ export default function SettingsScreen() {
   const toggleNBack = useAppStore((s: any) => s.toggleNBack);
   const deepWorkMinMin = useAppStore((s: any) => s.deepWorkMinMin);
   const setDeepWorkMin = useAppStore((s: any) => s.setDeepWorkMin);
+  const voiceOnline = useAppStore((s: any) => s.voiceOnline);
+  const toggleVoiceOnline = useAppStore((s: any) => s.toggleVoiceOnline);
   const jitFactor = useAppStore((s: any) => s.jitFactor);
   const setJitFactor = useAppStore((s: any) => s.setJitFactor);
   const [purgeModal, setPurgeModal] = useState(false);
@@ -343,6 +345,25 @@ export default function SettingsScreen() {
                   <Text style={[s.labelTitle, { color: theme.selected }]}>LANCER UNE PARTIE</Text>
                 </Touch>
               )}
+            </View>
+          </View>
+
+          {/* VOCAL */}
+          <View style={s.section}>
+            <Heading level={4} mono subtitle="Commandes au micro" style={s.sectionHeading}>VOCAL</Heading>
+            <View style={[s.card, { backgroundColor: theme.surface, borderColor: Clr.white5 }]}>
+              <View style={s.switchRow}>
+                <View style={{ flex: 1 }}>
+                  <Text style={[s.labelTitle, { color: theme.title }]}>RECONNAISSANCE EN LIGNE</Text>
+                  <Text style={[s.labelDesc, { color: theme.mute }]}>Si le téléphone ne reconnaît pas le français hors ligne : la voix est alors envoyée au service Google</Text>
+                </View>
+                <Switch
+                  value={voiceOnline}
+                  onValueChange={toggleVoiceOnline}
+                  trackColor={{ false: Clr.white8, true: theme.statusWarn }}
+                  thumbColor={Clr.white}
+                />
+              </View>
             </View>
           </View>
 
