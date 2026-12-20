@@ -41,11 +41,23 @@ export const WeekTimeSummaryV1Schema = z.object({
 });
 
 export type WeekTimeSummaryV1 = z.infer<typeof WeekTimeSummaryV1Schema>;
-export const WeekTimeSummarySchema = z.discriminatedUnion('v', [WeekTimeSummaryV1Schema]);
+
+// V2 (J7) : Deep Work nominal (planifié) et réel (coché). null = bilan
+// antérieur à V2, non encore recalculé (WeeklyTimeService le recalcule).
+export const WeekTimeSummaryV2Schema = WeekTimeSummaryV1Schema.extend({
+  v: z.literal(2),
+  deepWorkPlannedH: z.number().min(0).nullable(),
+  deepWorkDoneH: z.number().min(0).nullable(),
+});
+export type WeekTimeSummaryV2 = z.infer<typeof WeekTimeSummaryV2Schema>;
+
+export const WeekTimeSummarySchema = z.discriminatedUnion('v', [WeekTimeSummaryV1Schema, WeekTimeSummaryV2Schema]);
 export type WeekTimeSummary = z.infer<typeof WeekTimeSummarySchema>;
-export const WEEK_TIME_SUMMARY_LATEST_VERSION = 1;
-export type WeekTimeSummaryLatest = WeekTimeSummaryV1;
+export const WEEK_TIME_SUMMARY_LATEST_VERSION = 2;
+export type WeekTimeSummaryLatest = WeekTimeSummaryV2;
 
 export const migrateWeekTimeSummary = createMigrator<WeekTimeSummary, WeekTimeSummaryLatest>(
-  WeekTimeSummarySchema, {}, WEEK_TIME_SUMMARY_LATEST_VERSION,
+  WeekTimeSummarySchema,
+  { 1: (s: WeekTimeSummaryV1): WeekTimeSummaryV2 => ({ ...s, v: 2, deepWorkPlannedH: null, deepWorkDoneH: null }) },
+  WEEK_TIME_SUMMARY_LATEST_VERSION,
 );
