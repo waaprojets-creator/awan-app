@@ -1,5 +1,6 @@
 import type { WorkoutSessionLatest } from '@/data/schemas/sport/routine';
 import { getStorage } from '@/data/storage/storageService';
+import { ds } from '@/utils/date';
 
 // ─── ACWR ─────────────────────────────────────────────────────────────────────
 // Source: Gabbett 2016, doi:10.1136/bjsports-2015-095788
@@ -55,8 +56,9 @@ export function computeWeeklyTonnage(
   const sunday = new Date(monday);
   sunday.setDate(monday.getDate() + 6);
 
-  const monStr = monday.toISOString().slice(0, 10);
-  const sunStr = sunday.toISOString().slice(0, 10);
+  // heure locale : toISOString (UTC) décalait la semaine d'un jour en Europe (lundi 00:00 = dimanche 23:00 UTC)
+  const monStr = ds(monday);
+  const sunStr = ds(sunday);
 
   let tonnage = 0;
   for (const session of sessions) {
