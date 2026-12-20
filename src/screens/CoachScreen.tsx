@@ -1,10 +1,12 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { View, Text, ScrollView, StyleSheet } from 'react-native';
 import { useTheme, type AwanTheme } from '../hooks/useTheme';
-import { AlertOctagon, AlertTriangle, CalendarClock, CheckCircle2, Info, Zap, type LucideIcon } from 'lucide-react-native';
+import { Activity, AlertOctagon, AlertTriangle, CalendarClock, CheckCircle2, Info, Zap, type LucideIcon } from 'lucide-react-native';
 import { ScreenHeader } from '../components/ui/ScreenHeader';
 import { Touch } from '../components/ui/Touch';
-import { useCoach } from '../hooks/useCoach';
+import { useCoach, getCoachPromise } from '../hooks/useCoach';
+import type { SystemDiagnosis } from '../modules/coach/systemDiagnosis';
+import { isoWeekStart } from '../modules/time/timeFrame';
 import { WeeklyTimeService } from '../services/weeklyTimeService';
 import type { WeekTimeSummaryLatest } from '../data/schemas/time/weekTime';
 import { eventBus } from '../data/events/bus';
@@ -40,6 +42,35 @@ function getSeverityStyles(t: Pick<AwanTheme, 'selected' | 'statusOk' | 'statusW
     warn:  { Icon: AlertTriangle, color: t.statusWarn },
     alert: { Icon: AlertOctagon,  color: Clr.alert },
   };
+}
+
+/**
+ * Diagnostic synthétique (J4) : mesures de la semaine passée, cause retenue
+ * (règle système la plus prioritaire déclenchée) et propositions.
+ */
+function DiagnosisCard({ diagnosis }: { diagnosis: SystemDiagnosis }) {
+  const theme = useTheme();
+  const color = diagnosis.cause ? theme.danger : theme.statusOk;
+  const facts = diagnosis.facts.length > 0
+    ? `Semaine passée : ${diagnosis.facts.join(', ')}.`
+    : 'Pas encore de données système (bilan hebdo, sommeil, séances, prières).';
+  return (
+    <View style={[s.card, { borderColor: `${color}33`, backgroundColor: `${color}0D`, marginBottom: Sp[6] }]}>
+      <View style={{ paddingTop: Sp[0.5] }}><Activity size={20} color={color} /></View>
+      <View style={{ flex: 1, gap: Sp[1] }}>
+        <Text style={[T.label, { color }]}>DIAGNOSTIC SYSTÈME</Text>
+        <Text style={{ fontFamily: FontSans, fontSize: Fs.sm, fontWeight: Fw.body, color: theme.text, lineHeight: Math.round(Fs.sm * 1.6) }}>{facts}</Text>
+        <Text style={{ fontFamily: FontSans, fontSize: Fs.body, fontWeight: Fw.value, color: theme.title, lineHeight: Math.round(Fs.body * 1.35) }}>
+          {diagnosis.cause ? `Cause : ${diagnosis.cause}.` : 'Aucune dérive système détectée.'}
+        </Text>
+        {diagnosis.proposals.length > 0 && (
+          <Text style={{ fontFamily: FontSans, fontSize: Fs.sm, fontWeight: Fw.body, color: theme.text, lineHeight: Math.round(Fs.sm * 1.6) }}>
+            {`Proposition : ${diagnosis.proposals.join(' ; ')}.`}
+          </Text>
+        )}
+      </View>
+    </View>
+  );
 }
 
 function AdviceCard({ advice, ruleResult }: { advice: Advice; ruleResult: RuleResult | undefined }) {
@@ -118,6 +149,21 @@ export default function CoachScreen(_props: NavProps): React.ReactElement {
   const { assessments, loading, error, runAll } = useCoach(today, { runDirty: true });
   const [activeTab, setActiveTab] = useState<TabKey>('sport');
   const [week, setWeek] = useState<WeekTimeSummaryLatest | null>(null);
+  const [diagnosis, setDiagnosis] = useState<SystemDiagnosis | null>(null);
+
+  // Diagnostic système (J4) : la semaine passée doit être bilantée (persistée)
+  // pour que les règles système la lisent ; relu après chaque évaluation.
+  useEffect(() => {
+    let active = true;
+    const [y, m, d] = isoWeekStart(today).split('-').map(Number);
+    const lastWeek = ds(new Date(y ?? 1970, (m ?? 1) - 1, (d ?? 1) - 7));
+    WeeklyTimeService.getWeek(lastWeek)
+      .then(() => getCoachPromise())
+      .then((coach) => coach.systemDiagnosis(today))
+      .then((dg) => { if (active) setDiagnosis(dg); })
+      .catch((err) => console.error('[CoachScreen] system diagnosis failed:', err));
+    return () => { active = false; };
+  }, [today, assessments]);
 
   // Alerte système (J2) : bilan temporel persisté de la semaine courante.
   useEffect(() => {
@@ -146,6 +192,8 @@ export default function CoachScreen(_props: NavProps): React.ReactElement {
       showsVerticalScrollIndicator={false}
     >
       <ScreenHeader tag="SYSTÈME · COACH" title="CONSEILLER IA" />
+
+      {diagnosis !== null && <DiagnosisCard diagnosis={diagnosis} />}
 
       <Touch onPress={() => void runAll(today)} disabled={loading} style={{ marginBottom: error ? 8 : 24 }}>
         <View style={[s.analyzeBtn, { borderColor: `${theme.selected}4D`, backgroundColor: `${theme.selected}0D`, opacity: loading ? 0.5 : 1 }]}>

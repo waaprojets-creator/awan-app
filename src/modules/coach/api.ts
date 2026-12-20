@@ -12,6 +12,8 @@ import { migrateDaySchedule } from '@/data/schemas/planning/daySchedule';
 import { migrateScheduleTask } from '@/data/schemas/planning/scheduleTask';
 
 import { runEngine } from './engine';
+import { diagnoseSystem, type SystemDiagnosis } from './systemDiagnosis';
+import { toDateString } from '@/utils/date';
 import { loadDefaultRules } from './rulesLoader';
 import { loadDefaultForecastGenerators, type ForecastGenerator } from './forecasts';
 import type { CoachContext, SourceCache, SourceResolver } from './types';
@@ -90,6 +92,13 @@ export class Coach {
       out.push(await this.run(d, date, sourceCache));
     }
     return out;
+  }
+
+  /** Diagnostic synthétique du système pour `date` (J4) : lecture seule, rien n'est persisté. */
+  async systemDiagnosis(date: string): Promise<SystemDiagnosis> {
+    return diagnoseSystem(this.rules, {
+      storage: this.storage, resolveSource: this.resolveSource, date, sourceCache: new Map(),
+    });
   }
 
   async getAssessment(date: string, domain: Domain): Promise<AssessmentLatest | null> {
@@ -174,6 +183,9 @@ export class Coach {
       eventBus.on('meal.logged',       ({ date }) => mark(date, ['nutrition'])),
       eventBus.on('measurement.recorded', ({ date }) => mark(date, ['anthropo'])),
       eventBus.on('day.ended',         ({ date }) => mark(date, ALL_DOMAINS)),
+      // Règles système (J4) : bilan hebdo recalculé ou prière cochée → cross à recalculer.
+      eventBus.on('week.summarized',   () => mark(toDateString(new Date()), ['cross'])),
+      eventBus.on('prayer.logged',     ({ date }) => mark(date, ['cross'])),
       eventBus.on('planning.optimized', ({ date }) => {
         this.onPlanningOptimized(date).catch((err) => console.error('[Coach] planning.optimized failed:', err));
       }),

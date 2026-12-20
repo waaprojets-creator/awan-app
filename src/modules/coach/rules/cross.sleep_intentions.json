@@ -1,0 +1,47 @@
+{
+  "v": 1,
+  "id": "cross.sleep_intentions",
+  "domain": "cross",
+  "name": "Sommeil court et intentions non tenues",
+  "source": "https://doi.org/10.1093/sleep/26.2.117",
+  "signals": [
+    {
+      "type": "avg",
+      "source": "sleep.entry",
+      "field": "durationH",
+      "window": {
+        "days": 7
+      }
+    },
+    {
+      "type": "latest",
+      "source": "system.week",
+      "window": {
+        "days": 14
+      },
+      "filter": {
+        "complete": true,
+        "cetKnown": true
+      },
+      "field": "Cet"
+    }
+  ],
+  "condition": {
+    "op": "lt",
+    "value": 6
+  },
+  "signalIndex": 0,
+  "all": [
+    {
+      "signalIndex": 1,
+      "condition": {
+        "op": "lt",
+        "value": 0.7
+      }
+    }
+  ],
+  "requireData": true,
+  "severity": "warn",
+  "adviceKey": "coach.cross.sleep_intentions",
+  "enabled": true
+}

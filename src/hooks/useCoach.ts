@@ -21,7 +21,7 @@ async function initCoach(): Promise<Coach> {
   return coach;
 }
 
-function getCoachPromise(): Promise<Coach> {
+export function getCoachPromise(): Promise<Coach> {
   if (_coachPromise === null) {
     _coachPromise = initCoach().catch((err) => {
       _coachPromise = null; // allow retry on next call

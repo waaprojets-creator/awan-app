@@ -1,0 +1,47 @@
+{
+  "v": 1,
+  "id": "cross.recovery_deficit",
+  "domain": "cross",
+  "name": "Dérive système — temps libre et sommeil insuffisants",
+  "source": "https://doi.org/10.1037/1076-8998.12.3.204",
+  "signals": [
+    {
+      "type": "latest",
+      "source": "system.week",
+      "window": {
+        "days": 14
+      },
+      "filter": {
+        "complete": true,
+        "timeKnown": true
+      },
+      "field": "T_slack"
+    },
+    {
+      "type": "avg",
+      "source": "sleep.entry",
+      "field": "durationH",
+      "window": {
+        "days": 7
+      }
+    }
+  ],
+  "condition": {
+    "op": "lt",
+    "value": 10
+  },
+  "signalIndex": 0,
+  "all": [
+    {
+      "signalIndex": 1,
+      "condition": {
+        "op": "lt",
+        "value": 7
+      }
+    }
+  ],
+  "requireData": true,
+  "severity": "warn",
+  "adviceKey": "coach.cross.recovery_deficit",
+  "enabled": true
+}

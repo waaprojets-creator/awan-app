@@ -215,10 +215,10 @@ Il diagnostique le **système entier** (charge allostatique, dérive axiologique
 
 ### Critères de sortie
 
-- [ ] Au moins 5 règles cross-domaines avec source DOI vérifiable
-- [ ] Diagnostic synthétique affiché en tête de l'écran Coach
-- [ ] Tests : chaque règle couvre trigger=true ET trigger=false
-- [ ] `npx tsc --noEmit` → 0 erreurs
+- [x] Au moins 5 règles cross-domaines avec source DOI vérifiable — 5 règles (`cross.allostatic_load`, `sleep_performance_overload`, `recovery_deficit`, `prayers_missed`, `sleep_intentions`), DOI confirmés sur PubMed/PMC/OUP le 20.12.2026
+- [x] Diagnostic synthétique affiché en tête de l'écran Coach — vérifié sur émulateur le 20.12.2026
+- [x] Tests : chaque règle couvre trigger=true ET trigger=false — `coach-system.test.ts`
+- [x] `npx tsc --noEmit` → 0 erreurs
 
 ---
 
@@ -399,7 +399,7 @@ expo-sqlite WAL (< 0.5ms)
 | J1 | 2 sem | Architecture | ✅ critères atteints (émulateur) | RRULE + `ScheduleTaskV5`, dirty flags Coach, placement optimisé (300 tâches < 8 ms), Coach ~0,85 s au lieu de ~28 s, correctif `crypto` Hermes | Mesures sur téléphone réel ; pas de Worker (écart justifié, note J1) | Après J0 |
 | J2 | 4 sem | Temporelle | ✅ critères atteints (émulateur) | Bilans hebdo persistés (`time.week`), C_et = cochées/planifiées, part hors friction, coches d'occurrences RRULE, anneau 4 catégories, 4 semaines glissantes, alertes friction/C_et (Budget + Coach), `week.summarized` | Seed de démo sans tâches datées (bilan 0/0) ; T_somatique = sommeil + tâches somatiques (pas de durée réelle de séance/prière) | Après J1 |
 | J3 | 5 sem | Planning complet | ⚠️ 3/4 critères (émulateur) | Timeline unifiée (tâches, repas, eau, prières faites et à venir, sport), blocs sanctuarisés verrouillés, swipe fait/reporter avec vibration, rappels de tâches avec actions sans ouverture, réaction planning → Coach | Action de notification non testée sur appareil ; app tuée = action appliquée au lancement suivant (limite expo-notifications) ; report refusé pour une occurrence récurrente | Après J2 |
-| J4 | 5 sem | Coach systémique | ⚠️ ≈ 15 % | 26 règles dont 2 cross (`cross.sleep_workout`, `cross.underfueled_training`), forecast `cross.recovery_priority` | Les 4 règles systémiques du plan (allostatique, surcharge, dérive système, dérive axiologique), diagnostic synthétique en tête du Coach | Après J2+J3 |
+| J4 | 5 sem | Coach systémique | ✅ critères atteints (émulateur) | Moteur : conditions combinées (`all`), `requireData`, sources dérivées (`system.week`, `islam.prayer.missed`) ; 5 règles système sourcées ; diagnostic synthétique en tête du Coach (cause + propositions) | Adhérence nutrition non mesurée (remplacée par le sommeil) ; intégration VHN reportée à J6 ; perf sport = tonnage (charge réalisée, pas force) | Après J2 + J3 |
 | J5 | 2 sem | Sommeil profond | ❌ ≈ 5 % | `SleepEntryV2` : durée, qualité 1-5, coucher, lever, `sleepScore` | Latence, réveils, profondeur, score de récupération sommeil, corrélation J+1, formulaire étendu | Après J0 |
 | J6 | 3 sem | Économétrique | ❌ 0 % | Rien | VHN, runway, coût de délégation, badge « À déléguer », écran dédié | Après J2 |
 | J7 | 3 sem | Cognitive | ❌ 0 % | Rien | Type Deep Work verrouillé, ratio réel / nominal, N-Back optionnel | Après J3 |

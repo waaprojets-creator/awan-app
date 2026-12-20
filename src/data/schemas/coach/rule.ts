@@ -29,6 +29,17 @@ export const RuleV1Schema = z.object({
   severity: SeveritySchema,
   adviceKey: z.string().min(1),
   enabled: z.boolean(),
+  /**
+   * Conditions supplémentaires, toutes requises (ET logique) en plus de
+   * `condition` sur `signalIndex` : règles cross-domaines (J4). Optionnel,
+   * rétrocompatible avec les règles à condition unique.
+   */
+  all: z.array(z.object({
+    signalIndex: z.number().int().nonnegative(),
+    condition: ConditionSchema,
+  })).optional(),
+  /** true : un signal évalué sans aucune fiche dans sa fenêtre ne déclenche pas la règle. */
+  requireData: z.boolean().optional(),
 });
 
 export type RuleV1 = z.infer<typeof RuleV1Schema>;

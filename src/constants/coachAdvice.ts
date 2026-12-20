@@ -126,6 +126,42 @@ const ADVICE_TEXTS: Record<string, AdviceText> = {
     title: 'Dette de sommeil',
     advice: 'Moyenne < 7h/nuit sur 14 jours. Le manque de sommeil réduit la MPS de 18% et la testostérone de 24% (Lamon 2021). Vise 7–9h par nuit pour une récupération optimale.',
   },
+  // ── Règles système (J4) : conditions combinées, sources DOI dans le JSON ──
+  // Seuils : T_friction > 15 h/sem, C_et < 70 % et T_slack < 10 h/sem sont les
+  // cibles système AWAN (CLAUDE.md, Vision systémique), pas des seuils publiés ;
+  // la référence étaye le mécanisme (charge allostatique, récupération), non le chiffre.
+  // Bilans hebdo : dernière semaine close (une semaine en cours est partielle).
+  'coach.cross.allostatic_load': {
+    title: 'Charge allostatique',
+    advice: "Semaine passée : friction > 15 h et moins de 70 % des intentions tenues. Une sollicitation répétée sans récupération use l'organisme (McEwen 1998). Allège la semaine : délègue ou supprime une tâche de friction avant d'en ajouter.",
+  },
+  // Dette > 6 h sur 7 nuits par rapport au minimum de 7 h ⇔ moyenne < 6,14 h
+  // (7 − 6/7). Baisse de charge réalisée : tonnage moyen 7 j < 85 % de la
+  // moyenne 28 j (−15 %, seuil du plan J4). Le tonnage mesure la charge
+  // réalisée, pas la force maximale.
+  'coach.cross.sleep_performance_overload': {
+    title: 'Surcharge : sommeil et performance',
+    advice: "Dette de sommeil > 6 h sur 7 jours et charge d'entraînement en baisse de plus de 15 %. La privation de sommeil dégrade la performance et la récupération (Fullagar 2015). Priorité au sommeil ; envisage une semaine de décharge.",
+  },
+  // T_slack < 10 h (moitié basse de la cible 20–30 h) ET sommeil < 7 h :
+  // le Coach ne lit pas d'adhérence nutritionnelle (aucune donnée de cible
+  // suivie), le sommeil la remplace comme second indicateur de récupération.
+  'coach.cross.recovery_deficit': {
+    title: 'Dérive système : pas de récupération',
+    advice: 'Moins de 10 h de temps libre la semaine passée et moins de 7 h de sommeil. Le détachement et la détente hors travail conditionnent la récupération (Sonnentag & Fritz 2007). Bloque un créneau libre non négociable cette semaine.',
+  },
+  // > 2 prières obligatoires manquées sur les 7 derniers jours journalisés
+  // (seuil du plan J4) ; jour courant exclu, jours sans journal non comptés.
+  'coach.cross.prayers_missed': {
+    title: 'Dérive axiologique',
+    advice: 'Plus de 2 prières obligatoires manquées sur 7 jours. La pratique religieuse est associée au bien-être et à la santé (Koenig 2012). Ancre les prières comme blocs sanctuarisés dans le planning.',
+  },
+  // Sommeil < 6 h : condition de restriction chronique de Van Dongen 2003
+  // (déficits cognitifs cumulatifs) ; C_et < 70 % : seuil d'alerte AWAN.
+  'coach.cross.sleep_intentions': {
+    title: 'Sommeil court, intentions non tenues',
+    advice: 'Moins de 6 h de sommeil en moyenne et moins de 70 % des intentions tenues. La restriction chronique de sommeil dégrade les fonctions cognitives de façon cumulative (Van Dongen 2003). Planifie moins, dors plus.',
+  },
   'coach.cross.underfueled_training': {
     title: 'Entraînement sous-alimenté',
     advice: 'Apport calorique faible malgré des séances régulières. Augmente les glucides autour des entraînements.',
