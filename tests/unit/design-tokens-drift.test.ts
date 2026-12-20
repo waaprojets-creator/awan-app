@@ -29,7 +29,7 @@ const SRC  = join(ROOT, 'src');
 /** Tous les .tsx / .ts dans src/, chemin relatif à la racine */
 const ALL_SRC = walk(SRC)
   .filter(f => extname(f) === '.ts' || extname(f) === '.tsx')
-  .map(f => relative(ROOT, f));
+  .map(f => relative(ROOT, f).split('\\').join('/')); // chemins POSIX : les listes blanches marchent aussi sous Windows
 
 // ─── Patterns interdits ───────────────────────────────────────────────────────
 
