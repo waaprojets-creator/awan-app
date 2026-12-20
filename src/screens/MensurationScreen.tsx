@@ -26,7 +26,7 @@ import { Heading } from '../components/ui/Heading';
 import { ScreenHeader } from '../components/ui/ScreenHeader';
 import { Touch } from '../components/ui/Touch';
 import { FontMono } from '../constants/typography';
-import { Fs, Fw, Ls, Clr } from '../theme/tokens';
+import { Fs, Fw, Ls, Clr, Sp } from '../theme/tokens';
 
 const TextInput = RNTextInput as React.ComponentType<any>;
 
@@ -139,18 +139,18 @@ function ProfileEditorModal({ visible, existing, onClose, onSave }: ProfileEdito
 
   return (
     <Modal visible={visible} transparent animationType="slide">
-      <View style={{ flex: 1, justifyContent: 'flex-end', backgroundColor: 'rgba(0,0,0,0.6)' }}>
+      <View style={{ flex: 1, justifyContent: 'flex-end', backgroundColor: Clr.black60 }}>
         <View style={{ backgroundColor: theme.surface, maxHeight: '88%' }}>
-          <View style={{ height: 4, width: 40, backgroundColor: Clr.white10, borderRadius: 2, alignSelf: 'center', marginTop: 12, marginBottom: 16 }} />
-          <View style={{ paddingHorizontal: 24, paddingBottom: 16, borderBottomWidth: 1, borderBottomColor: Clr.white5 }}>
-            <Text style={{ fontSize: Fs.xs, color: theme.selected, letterSpacing: 1.5, marginBottom: 4 }}>ANTHROPOMÉTRIE</Text>
-            <Text style={{ fontSize: 20, fontWeight: Fw.value, color: theme.title, textTransform: 'uppercase', letterSpacing: -0.4 }}>PROFIL PHYSIQUE</Text>
+          <View style={{ height: 4, width: 40, backgroundColor: Clr.white10, borderRadius: 2, alignSelf: 'center', marginTop: Sp[3], marginBottom: Sp[4] }} />
+          <View style={{ paddingHorizontal: Sp[6], paddingBottom: Sp[4], borderBottomWidth: 1, borderBottomColor: Clr.white5 }}>
+            <Text style={{ fontSize: Fs.xs, color: theme.selected, letterSpacing: Ls.t1_5, marginBottom: Sp[1] }}>ANTHROPOMÉTRIE</Text>
+            <Text style={{ fontSize: Fs.t20, fontWeight: Fw.value, color: theme.title, textTransform: 'uppercase', letterSpacing: Ls.tn0_4 }}>PROFIL PHYSIQUE</Text>
           </View>
-          <ScrollView contentContainerStyle={{ padding: 24, paddingBottom: 32, gap: 20 }}>
+          <ScrollView contentContainerStyle={{ padding: Sp[6], paddingBottom: Sp[8], gap: Sp[5] }}>
             {/* Sexe */}
             <View>
-              <Text style={{ fontSize: Fs.xs, color: theme.mute, letterSpacing: 1.5, marginBottom: 8 }}>SEXE</Text>
-              <View style={{ flexDirection: 'row', gap: 8 }}>
+              <Text style={{ fontSize: Fs.xs, color: theme.mute, letterSpacing: Ls.t1_5, marginBottom: Sp[2] }}>SEXE</Text>
+              <View style={{ flexDirection: 'row', gap: Sp[2] }}>
                 {([{ k: 'male', l: 'HOMME' }, { k: 'female', l: 'FEMME' }] as Array<{ k: 'male' | 'female'; l: string }>).map(opt => {
                   const active = sex === opt.k;
                   return (
@@ -163,18 +163,18 @@ function ProfileEditorModal({ visible, existing, onClose, onSave }: ProfileEdito
             </View>
             {/* Date de naissance */}
             <View>
-              <Text style={{ fontSize: Fs.xs, color: theme.mute, letterSpacing: 1.5, marginBottom: 8 }}>DATE DE NAISSANCE (AAAA-MM-JJ)</Text>
-              <TextInput style={{ height: 48, paddingHorizontal: 16, backgroundColor: theme.bg, color: theme.title, fontSize: Fs.md, borderWidth: 1, borderColor: Clr.white10 }} value={birthDate} onChangeText={setBirthDate} placeholder="1990-01-01" placeholderTextColor="rgba(128,128,128,0.5)" keyboardType="numeric" />
+              <Text style={{ fontSize: Fs.xs, color: theme.mute, letterSpacing: Ls.t1_5, marginBottom: Sp[2] }}>DATE DE NAISSANCE (AAAA-MM-JJ)</Text>
+              <TextInput style={{ height: 48, paddingHorizontal: Sp[4], backgroundColor: theme.bg, color: theme.title, fontSize: Fs.md, borderWidth: 1, borderColor: Clr.white10 }} value={birthDate} onChangeText={setBirthDate} placeholder="1990-01-01" placeholderTextColor={Clr.grey50} keyboardType="numeric" />
             </View>
             {/* Taille */}
             <View>
-              <Text style={{ fontSize: Fs.xs, color: theme.mute, letterSpacing: 1.5, marginBottom: 8 }}>TAILLE (CM)</Text>
-              <TextInput style={{ height: 48, paddingHorizontal: 16, backgroundColor: theme.bg, color: theme.title, fontSize: Fs.md, borderWidth: 1, borderColor: Clr.white10 }} value={heightCm} onChangeText={setHeightCm} placeholder="175" placeholderTextColor="rgba(128,128,128,0.5)" keyboardType="decimal-pad" />
+              <Text style={{ fontSize: Fs.xs, color: theme.mute, letterSpacing: Ls.t1_5, marginBottom: Sp[2] }}>TAILLE (CM)</Text>
+              <TextInput style={{ height: 48, paddingHorizontal: Sp[4], backgroundColor: theme.bg, color: theme.title, fontSize: Fs.md, borderWidth: 1, borderColor: Clr.white10 }} value={heightCm} onChangeText={setHeightCm} placeholder="175" placeholderTextColor={Clr.grey50} keyboardType="decimal-pad" />
             </View>
             {/* Ossature */}
             <View>
-              <Text style={{ fontSize: Fs.xs, color: theme.mute, letterSpacing: 1.5, marginBottom: 8 }}>OSSATURE</Text>
-              <View style={{ flexDirection: 'row', gap: 8 }}>
+              <Text style={{ fontSize: Fs.xs, color: theme.mute, letterSpacing: Ls.t1_5, marginBottom: Sp[2] }}>OSSATURE</Text>
+              <View style={{ flexDirection: 'row', gap: Sp[2] }}>
                 {([{ k: 'small', l: 'FINE' }, { k: 'medium', l: 'MOYENNE' }, { k: 'large', l: 'LARGE' }] as Array<{ k: 'small' | 'medium' | 'large'; l: string }>).map(opt => {
                   const active = boneStructure === opt.k;
                   return (
@@ -187,39 +187,39 @@ function ProfileEditorModal({ visible, existing, onClose, onSave }: ProfileEdito
             </View>
             {/* Longueur bras */}
             <View>
-              <Text style={{ fontSize: Fs.xs, color: theme.mute, letterSpacing: 1.5, marginBottom: 8 }}>LONGUEUR BRAS (CM)</Text>
-              <View style={{ flexDirection: 'row', gap: 12 }}>
+              <Text style={{ fontSize: Fs.xs, color: theme.mute, letterSpacing: Ls.t1_5, marginBottom: Sp[2] }}>LONGUEUR BRAS (CM)</Text>
+              <View style={{ flexDirection: 'row', gap: Sp[3] }}>
                 <View style={{ flex: 1 }}>
-                  <Text style={{ fontSize: Fs.xs, color: theme.mute, marginBottom: 6 }}>GAUCHE</Text>
-                  <TextInput style={{ height: 44, paddingHorizontal: 12, backgroundColor: theme.bg, color: theme.title, fontSize: Fs.md, borderWidth: 1, borderColor: Clr.white10 }} value={armLeft} onChangeText={setArmLeft} placeholder="--" placeholderTextColor="rgba(128,128,128,0.4)" keyboardType="decimal-pad" />
+                  <Text style={{ fontSize: Fs.xs, color: theme.mute, marginBottom: Sp[1.5] }}>GAUCHE</Text>
+                  <TextInput style={{ height: 44, paddingHorizontal: Sp[3], backgroundColor: theme.bg, color: theme.title, fontSize: Fs.md, borderWidth: 1, borderColor: Clr.white10 }} value={armLeft} onChangeText={setArmLeft} placeholder="--" placeholderTextColor={Clr.grey40} keyboardType="decimal-pad" />
                 </View>
                 <View style={{ flex: 1 }}>
-                  <Text style={{ fontSize: Fs.xs, color: theme.mute, marginBottom: 6 }}>DROITE</Text>
-                  <TextInput style={{ height: 44, paddingHorizontal: 12, backgroundColor: theme.bg, color: theme.title, fontSize: Fs.md, borderWidth: 1, borderColor: Clr.white10 }} value={armRight} onChangeText={setArmRight} placeholder="--" placeholderTextColor="rgba(128,128,128,0.4)" keyboardType="decimal-pad" />
+                  <Text style={{ fontSize: Fs.xs, color: theme.mute, marginBottom: Sp[1.5] }}>DROITE</Text>
+                  <TextInput style={{ height: 44, paddingHorizontal: Sp[3], backgroundColor: theme.bg, color: theme.title, fontSize: Fs.md, borderWidth: 1, borderColor: Clr.white10 }} value={armRight} onChangeText={setArmRight} placeholder="--" placeholderTextColor={Clr.grey40} keyboardType="decimal-pad" />
                 </View>
               </View>
             </View>
             {/* Longueur jambe */}
             <View>
-              <Text style={{ fontSize: Fs.xs, color: theme.mute, letterSpacing: 1.5, marginBottom: 8 }}>LONGUEUR JAMBE (CM)</Text>
-              <View style={{ flexDirection: 'row', gap: 12 }}>
+              <Text style={{ fontSize: Fs.xs, color: theme.mute, letterSpacing: Ls.t1_5, marginBottom: Sp[2] }}>LONGUEUR JAMBE (CM)</Text>
+              <View style={{ flexDirection: 'row', gap: Sp[3] }}>
                 <View style={{ flex: 1 }}>
-                  <Text style={{ fontSize: Fs.xs, color: theme.mute, marginBottom: 6 }}>GAUCHE</Text>
-                  <TextInput style={{ height: 44, paddingHorizontal: 12, backgroundColor: theme.bg, color: theme.title, fontSize: Fs.md, borderWidth: 1, borderColor: Clr.white10 }} value={legLeft} onChangeText={setLegLeft} placeholder="--" placeholderTextColor="rgba(128,128,128,0.4)" keyboardType="decimal-pad" />
+                  <Text style={{ fontSize: Fs.xs, color: theme.mute, marginBottom: Sp[1.5] }}>GAUCHE</Text>
+                  <TextInput style={{ height: 44, paddingHorizontal: Sp[3], backgroundColor: theme.bg, color: theme.title, fontSize: Fs.md, borderWidth: 1, borderColor: Clr.white10 }} value={legLeft} onChangeText={setLegLeft} placeholder="--" placeholderTextColor={Clr.grey40} keyboardType="decimal-pad" />
                 </View>
                 <View style={{ flex: 1 }}>
-                  <Text style={{ fontSize: Fs.xs, color: theme.mute, marginBottom: 6 }}>DROITE</Text>
-                  <TextInput style={{ height: 44, paddingHorizontal: 12, backgroundColor: theme.bg, color: theme.title, fontSize: Fs.md, borderWidth: 1, borderColor: Clr.white10 }} value={legRight} onChangeText={setLegRight} placeholder="--" placeholderTextColor="rgba(128,128,128,0.4)" keyboardType="decimal-pad" />
+                  <Text style={{ fontSize: Fs.xs, color: theme.mute, marginBottom: Sp[1.5] }}>DROITE</Text>
+                  <TextInput style={{ height: 44, paddingHorizontal: Sp[3], backgroundColor: theme.bg, color: theme.title, fontSize: Fs.md, borderWidth: 1, borderColor: Clr.white10 }} value={legRight} onChangeText={setLegRight} placeholder="--" placeholderTextColor={Clr.grey40} keyboardType="decimal-pad" />
                 </View>
               </View>
             </View>
           </ScrollView>
-          <View style={{ paddingHorizontal: 24, paddingVertical: 16, borderTopWidth: 1, borderTopColor: Clr.white5, flexDirection: 'row', gap: 12 }}>
+          <View style={{ paddingHorizontal: Sp[6], paddingVertical: Sp[4], borderTopWidth: 1, borderTopColor: Clr.white5, flexDirection: 'row', gap: Sp[3] }}>
             <Touch onPress={onClose} style={{ flex: 1, height: 48, backgroundColor: Clr.white5, borderWidth: 1, borderColor: Clr.white10, alignItems: 'center', justifyContent: 'center' }}>
               <Text style={{ fontSize: Fs.sm, fontWeight: Fw.value, color: theme.mute }}>ANNULER</Text>
             </Touch>
             <Touch onPress={handleSave} style={{ flex: 1, height: 48, backgroundColor: theme.selected, alignItems: 'center', justifyContent: 'center' }}>
-              <Text style={{ fontSize: Fs.sm, fontWeight: Fw.value, color: '#000' }}>ENREGISTRER</Text>
+              <Text style={{ fontSize: Fs.sm, fontWeight: Fw.value, color: Clr.black }}>ENREGISTRER</Text>
             </Touch>
           </View>
         </View>
@@ -573,7 +573,7 @@ export default function MensurationScreen() {
 
   return (
     <View style={{ flex: 1, backgroundColor: theme.bg }}>
-      <View style={{ paddingHorizontal: 24, paddingTop: 16, paddingBottom: 8 }}>
+      <View style={{ paddingHorizontal: Sp[6], paddingTop: Sp[4], paddingBottom: Sp[2] }}>
         <ScreenHeader tag="BODY · MENSURATION" title="DÉTAILS PHYSIQUES" />
         {/* A7: Non-blocking profile alert */}
         {profileIncomplete && (
@@ -597,12 +597,12 @@ export default function MensurationScreen() {
               value={currentWeightEntry?.weight?.toString() ?? ''}
               onChangeText={updateWeight}
               placeholder={lastKnownWeight ? lastKnownWeight.weight.toString() : '00.0'}
-              placeholderTextColor={lastKnownWeight ? 'rgba(255,255,255,0.35)' : 'rgba(255,255,255,0.1)'}
+              placeholderTextColor={lastKnownWeight ? Clr.white35 : Clr.white10}
             />
             <Text style={[s.unit, { color: theme.mute }]}>KG</Text>
           </View>
           {lastKnownWeight && (
-            <Text style={[s.xsLabel, { color: theme.mute, marginTop: 4 }]}>DERNIÈRE PESÉE — J-{lastKnownWeight.daysAgo}</Text>
+            <Text style={[s.xsLabel, { color: theme.mute, marginTop: Sp[1] }]}>DERNIÈRE PESÉE — J-{lastKnownWeight.daysAgo}</Text>
           )}
         </View>
         <View style={[s.statCol, { borderRightWidth: 1, borderRightColor: Clr.white5 }]}>
@@ -614,7 +614,7 @@ export default function MensurationScreen() {
               value={currentBpmRest > 0 ? currentBpmRest.toString() : ''}
               onChangeText={updateBpm}
               placeholder="00"
-              placeholderTextColor="rgba(128,128,128,0.5)"
+              placeholderTextColor={Clr.grey50}
             />
             <Text style={[s.unit, { color: theme.mute }]}>BPM</Text>
           </View>
@@ -635,57 +635,57 @@ export default function MensurationScreen() {
         onSave={(entry) => { void anthropoStore.save(entry); setShowProfileEditor(false); }}
       />
 
-      <ScrollView style={{ flex: 1, backgroundColor: theme.bg }} contentContainerStyle={{ paddingBottom: 120 }}>
-        <View style={{ padding: 24 }}>
+      <ScrollView style={{ flex: 1, backgroundColor: theme.bg }} contentContainerStyle={{ paddingBottom: Sp[30] }}>
+        <View style={{ padding: Sp[6] }}>
           {/* Profil anthropométrique — raccourci édition */}
-          <View style={{ marginBottom: 32 }}>
-            <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12 }}>
+          <View style={{ marginBottom: Sp[8] }}>
+            <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: Sp[3] }}>
               <Heading level={4} mono subtitle="Données fixes" style={{ marginBottom: 0 }}>PROFIL</Heading>
-              <Touch onPress={() => setShowProfileEditor(true)} style={{ paddingHorizontal: 12, paddingVertical: 6, borderWidth: 1, borderColor: theme.selected, backgroundColor: Clr.gold12 }}>
-                <Text style={{ fontSize: Fs.xs, fontWeight: Fw.value, color: theme.selected, letterSpacing: 1 }}>ÉDITER</Text>
+              <Touch onPress={() => setShowProfileEditor(true)} style={{ paddingHorizontal: Sp[3], paddingVertical: Sp[1.5], borderWidth: 1, borderColor: theme.selected, backgroundColor: Clr.gold12 }}>
+                <Text style={{ fontSize: Fs.xs, fontWeight: Fw.value, color: theme.selected, letterSpacing: Ls.t1 }}>ÉDITER</Text>
               </Touch>
             </View>
             {anthropoStore.latest ? (
-              <Card variant="flat" style={{ padding: 16, flexDirection: 'row', flexWrap: 'wrap', gap: 12 }}>
+              <Card variant="flat" style={{ padding: Sp[4], flexDirection: 'row', flexWrap: 'wrap', gap: Sp[3] }}>
                 <View style={{ minWidth: 80 }}>
-                  <Text style={{ fontSize: Fs.xs, color: theme.mute, letterSpacing: 1 }}>SEXE</Text>
+                  <Text style={{ fontSize: Fs.xs, color: theme.mute, letterSpacing: Ls.t1 }}>SEXE</Text>
                   <Text style={{ fontSize: Fs.md, fontWeight: Fw.value, color: theme.title }}>{anthropoStore.latest.sex === 'male' ? 'HOMME' : 'FEMME'}</Text>
                 </View>
                 <View style={{ minWidth: 80 }}>
-                  <Text style={{ fontSize: Fs.xs, color: theme.mute, letterSpacing: 1 }}>ÂGE</Text>
+                  <Text style={{ fontSize: Fs.xs, color: theme.mute, letterSpacing: Ls.t1 }}>ÂGE</Text>
                   <Text style={{ fontSize: Fs.md, fontWeight: Fw.value, color: theme.title }}>{profileAge} ans</Text>
                 </View>
                 <View style={{ minWidth: 80 }}>
-                  <Text style={{ fontSize: Fs.xs, color: theme.mute, letterSpacing: 1 }}>TAILLE</Text>
+                  <Text style={{ fontSize: Fs.xs, color: theme.mute, letterSpacing: Ls.t1 }}>TAILLE</Text>
                   <Text style={{ fontSize: Fs.md, fontWeight: Fw.value, color: theme.title }}>{anthropoStore.latest.heightCm} cm</Text>
                 </View>
                 {anthropoStore.latest.boneStructure && (
                   <View style={{ minWidth: 80 }}>
-                    <Text style={{ fontSize: Fs.xs, color: theme.mute, letterSpacing: 1 }}>OSSATURE</Text>
+                    <Text style={{ fontSize: Fs.xs, color: theme.mute, letterSpacing: Ls.t1 }}>OSSATURE</Text>
                     <Text style={{ fontSize: Fs.md, fontWeight: Fw.value, color: theme.title }}>{anthropoStore.latest.boneStructure === 'small' ? 'FINE' : anthropoStore.latest.boneStructure === 'medium' ? 'MOYENNE' : 'LARGE'}</Text>
                   </View>
                 )}
               </Card>
             ) : (
-              <Touch onPress={() => setShowProfileEditor(true)} style={{ padding: 16, borderWidth: 1, borderColor: Clr.white10, backgroundColor: Clr.white5, alignItems: 'center' }}>
+              <Touch onPress={() => setShowProfileEditor(true)} style={{ padding: Sp[4], borderWidth: 1, borderColor: Clr.white10, backgroundColor: Clr.white5, alignItems: 'center' }}>
                 <Text style={{ fontSize: Fs.sm, color: theme.mute }}>Aucun profil — Appuyer pour créer</Text>
               </Touch>
             )}
           </View>
 
           {/* S2.1 — Évolution du poids (SVG inline) */}
-          <View style={{ marginBottom: 40 }}>
-            <View style={[s.rowBetween, { alignItems: 'flex-end', marginBottom: 16, paddingHorizontal: 4 }]}>
+          <View style={{ marginBottom: Sp[10] }}>
+            <View style={[s.rowBetween, { alignItems: 'flex-end', marginBottom: Sp[4], paddingHorizontal: Sp[1] }]}>
               <Heading level={4} mono subtitle="Courbe temporelle" style={{ marginBottom: 0 }}>ÉVOLUTION DU POIDS</Heading>
               <View style={[s.filterBox, { backgroundColor: theme.surface, borderColor: Clr.white5 }]}>
                 {([30, 90, 365] as const).map(d => (
                   <Touch key={d} onPress={() => setWeightFilter(d)} style={[s.filterBtn, weightFilter === d && { backgroundColor: theme.selected }]}>
-                    <Text style={[s.smLabel, { color: weightFilter === d ? '#000' : theme.mute }]}>{d === 365 ? '1AN' : `${d}J`}</Text>
+                    <Text style={[s.smLabel, { color: weightFilter === d ? Clr.black : theme.mute }]}>{d === 365 ? '1AN' : `${d}J`}</Text>
                   </Touch>
                 ))}
               </View>
             </View>
-            <Card variant="flat" style={[s.cardFlat, { padding: 20 }]}>
+            <Card variant="flat" style={[s.cardFlat, { padding: Sp[5] }]}>
               {weightSeries.length < 2 ? (
                 <View style={{ height: 100, alignItems: 'center', justifyContent: 'center' }}>
                   <Text style={[s.mdLabel, { color: theme.mute }]}>Pas assez de données</Text>
@@ -708,7 +708,7 @@ export default function MensurationScreen() {
                 const polyline = points.map(p => `${p.x.toFixed(2)},${p.y.toFixed(2)}`).join(' ');
                 return (
                   <View>
-                    <View style={[s.rowBetween, { alignItems: 'baseline', marginBottom: 8 }]}>
+                    <View style={[s.rowBetween, { alignItems: 'baseline', marginBottom: Sp[2] }]}>
                       <Text style={[s.monoSm, { color: theme.mute }]}>MIN {minY.toFixed(1)} KG</Text>
                       <Text style={[s.monoSm, { color: theme.mute }]}>MAX {maxY.toFixed(1)} KG</Text>
                     </View>
@@ -722,7 +722,7 @@ export default function MensurationScreen() {
                     </View>
                     {/* S2.2 — Tendance hebdomadaire */}
                     {weeklyTrend && (
-                      <View style={[s.rowBetween, { marginTop: 16, paddingTop: 16, borderTopWidth: 1, borderTopColor: Clr.white5 }]}>
+                      <View style={[s.rowBetween, { marginTop: Sp[4], paddingTop: Sp[4], borderTopWidth: 1, borderTopColor: Clr.white5 }]}>
                         <Text style={[s.smLabel, { color: theme.mute }]}>Tendance 7J</Text>
                         {(() => {
                           const d = weeklyTrend.delta;
@@ -744,44 +744,44 @@ export default function MensurationScreen() {
           </View>
 
           {/* S2.3 — Objectifs configurables */}
-          <View style={{ marginBottom: 40 }}>
-            <Heading level={4} mono subtitle="Cibles opératives" style={{ marginBottom: 24 }}>OBJECTIFS</Heading>
-            <View style={[s.grid2, { marginBottom: 16 }]}>
-              <Card variant="flat" style={[s.cardWhite5, s.grid2Item, { padding: 16 }]}>
-                <Text style={[s.smLabel, { color: theme.selected, marginBottom: 8 }]}>Poids cible</Text>
+          <View style={{ marginBottom: Sp[10] }}>
+            <Heading level={4} mono subtitle="Cibles opératives" style={{ marginBottom: Sp[6] }}>OBJECTIFS</Heading>
+            <View style={[s.grid2, { marginBottom: Sp[4] }]}>
+              <Card variant="flat" style={[s.cardWhite5, s.grid2Item, { padding: Sp[4] }]}>
+                <Text style={[s.smLabel, { color: theme.selected, marginBottom: Sp[2] }]}>Poids cible</Text>
                 <View style={s.baselineRow}>
-                  <TextInput style={[s.mediumInput, { color: theme.title, flex: 1 }]} keyboardType="numeric" value={targetWeightKg} onChangeText={setTargetWeightKg} placeholder="00.0" placeholderTextColor="rgba(128,128,128,0.5)" />
+                  <TextInput style={[s.mediumInput, { color: theme.title, flex: 1 }]} keyboardType="numeric" value={targetWeightKg} onChangeText={setTargetWeightKg} placeholder="00.0" placeholderTextColor={Clr.grey50} />
                   <Text style={[s.unit, { color: theme.mute }]}>KG</Text>
                 </View>
               </Card>
-              <Card variant="flat" style={[s.cardWhite5, s.grid2Item, { padding: 16 }]}>
-                <Text style={[s.smLabel, { color: theme.selected, marginBottom: 8 }]}>% Graisse cible</Text>
+              <Card variant="flat" style={[s.cardWhite5, s.grid2Item, { padding: Sp[4] }]}>
+                <Text style={[s.smLabel, { color: theme.selected, marginBottom: Sp[2] }]}>% Graisse cible</Text>
                 <View style={s.baselineRow}>
-                  <TextInput style={[s.mediumInput, { color: theme.title, flex: 1 }]} keyboardType="numeric" value={targetBodyFatPct} onChangeText={setTargetBodyFatPct} placeholder="00.0" placeholderTextColor="rgba(128,128,128,0.5)" />
+                  <TextInput style={[s.mediumInput, { color: theme.title, flex: 1 }]} keyboardType="numeric" value={targetBodyFatPct} onChangeText={setTargetBodyFatPct} placeholder="00.0" placeholderTextColor={Clr.grey50} />
                   <Text style={[s.unit, { color: theme.mute }]}>%</Text>
                 </View>
               </Card>
             </View>
             {goalProgress && (
-              <Card variant="flat" style={[s.cardFlat, { padding: 16 }]}>
-                <View style={[s.rowBetween, { alignItems: 'baseline', marginBottom: 8 }]}>
+              <Card variant="flat" style={[s.cardFlat, { padding: Sp[4] }]}>
+                <View style={[s.rowBetween, { alignItems: 'baseline', marginBottom: Sp[2] }]}>
                   <Text style={[s.smLabel, { color: theme.mute }]}>Progression poids</Text>
                   <Text style={[s.monoBold, { color: theme.title }]}>{goalProgress.current.toFixed(1)} / {goalProgress.target.toFixed(1)} KG</Text>
                 </View>
                 <View style={{ height: 4, backgroundColor: Clr.white5, overflow: 'hidden' }}>
                   <View style={{ height: 4, width: `${goalProgress.pct}%`, backgroundColor: goalProgress.status === 'ok' ? theme.statusOk : goalProgress.status === 'warn' ? theme.statusWarn : theme.danger }} />
                 </View>
-                <Text style={[s.monoBold, { fontSize: Fs.xs, marginTop: 8, textTransform: 'uppercase', letterSpacing: Ls.xs_02, color: goalProgress.status === 'ok' ? theme.statusOk : goalProgress.status === 'warn' ? theme.statusWarn : theme.danger }]}>Δ {goalProgress.diff.toFixed(1)} KG</Text>
+                <Text style={[s.monoBold, { fontSize: Fs.xs, marginTop: Sp[2], textTransform: 'uppercase', letterSpacing: Ls.xs_02, color: goalProgress.status === 'ok' ? theme.statusOk : goalProgress.status === 'warn' ? theme.statusWarn : theme.danger }]}>Δ {goalProgress.diff.toFixed(1)} KG</Text>
               </Card>
             )}
           </View>
 
           {/* Log poids quotidien */}
-          <View style={{ marginBottom: 40 }}>
-            <Heading level={4} mono subtitle="Suivi quotidien" style={{ marginBottom: 24 }}>POIDS DU JOUR</Heading>
-            <Card variant="flat" style={[s.cardFlat, { padding: 20 }]}>
-              <View style={[s.row, { gap: 16, marginBottom: 16 }]}>
-                <TextInput style={[s.bigInput, { color: theme.title, width: 96 }]} keyboardType="numeric" value={weightInput} onChangeText={setWeightInput} placeholder={weightStore.todayEntry ? String(weightStore.todayEntry.weight) : '00.0'} placeholderTextColor="rgba(255,255,255,0.2)" />
+          <View style={{ marginBottom: Sp[10] }}>
+            <Heading level={4} mono subtitle="Suivi quotidien" style={{ marginBottom: Sp[6] }}>POIDS DU JOUR</Heading>
+            <Card variant="flat" style={[s.cardFlat, { padding: Sp[5] }]}>
+              <View style={[s.row, { gap: Sp[4], marginBottom: Sp[4] }]}>
+                <TextInput style={[s.bigInput, { color: theme.title, width: 96 }]} keyboardType="numeric" value={weightInput} onChangeText={setWeightInput} placeholder={weightStore.todayEntry ? String(weightStore.todayEntry.weight) : '00.0'} placeholderTextColor={Clr.white20} />
                 <Text style={[s.unit, { color: theme.mute }]}>KG</Text>
                 <Touch
                   onPress={async () => {
@@ -795,13 +795,13 @@ export default function MensurationScreen() {
                     await weightStore.add(entry);
                     setWeightInput('');
                   }}
-                  style={{ backgroundColor: theme.selected, paddingHorizontal: 16, paddingVertical: 8 }}
+                  style={{ backgroundColor: theme.selected, paddingHorizontal: Sp[4], paddingVertical: Sp[2] }}
                 >
-                  <Text style={[s.mdLabel, { color: '#000' }]}>ENREGISTRER</Text>
+                  <Text style={[s.mdLabel, { color: Clr.black }]}>ENREGISTRER</Text>
                 </Touch>
               </View>
               {weightStore.avg7d > 0 && (
-                <View style={{ paddingTop: 12, borderTopWidth: 1, borderTopColor: Clr.white5 }}>
+                <View style={{ paddingTop: Sp[3], borderTopWidth: 1, borderTopColor: Clr.white5 }}>
                   <View style={s.rowBetween}>
                     <Text style={[s.smLabel, { color: theme.mute }]}>Moyenne 7j</Text>
                     <Text style={[s.monoBold, { color: theme.title }]}>{weightStore.avg7d.toFixed(1)} kg</Text>
@@ -813,54 +813,54 @@ export default function MensurationScreen() {
 
           {/* Indices corporels */}
           {indices && (
-            <View style={{ marginBottom: 40 }}>
-              <Heading level={4} mono subtitle="Métriques dérivées" style={{ marginBottom: 24 }}>INDICES</Heading>
+            <View style={{ marginBottom: Sp[10] }}>
+              <Heading level={4} mono subtitle="Métriques dérivées" style={{ marginBottom: Sp[6] }}>INDICES</Heading>
               <View style={s.grid2}>
                 {indices.imcVal !== null && (
-                  <Card variant="flat" style={[s.cardFlat, s.grid2Item, { padding: 16 }]}>
-                    <Text style={[s.smLabel, { color: theme.selected, marginBottom: 4 }]}>IMC</Text>
+                  <Card variant="flat" style={[s.cardFlat, s.grid2Item, { padding: Sp[4] }]}>
+                    <Text style={[s.smLabel, { color: theme.selected, marginBottom: Sp[1] }]}>IMC</Text>
                     <Text style={[s.mediumValue, { color: theme.title }]}>{indices.imcVal}</Text>
-                    <Text style={[s.xsLabel, { color: theme.mute, marginTop: 4 }]}>{indices.imcVal < 18.5 ? 'Insuffisance pondérale' : indices.imcVal < 25 ? 'Poids normal' : indices.imcVal < 30 ? 'Surpoids' : 'Obésité'}</Text>
+                    <Text style={[s.xsLabel, { color: theme.mute, marginTop: Sp[1] }]}>{indices.imcVal < 18.5 ? 'Insuffisance pondérale' : indices.imcVal < 25 ? 'Poids normal' : indices.imcVal < 30 ? 'Surpoids' : 'Obésité'}</Text>
                   </Card>
                 )}
                 {indices.ffmiNorm !== null ? (
-                  <Card variant="flat" style={[s.cardFlat, s.grid2Item, { padding: 16 }]}>
-                    <Text style={[s.smLabel, { color: theme.selected, marginBottom: 4 }]}>FFMI NORM.</Text>
+                  <Card variant="flat" style={[s.cardFlat, s.grid2Item, { padding: Sp[4] }]}>
+                    <Text style={[s.smLabel, { color: theme.selected, marginBottom: Sp[1] }]}>FFMI NORM.</Text>
                     <Text style={[s.mediumValue, { color: theme.title }]}>{indices.ffmiNorm}</Text>
-                    <Text style={[s.xsLabel, { color: theme.mute, marginTop: 4 }]}>{indices.ffmiNorm >= 25 ? 'Plafond naturel atteint' : indices.ffmiNorm >= 22 ? 'Très musclé' : indices.ffmiNorm >= 18 ? 'Athlétique' : 'Standard'}</Text>
+                    <Text style={[s.xsLabel, { color: theme.mute, marginTop: Sp[1] }]}>{indices.ffmiNorm >= 25 ? 'Plafond naturel atteint' : indices.ffmiNorm >= 22 ? 'Très musclé' : indices.ffmiNorm >= 18 ? 'Athlétique' : 'Standard'}</Text>
                   </Card>
                 ) : indices.ffmi !== null ? (
-                  <Card variant="flat" style={[s.cardFlat, s.grid2Item, { padding: 16 }]}>
-                    <Text style={[s.smLabel, { color: theme.selected, marginBottom: 4 }]}>FFMI</Text>
+                  <Card variant="flat" style={[s.cardFlat, s.grid2Item, { padding: Sp[4] }]}>
+                    <Text style={[s.smLabel, { color: theme.selected, marginBottom: Sp[1] }]}>FFMI</Text>
                     <Text style={[s.mediumValue, { color: theme.title }]}>{indices.ffmi}</Text>
-                    <Text style={[s.xsLabel, { color: theme.mute, marginTop: 4 }]}>plafond naturel 25,0</Text>
+                    <Text style={[s.xsLabel, { color: theme.mute, marginTop: Sp[1] }]}>plafond naturel 25,0</Text>
                   </Card>
                 ) : null}
                 {indices.bfRange !== null ? (
-                  <Card variant="flat" style={[s.cardFlat, s.grid2Item, { padding: 16 }]}>
-                    <Text style={[s.smLabel, { color: theme.selected, marginBottom: 4 }]}>BF% FOURCHETTE</Text>
-                    <Text style={[s.mediumValue, { color: theme.title }]}>{indices.bfRange.low}–{indices.bfRange.high}<Text style={{ fontSize: 14, color: theme.mute }}> %</Text></Text>
-                    <Text style={[s.xsLabel, { color: theme.mute, marginTop: 4 }]}>{indices.bfRange.methods.join(' + ')}</Text>
+                  <Card variant="flat" style={[s.cardFlat, s.grid2Item, { padding: Sp[4] }]}>
+                    <Text style={[s.smLabel, { color: theme.selected, marginBottom: Sp[1] }]}>BF% FOURCHETTE</Text>
+                    <Text style={[s.mediumValue, { color: theme.title }]}>{indices.bfRange.low}–{indices.bfRange.high}<Text style={{ fontSize: Fs.body, color: theme.mute }}> %</Text></Text>
+                    <Text style={[s.xsLabel, { color: theme.mute, marginTop: Sp[1] }]}>{indices.bfRange.methods.join(' + ')}</Text>
                   </Card>
                 ) : indices.navyBF !== null ? (
-                  <Card variant="flat" style={[s.cardFlat, s.grid2Item, { padding: 16 }]}>
-                    <Text style={[s.smLabel, { color: theme.selected, marginBottom: 4 }]}>BF% Navy</Text>
-                    <Text style={[s.mediumValue, { color: theme.title }]}>{indices.navyBF}<Text style={{ fontSize: 14, color: theme.mute }}> %</Text></Text>
-                    <Text style={[s.xsLabel, { color: theme.mute, marginTop: 4 }]}>Formule US Navy</Text>
+                  <Card variant="flat" style={[s.cardFlat, s.grid2Item, { padding: Sp[4] }]}>
+                    <Text style={[s.smLabel, { color: theme.selected, marginBottom: Sp[1] }]}>BF% Navy</Text>
+                    <Text style={[s.mediumValue, { color: theme.title }]}>{indices.navyBF}<Text style={{ fontSize: Fs.body, color: theme.mute }}> %</Text></Text>
+                    <Text style={[s.xsLabel, { color: theme.mute, marginTop: Sp[1] }]}>Formule US Navy</Text>
                   </Card>
                 ) : null}
                 {indices.whtr !== null && (
-                  <Card variant="flat" style={[s.cardFlat, s.grid2Item, { padding: 16 }]}>
-                    <Text style={[s.smLabel, { color: theme.selected, marginBottom: 4 }]}>WHtR</Text>
+                  <Card variant="flat" style={[s.cardFlat, s.grid2Item, { padding: Sp[4] }]}>
+                    <Text style={[s.smLabel, { color: theme.selected, marginBottom: Sp[1] }]}>WHtR</Text>
                     <Text style={[s.mediumValue, { color: indices.whtr < 0.50 ? theme.statusOk : indices.whtr < 0.55 ? theme.statusWarn : theme.danger }]}>{indices.whtr}</Text>
-                    <Text style={[s.xsLabel, { color: theme.mute, marginTop: 4 }]}>cible &lt; 0,50</Text>
+                    <Text style={[s.xsLabel, { color: theme.mute, marginTop: Sp[1] }]}>cible &lt; 0,50</Text>
                   </Card>
                 )}
                 {indices.whr !== null && (
-                  <Card variant="flat" style={[s.cardFlat, s.grid2Item, { padding: 16 }]}>
-                    <Text style={[s.smLabel, { color: theme.selected, marginBottom: 4 }]}>WHR</Text>
+                  <Card variant="flat" style={[s.cardFlat, s.grid2Item, { padding: Sp[4] }]}>
+                    <Text style={[s.smLabel, { color: theme.selected, marginBottom: Sp[1] }]}>WHR</Text>
                     <Text style={[s.mediumValue, { color: indices.whr < 0.90 ? theme.statusOk : indices.whr < 0.95 ? theme.statusWarn : theme.danger }]}>{indices.whr}</Text>
-                    <Text style={[s.xsLabel, { color: theme.mute, marginTop: 4 }]}>cible &lt; 0,90</Text>
+                    <Text style={[s.xsLabel, { color: theme.mute, marginTop: Sp[1] }]}>cible &lt; 0,90</Text>
                   </Card>
                 )}
               </View>
@@ -868,14 +868,14 @@ export default function MensurationScreen() {
           )}
 
           {/* Quick Log Input */}
-          <View style={{ marginBottom: 40 }}>
-            <Card variant="flat" style={[s.row, s.cardWhite5, { gap: 16, padding: 20 }]}>
-              <View style={[s.row, { flex: 1, backgroundColor: theme.surface, borderWidth: 1, borderColor: Clr.white5, paddingHorizontal: 16, paddingVertical: 8 }]}>
-                <Database size={14} color={theme.selected} style={{ marginRight: 12, opacity: 0.5 }} />
+          <View style={{ marginBottom: Sp[10] }}>
+            <Card variant="flat" style={[s.row, s.cardWhite5, { gap: Sp[4], padding: Sp[5] }]}>
+              <View style={[s.row, { flex: 1, backgroundColor: theme.surface, borderWidth: 1, borderColor: Clr.white5, paddingHorizontal: Sp[4], paddingVertical: Sp[2] }]}>
+                <Database size={14} color={theme.selected} style={{ marginRight: Sp[3], opacity: 0.5 }} />
                 <TextInput
-                  style={{ flex: 1, height: 40, fontSize: 14, fontWeight: Fw.value, color: theme.title }}
+                  style={{ flex: 1, height: 40, fontSize: Fs.body, fontWeight: Fw.value, color: theme.title }}
                   placeholder="BIO-LOG: CAPTURE..."
-                  placeholderTextColor="rgba(255,255,255,0.15)"
+                  placeholderTextColor={Clr.white15}
                   value={inputText}
                   onChangeText={setInputText}
                   onSubmitEditing={handleAddEntry}
@@ -889,8 +889,8 @@ export default function MensurationScreen() {
 
           {/* A5 — Jumeau numérique + asymétrie heatmap */}
           {indices && (
-            <View style={{ marginBottom: 40 }}>
-              <Heading level={4} mono subtitle="Musculature 12 semaines" style={{ marginBottom: 16 }}>JUMEAU NUMÉRIQUE</Heading>
+            <View style={{ marginBottom: Sp[10] }}>
+              <Heading level={4} mono subtitle="Musculature 12 semaines" style={{ marginBottom: Sp[4] }}>JUMEAU NUMÉRIQUE</Heading>
               <BodySvg
                 mode="heatmap"
                 muscleValues={(() => {
@@ -916,11 +916,11 @@ export default function MensurationScreen() {
           )}
 
           {/* ─── CARTOGRAPHIE CORPORELLE ─── */}
-          <View style={{ marginBottom: 40 }}>
+          <View style={{ marginBottom: Sp[10] }}>
             {/* Date selector */}
-            <View style={[s.rowBetween, { marginBottom: 20, paddingHorizontal: 4 }]}>
+            <View style={[s.rowBetween, { marginBottom: Sp[5], paddingHorizontal: Sp[1] }]}>
               <Heading level={4} mono subtitle="Cliquer une ligne pour saisir" style={{ marginBottom: 0 }}>MENSURATIONS</Heading>
-              <View style={[s.row, { gap: 8, backgroundColor: theme.surface, borderWidth: 1, borderColor: Clr.white5, paddingHorizontal: 8, paddingVertical: 4 }]}>
+              <View style={[s.row, { gap: Sp[2], backgroundColor: theme.surface, borderWidth: 1, borderColor: Clr.white5, paddingHorizontal: Sp[2], paddingVertical: Sp[1] }]}>
                 <Touch onPress={() => shiftDate(-1)} style={{ width: 24, height: 24, alignItems: 'center', justifyContent: 'center' }}>
                   <ChevronLeft size={14} color={theme.mute} />
                 </Touch>
@@ -932,7 +932,7 @@ export default function MensurationScreen() {
             </View>
 
             {/* SVG body + inline input panel */}
-            <View style={{ backgroundColor: theme.surface, borderWidth: 1, borderColor: Clr.white8, padding: 16, marginBottom: 16 }}>
+            <View style={{ backgroundColor: theme.surface, borderWidth: 1, borderColor: Clr.white8, padding: Sp[4], marginBottom: Sp[4] }}>
               <BodyMeasureSvg
                 measurements={Object.fromEntries(
                   Object.entries(currentEntry.circumferences ?? {}).map(([k, v]) => [k, v ? median(v) : 0])
@@ -946,27 +946,27 @@ export default function MensurationScreen() {
             {selectedPart && (() => {
               const measure = BODY_MEASURES.find(m => m.key === selectedPart);
               return (
-                <View style={{ borderWidth: 1, borderColor: Clr.gold30, backgroundColor: 'rgba(212,175,55,0.05)', padding: 20, marginBottom: 16 }}>
-                  <View style={[s.row, { gap: 16 }]}>
+                <View style={{ borderWidth: 1, borderColor: Clr.gold30, backgroundColor: Clr.gold5, padding: Sp[5], marginBottom: Sp[4] }}>
+                  <View style={[s.row, { gap: Sp[4] }]}>
                     <View style={{ flex: 1 }}>
-                      <Text style={[s.xsLabel, { color: theme.selected, letterSpacing: Ls.md_03, marginBottom: 4 }]}>{measure?.label ?? selectedPart}</Text>
+                      <Text style={[s.xsLabel, { color: theme.selected, letterSpacing: Ls.md_03, marginBottom: Sp[1] }]}>{measure?.label ?? selectedPart}</Text>
                       <View style={s.baselineRow}>
                         <TextInput
-                          style={{ fontSize: 36, fontWeight: Fw.display, color: theme.selected, fontFamily: FontMono, flex: 1 }}
+                          style={{ fontSize: Fs.t36, fontWeight: Fw.display, color: theme.selected, fontFamily: FontMono, flex: 1 }}
                           autoFocus
                           keyboardType="decimal-pad"
                           value={inputValue}
                           onChangeText={setInputValue}
                           placeholder="00.0"
-                          placeholderTextColor="rgba(212,175,55,0.2)"
+                          placeholderTextColor={Clr.gold20}
                           onSubmitEditing={saveMeasurement}
                         />
-                        <Text style={{ fontSize: 14, fontWeight: Fw.display, color: theme.selected, fontFamily: FontMono, opacity: 0.6 }}>CM</Text>
+                        <Text style={{ fontSize: Fs.body, fontWeight: Fw.display, color: theme.selected, fontFamily: FontMono, opacity: 0.6 }}>CM</Text>
                       </View>
                     </View>
-                    <View style={{ gap: 8 }}>
+                    <View style={{ gap: Sp[2] }}>
                       <Touch onPress={saveMeasurement} style={{ width: 48, height: 48, backgroundColor: theme.selected, alignItems: 'center', justifyContent: 'center' }}>
-                        <Text style={{ fontSize: Fs.sm, fontWeight: Fw.display, color: '#000', fontFamily: FontMono }}>OK</Text>
+                        <Text style={{ fontSize: Fs.sm, fontWeight: Fw.display, color: Clr.black, fontFamily: FontMono }}>OK</Text>
                       </Touch>
                       <Touch onPress={() => setSelectedPart(null)} style={{ width: 48, height: 48, backgroundColor: Clr.white5, borderWidth: 1, borderColor: Clr.white10, alignItems: 'center', justifyContent: 'center' }}>
                         <X size={14} color={theme.mute} />
@@ -988,10 +988,10 @@ export default function MensurationScreen() {
                   <Touch
                     key={key}
                     onPress={() => handlePartPress(key)}
-                    style={[s.grid3Item, { padding: 12, borderWidth: 1, borderColor: active ? theme.selected : hasVal ? Clr.white10 : Clr.white5, backgroundColor: active ? Clr.gold10 : hasVal ? 'rgba(255,255,255,0.03)' : 'transparent' }]}
+                    style={[s.grid3Item, { padding: Sp[3], borderWidth: 1, borderColor: active ? theme.selected : hasVal ? Clr.white10 : Clr.white5, backgroundColor: active ? Clr.gold10 : hasVal ? Clr.white3 : 'transparent' }]}
                   >
-                    <Text style={[s.xxsLabel, { color: active ? theme.selected : theme.mute, marginBottom: 4 }]}>{label}</Text>
-                    <Text style={{ fontSize: 16, fontWeight: Fw.display, fontFamily: FontMono, color: active ? theme.selected : hasVal ? theme.title : 'rgba(255,255,255,0.15)' }}>
+                    <Text style={[s.xxsLabel, { color: active ? theme.selected : theme.mute, marginBottom: Sp[1] }]}>{label}</Text>
+                    <Text style={{ fontSize: Fs.base, fontWeight: Fw.display, fontFamily: FontMono, color: active ? theme.selected : hasVal ? theme.title : Clr.white15 }}>
                       {hasVal ? `${val}` : '--'}<Text style={{ fontSize: Fs.xs, opacity: 0.6 }}> cm</Text>
                     </Text>
                   </Touch>
@@ -1001,8 +1001,8 @@ export default function MensurationScreen() {
           </View>
 
           {/* A1 — Mesures bilatérales L/R */}
-          <View style={{ marginBottom: 40 }}>
-            <Heading level={4} mono subtitle="Symétrie musculaire G/D" style={{ marginBottom: 24 }}>MESURES BILATÉRALES</Heading>
+          <View style={{ marginBottom: Sp[10] }}>
+            <Heading level={4} mono subtitle="Symétrie musculaire G/D" style={{ marginBottom: Sp[6] }}>MESURES BILATÉRALES</Heading>
             {(() => {
               const circumFlat: Record<string, number> = {};
               for (const [k, v] of Object.entries(currentEntry.circumferences ?? {})) {
@@ -1018,28 +1018,28 @@ export default function MensurationScreen() {
               return (
                 <>
                   {hasAsymmetry && (
-                    <View style={[s.row, { marginBottom: 16, paddingHorizontal: 16, paddingVertical: 12, borderWidth: 1, gap: 12, borderColor: theme.statusWarn, backgroundColor: `${theme.statusWarn}14` }]}>
+                    <View style={[s.row, { marginBottom: Sp[4], paddingHorizontal: Sp[4], paddingVertical: Sp[3], borderWidth: 1, gap: Sp[3], borderColor: theme.statusWarn, backgroundColor: `${theme.statusWarn}14` }]}>
                       <AlertTriangle size={14} color={theme.statusWarn} />
                       <Text style={[s.xsLabel, { color: theme.statusWarn }]}>ASYMÉTRIE DÉTECTÉE (&gt;5%)</Text>
                     </View>
                   )}
-                  <View style={[s.grid2, { marginBottom: 16 }]}>
+                  <View style={[s.grid2, { marginBottom: Sp[4] }]}>
                     {BILATERAL_MEASURES.map(({ base, label, leftKey, rightKey }) => {
                       const lVal = currentEntry.circumferences?.[leftKey as CircumferenceKey]?.[0] ?? 0;
                       const rVal = currentEntry.circumferences?.[rightKey as CircumferenceKey]?.[0] ?? 0;
                       const result = symmetryResults.find(r => r.muscleKey === base);
                       const warn = result?.asymmetric;
                       return (
-                        <Card key={base} variant="flat" style={[s.cardFlat, s.grid2Item, { padding: 16 }, warn ? { borderColor: theme.statusWarn } : {}]}>
-                          <Text style={[s.xsLabel, { color: warn ? theme.statusWarn : theme.selected, marginBottom: 12 }]}>{label} {warn && '⚠'}</Text>
-                          <View style={[s.row, { gap: 12 }]}>
+                        <Card key={base} variant="flat" style={[s.cardFlat, s.grid2Item, { padding: Sp[4] }, warn ? { borderColor: theme.statusWarn } : {}]}>
+                          <Text style={[s.xsLabel, { color: warn ? theme.statusWarn : theme.selected, marginBottom: Sp[3] }]}>{label} {warn && '⚠'}</Text>
+                          <View style={[s.row, { gap: Sp[3] }]}>
                             <View style={{ flex: 1 }}>
-                              <Text style={[s.xxsLabel, { color: theme.mute, marginBottom: 4 }]}>GAUCHE</Text>
+                              <Text style={[s.xxsLabel, { color: theme.mute, marginBottom: Sp[1] }]}>GAUCHE</Text>
                               <TextInput
-                                style={{ fontSize: 20, fontWeight: Fw.display, fontFamily: FontMono, color: theme.title, width: '100%' }}
+                                style={{ fontSize: Fs.t20, fontWeight: Fw.display, fontFamily: FontMono, color: theme.title, width: '100%' }}
                                 keyboardType="decimal-pad"
                                 placeholder="--"
-                                placeholderTextColor="rgba(255,255,255,0.15)"
+                                placeholderTextColor={Clr.white15}
                                 value={lVal > 0 ? String(lVal) : ''}
                                 onChangeText={(v: string) => {
                                   const n = parseFloat(v);
@@ -1054,12 +1054,12 @@ export default function MensurationScreen() {
                             </View>
                             <View style={{ width: 1, backgroundColor: Clr.white5 }} />
                             <View style={{ flex: 1 }}>
-                              <Text style={[s.xxsLabel, { color: theme.mute, marginBottom: 4 }]}>DROITE</Text>
+                              <Text style={[s.xxsLabel, { color: theme.mute, marginBottom: Sp[1] }]}>DROITE</Text>
                               <TextInput
-                                style={{ fontSize: 20, fontWeight: Fw.display, fontFamily: FontMono, color: theme.title, width: '100%' }}
+                                style={{ fontSize: Fs.t20, fontWeight: Fw.display, fontFamily: FontMono, color: theme.title, width: '100%' }}
                                 keyboardType="decimal-pad"
                                 placeholder="--"
-                                placeholderTextColor="rgba(255,255,255,0.15)"
+                                placeholderTextColor={Clr.white15}
                                 value={rVal > 0 ? String(rVal) : ''}
                                 onChangeText={(v: string) => {
                                   const n = parseFloat(v);
@@ -1074,7 +1074,7 @@ export default function MensurationScreen() {
                             </View>
                           </View>
                           {result && lVal > 0 && rVal > 0 && (
-                            <View style={{ marginTop: 8, paddingTop: 8, borderTopWidth: 1, borderTopColor: Clr.white5 }}>
+                            <View style={{ marginTop: Sp[2], paddingTop: Sp[2], borderTopWidth: 1, borderTopColor: Clr.white5 }}>
                               <Text style={[s.xxsLabel, { color: warn ? theme.statusWarn : theme.statusOk }]}>Δ {result.diffPct.toFixed(1)}%</Text>
                             </View>
                           )}
@@ -1083,7 +1083,7 @@ export default function MensurationScreen() {
                     })}
                   </View>
                   {hasAsymmetry && (
-                    <View style={{ marginTop: 16, maxWidth: 280, alignSelf: 'center', width: '100%' }}>
+                    <View style={{ marginTop: Sp[4], maxWidth: 280, alignSelf: 'center', width: '100%' }}>
                       <BodySvg mode="heatmap" muscleValues={heatmapValues} />
                     </View>
                   )}
@@ -1093,34 +1093,34 @@ export default function MensurationScreen() {
           </View>
 
           {/* A2 — Protocole 13 plis (caliper requis) */}
-          <View style={{ marginBottom: 40 }}>
-            <Heading level={4} mono subtitle="Protocole Haute Densité — Caliper requis (~25–50€)" style={{ marginBottom: 16 }}>PLIS CUTANÉS 13 SITES</Heading>
-            <View style={{ marginBottom: 16, paddingHorizontal: 16, paddingVertical: 12, borderWidth: 1, borderColor: Clr.white10, backgroundColor: 'rgba(255,255,255,0.03)' }}>
+          <View style={{ marginBottom: Sp[10] }}>
+            <Heading level={4} mono subtitle="Protocole Haute Densité — Caliper requis (~25–50€)" style={{ marginBottom: Sp[4] }}>PLIS CUTANÉS 13 SITES</Heading>
+            <View style={{ marginBottom: Sp[4], paddingHorizontal: Sp[4], paddingVertical: Sp[3], borderWidth: 1, borderColor: Clr.white10, backgroundColor: Clr.white3 }}>
               <Text style={{ fontSize: Fs.xs, color: theme.mute, lineHeight: Math.round(Fs.xs * 1.6) }}>
                 Saisir les plis en mm, côté droit, à jeun. Pince appliquée à 1 cm du point marqué. Trois formules calculées en parallèle : 13 plis (modèle haute densité), JP7 (profils athlétiques) et DW4 (population générale).
               </Text>
             </View>
-            <View style={[s.grid2, { marginBottom: 24 }]}>
+            <View style={[s.grid2, { marginBottom: Sp[6] }]}>
               {SKINFOLD_SITES.map(({ key, label, note }) => {
                 const val = currentEntry.skinfolds?.[key as SkinfoldKey]?.[0] ?? 0;
                 const isInJP7 = (JP7_SITES as readonly string[]).includes(key);
                 const isInDW4 = (DW4_SITES as readonly string[]).includes(key);
                 return (
-                  <Card key={key} variant="flat" style={[s.cardFlat, s.grid2Item, { padding: 16 }]}>
-                    <View style={[s.rowBetween, { alignItems: 'flex-start', marginBottom: 8 }]}>
+                  <Card key={key} variant="flat" style={[s.cardFlat, s.grid2Item, { padding: Sp[4] }]}>
+                    <View style={[s.rowBetween, { alignItems: 'flex-start', marginBottom: Sp[2] }]}>
                       <Text style={[s.xxsLabel, { color: theme.selected }]}>{label}</Text>
-                      <View style={[s.row, { gap: 4 }]}>
+                      <View style={[s.row, { gap: Sp[1] }]}>
                         {isInJP7 && <Text style={[s.badge, { backgroundColor: Clr.gold12, color: theme.selected }]}>JP7</Text>}
                         {isInDW4 && <Text style={[s.badge, { backgroundColor: Clr.white8, color: theme.mute }]}>DW4</Text>}
                       </View>
                     </View>
-                    <Text style={{ fontSize: Fs.sm, color: theme.mute, marginBottom: 8, lineHeight: Math.round(Fs.sm * 1.3) }}>{note}</Text>
+                    <Text style={{ fontSize: Fs.sm, color: theme.mute, marginBottom: Sp[2], lineHeight: Math.round(Fs.sm * 1.3) }}>{note}</Text>
                     <View style={s.baselineRow}>
                       <TextInput
                         style={[s.mediumValue, { color: theme.title, flex: 1 }]}
                         keyboardType="decimal-pad"
                         placeholder="0.0"
-                        placeholderTextColor="rgba(255,255,255,0.12)"
+                        placeholderTextColor={Clr.white12}
                         value={val > 0 ? String(val) : ''}
                         onChangeText={(v: string) => updateSkinfold(key, v)}
                       />
@@ -1148,21 +1148,21 @@ export default function MensurationScreen() {
               const hasAny = vals.length > 0;
               if (!hasAny) return null;
               return (
-                <Card variant="flat" style={{ padding: 16, borderWidth: 1, borderColor: Clr.gold20, backgroundColor: 'rgba(212,175,55,0.03)' }}>
-                  <Text style={[s.xsLabel, { color: theme.selected, marginBottom: 16 }]}>MATRICE DE SUIVI</Text>
-                  <View style={[s.row, { marginBottom: 8 }]}>
+                <Card variant="flat" style={{ padding: Sp[4], borderWidth: 1, borderColor: Clr.gold20, backgroundColor: Clr.gold3 }}>
+                  <Text style={[s.xsLabel, { color: theme.selected, marginBottom: Sp[4] }]}>MATRICE DE SUIVI</Text>
+                  <View style={[s.row, { marginBottom: Sp[2] }]}>
                     {(['S13', '%G 13P', '%G JP7', '%G DW4'] as const).map(h => (
                       <Text key={h} style={[s.smLabel, { color: theme.mute, flex: 1, textAlign: 'center' }]}>{h}</Text>
                     ))}
                   </View>
-                  <View style={[s.row, { borderTopWidth: 1, borderTopColor: Clr.white5, paddingTop: 8 }]}>
+                  <View style={[s.row, { borderTopWidth: 1, borderTopColor: Clr.white5, paddingTop: Sp[2] }]}>
                     <Text style={[s.matrixVal, { color: theme.title }]}>{s13Total > 0 ? s13Total : '–'}</Text>
                     <Text style={[s.matrixVal, { color: bf13 !== null ? theme.selected : theme.mute }]}>{bf13 !== null ? `${bf13}%` : '–'}</Text>
                     <Text style={[s.matrixVal, { color: bfJP7 !== null ? theme.title : theme.mute }]}>{bfJP7 !== null ? `${bfJP7}%` : '–'}</Text>
                     <Text style={[s.matrixVal, { color: bfDW4 !== null ? theme.title : theme.mute }]}>{bfDW4 !== null ? `${bfDW4}%` : '–'}</Text>
                   </View>
                   {ecartMax !== null && (
-                    <View style={[s.rowBetween, { marginTop: 12, paddingTop: 12, borderTopWidth: 1, borderTopColor: Clr.white5 }]}>
+                    <View style={[s.rowBetween, { marginTop: Sp[3], paddingTop: Sp[3], borderTopWidth: 1, borderTopColor: Clr.white5 }]}>
                       <Text style={[s.xsLabel, { color: theme.mute }]}>ÉCART MAX</Text>
                       <Text style={[s.monoBold, { color: ecartMax > 3 ? theme.statusWarn : theme.statusOk }]}>{ecartMax}%</Text>
                     </View>
@@ -1172,24 +1172,24 @@ export default function MensurationScreen() {
             })()}
           </View>
 
-          <View style={{ marginBottom: 40 }}>
-            <Heading level={4} mono subtitle="Récupération Chrono" style={{ marginBottom: 24 }}>HISTORIQUE DES CAPTURES</Heading>
-            <View style={{ gap: 12 }}>
+          <View style={{ marginBottom: Sp[10] }}>
+            <Heading level={4} mono subtitle="Récupération Chrono" style={{ marginBottom: Sp[6] }}>HISTORIQUE DES CAPTURES</Heading>
+            <View style={{ gap: Sp[3] }}>
               {measureStore.history.slice(-5).reverse().map((h) => (
-                <Card key={h.date} variant="flat" style={[s.row, s.cardFlat, { gap: 12, padding: 16 }]}>
+                <Card key={h.date} variant="flat" style={[s.row, s.cardFlat, { gap: Sp[3], padding: Sp[4] }]}>
                   <View style={{ width: 40, height: 40, borderRadius: 9999, borderWidth: 1, borderColor: Clr.white10, alignItems: 'center', justifyContent: 'center' }}>
                     <Text style={[s.monoSm, { color: theme.mute }]}>{h.date.split('-').slice(1).join('/')}</Text>
                   </View>
                   <View style={{ flex: 1 }}>
                     <View style={s.baselineRow}>
-                      <Text style={{ fontSize: 20, fontWeight: Fw.display, color: theme.title, fontFamily: FontMono }}>{getWeightKg(h.date) || '—'}</Text>
+                      <Text style={{ fontSize: Fs.t20, fontWeight: Fw.display, color: theme.title, fontFamily: FontMono }}>{getWeightKg(h.date) || '—'}</Text>
                       <Text style={[s.unit, { fontSize: Fs.sm, color: theme.mute }]}>KG</Text>
                     </View>
                   </View>
                   <View style={{ width: 1, height: 32, backgroundColor: Clr.white5 }} />
                   <View style={{ flex: 1, alignItems: 'flex-end' }}>
                     <View style={s.baselineRow}>
-                      <Text style={{ fontSize: 20, fontWeight: Fw.display, color: theme.selected, fontFamily: FontMono }}>{h.body_fat_pct}</Text>
+                      <Text style={{ fontSize: Fs.t20, fontWeight: Fw.display, color: theme.selected, fontFamily: FontMono }}>{h.body_fat_pct}</Text>
                       <Text style={[s.unit, { fontSize: Fs.sm, color: theme.mute }]}>%</Text>
                     </View>
                   </View>
@@ -1209,30 +1209,30 @@ export default function MensurationScreen() {
 const s = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center' },
   rowBetween: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  baselineRow: { flexDirection: 'row', alignItems: 'baseline', gap: 4 },
-  profileAlert: { flexDirection: 'row', alignItems: 'center', gap: 12, marginTop: 12, paddingHorizontal: 16, paddingVertical: 12, borderWidth: 1 },
-  statsRow: { flexDirection: 'row', justifyContent: 'space-between', padding: 20, borderWidth: 1, borderColor: Clr.white5, marginHorizontal: 24, marginBottom: 24 },
+  baselineRow: { flexDirection: 'row', alignItems: 'baseline', gap: Sp[1] },
+  profileAlert: { flexDirection: 'row', alignItems: 'center', gap: Sp[3], marginTop: Sp[3], paddingHorizontal: Sp[4], paddingVertical: Sp[3], borderWidth: 1 },
+  statsRow: { flexDirection: 'row', justifyContent: 'space-between', padding: Sp[5], borderWidth: 1, borderColor: Clr.white5, marginHorizontal: Sp[6], marginBottom: Sp[6] },
   statCol: { flex: 1, alignItems: 'center' },
-  statLabel: { fontFamily: FontMono, fontSize: Fs.sm, fontWeight: Fw.display, letterSpacing: Ls.sm_02, textTransform: 'uppercase', marginBottom: 8 },
-  bigInput: { fontSize: 30, fontWeight: Fw.display, fontFamily: FontMono },
-  bigValue: { fontSize: 30, fontWeight: Fw.display, fontFamily: FontMono },
-  mediumInput: { fontSize: 24, fontWeight: Fw.display, fontFamily: FontMono },
-  mediumValue: { fontSize: 24, fontWeight: Fw.display, fontFamily: FontMono },
+  statLabel: { fontFamily: FontMono, fontSize: Fs.sm, fontWeight: Fw.display, letterSpacing: Ls.sm_02, textTransform: 'uppercase', marginBottom: Sp[2] },
+  bigInput: { fontSize: Fs.t30, fontWeight: Fw.display, fontFamily: FontMono },
+  bigValue: { fontSize: Fs.t30, fontWeight: Fw.display, fontFamily: FontMono },
+  mediumInput: { fontSize: Fs.t24, fontWeight: Fw.display, fontFamily: FontMono },
+  mediumValue: { fontSize: Fs.t24, fontWeight: Fw.display, fontFamily: FontMono },
   unit: { fontFamily: FontMono, fontSize: Fs.md, fontWeight: Fw.value },
   xxsLabel: { fontFamily: FontMono, fontSize: Fs.xxs, fontWeight: Fw.display, letterSpacing: Ls.xxs_02, textTransform: 'uppercase' },
   xsLabel: { fontFamily: FontMono, fontSize: Fs.xs, fontWeight: Fw.display, letterSpacing: Ls.xs_02, textTransform: 'uppercase' },
   smLabel: { fontFamily: FontMono, fontSize: Fs.sm, fontWeight: Fw.display, letterSpacing: Ls.sm_02, textTransform: 'uppercase' },
   mdLabel: { fontFamily: FontMono, fontSize: Fs.md, fontWeight: Fw.display, letterSpacing: Ls.md_02, textTransform: 'uppercase' },
   monoSm: { fontFamily: FontMono, fontSize: Fs.sm, fontWeight: Fw.value },
-  monoBold: { fontFamily: FontMono, fontSize: 14, fontWeight: Fw.display },
-  matrixVal: { fontFamily: FontMono, fontSize: 16, fontWeight: Fw.display, flex: 1, textAlign: 'center' },
-  badge: { fontFamily: FontMono, fontSize: Fs.sm, fontWeight: Fw.display, paddingHorizontal: 4, paddingVertical: 2 },
-  cardFlat: { backgroundColor: 'rgba(255,255,255,0.03)', borderWidth: 1, borderColor: Clr.white5 },
+  monoBold: { fontFamily: FontMono, fontSize: Fs.body, fontWeight: Fw.display },
+  matrixVal: { fontFamily: FontMono, fontSize: Fs.base, fontWeight: Fw.display, flex: 1, textAlign: 'center' },
+  badge: { fontFamily: FontMono, fontSize: Fs.sm, fontWeight: Fw.display, paddingHorizontal: Sp[1], paddingVertical: Sp[0.5] },
+  cardFlat: { backgroundColor: Clr.white3, borderWidth: 1, borderColor: Clr.white5 },
   cardWhite5: { backgroundColor: Clr.white5, borderWidth: 1, borderColor: Clr.white5 },
-  filterBox: { flexDirection: 'row', gap: 4, padding: 4, borderWidth: 1 },
-  filterBtn: { paddingHorizontal: 12, paddingVertical: 6 },
-  grid2: { flexDirection: 'row', flexWrap: 'wrap', gap: 12 },
+  filterBox: { flexDirection: 'row', gap: Sp[1], padding: Sp[1], borderWidth: 1 },
+  filterBtn: { paddingHorizontal: Sp[3], paddingVertical: Sp[1.5] },
+  grid2: { flexDirection: 'row', flexWrap: 'wrap', gap: Sp[3] },
   grid2Item: { width: '47%' },
-  grid3: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  grid3: { flexDirection: 'row', flexWrap: 'wrap', gap: Sp[2] },
   grid3Item: { width: '31%' },
 });

@@ -19,7 +19,7 @@ function median([a, b, c]: [number, number, number]): number {
 }
 import { useTheme } from '../../hooks/useTheme';
 import { FontMono } from '../../constants/typography';
-import { Fs, Fw, Ls, Clr } from '../../theme/tokens';
+import { Fs, Fw, Ls, Clr, Sp } from '../../theme/tokens';
 
 const SvgPath_ = Path as any;
 const SvgCircle_ = Circle as any;
@@ -105,9 +105,9 @@ function MultiLineChart({ series13, seriesJP7, seriesDW4 }: {
     return ((new Date(date).getTime() - minTs) / tsRange) * (W - 10) + 5;
   }
 
-  const padding = 2;
-  const minY = Math.max(0, Math.floor(Math.min(...allVals)) - padding);
-  const maxY = Math.ceil(Math.max(...allVals)) + padding;
+  const axisMargin = 2; // marge de l'axe Y en unités de mesure (pas un espacement d'écran)
+  const minY = Math.max(0, Math.floor(Math.min(...allVals)) - axisMargin);
+  const maxY = Math.ceil(Math.max(...allVals)) + axisMargin;
   const rangeY = maxY - minY || 1;
 
   function buildSvgPath(series: Point[]) {
@@ -145,9 +145,9 @@ function MultiLineChart({ series13, seriesJP7, seriesDW4 }: {
   return (
     <View style={{ flexDirection: 'row' }}>
       {/* Y-axis labels */}
-      <View style={{ width: 28, height: H, justifyContent: 'space-between', paddingVertical: 4 }}>
+      <View style={{ width: 28, height: H, justifyContent: 'space-between', paddingVertical: Sp[1] }}>
         {[...yLabels].reverse().map(v => (
-          <Text key={v} style={{ fontFamily: FontMono, fontSize: 9, color: theme.mute }}>
+          <Text key={v} style={{ fontFamily: FontMono, fontSize: Fs.sm, color: theme.mute }}>
             {v}%
           </Text>
         ))}
@@ -158,7 +158,7 @@ function MultiLineChart({ series13, seriesJP7, seriesDW4 }: {
             const y = H - Math.max(4, ((v - minY) / rangeY) * (H - 16) + 8);
             return (
               <SvgLine_ key={i} x1={0} y1={y.toFixed(1)} x2={W} y2={y.toFixed(1)}
-                stroke="rgba(255,255,255,0.05)" strokeWidth={1} />
+                stroke={Clr.white5} strokeWidth={1} />
             );
           })}
           {pathDW4 ? (
@@ -180,11 +180,11 @@ function MultiLineChart({ series13, seriesJP7, seriesDW4 }: {
             <SvgCircle_ key={i} cx={p.cx} cy={p.cy} r={4} fill={theme.selected} />
           ))}
         </Svg>
-        <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: 4 }}>
-          <Text style={{ fontFamily: FontMono, fontSize: 9, color: theme.mute }}>
+        <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: Sp[1] }}>
+          <Text style={{ fontFamily: FontMono, fontSize: Fs.sm, color: theme.mute }}>
             {allDates[0]?.slice(5).replace('-', '/')}
           </Text>
-          <Text style={{ fontFamily: FontMono, fontSize: 9, color: theme.mute }}>
+          <Text style={{ fontFamily: FontMono, fontSize: Fs.sm, color: theme.mute }}>
             {allDates[allDates.length - 1]?.slice(5).replace('-', '/')}
           </Text>
         </View>
@@ -232,7 +232,7 @@ export default function ScanTab() {
   }, [measureStore.history, cutoff]);
 
   return (
-    <View style={{ gap: 32 }}>
+    <View style={{ gap: Sp[8] }}>
       <WidgetInfo
         id="W1"
         title="COMPOSITION CORPORELLE"
@@ -245,8 +245,8 @@ export default function ScanTab() {
             key={r.id}
             onPress={() => setScanRange(r.id)}
             style={[s.rangeBtn, {
-              borderColor: scanRange === r.id ? theme.selected : 'rgba(255,255,255,0.08)',
-              backgroundColor: scanRange === r.id ? 'rgba(212,175,55,0.1)' : 'transparent',
+              borderColor: scanRange === r.id ? theme.selected : Clr.white8,
+              backgroundColor: scanRange === r.id ? Clr.gold10 : 'transparent',
             }]}
           >
             <Text style={[s.rangeLabelMain, { color: scanRange === r.id ? theme.selected : theme.mute }]}>
@@ -260,19 +260,19 @@ export default function ScanTab() {
       </View>
 
       {/* BF% multi-curve chart */}
-      <Card variant="flat" style={{ backgroundColor: 'rgba(255,255,255,0.03)' }}>
+      <Card variant="flat" style={{ backgroundColor: Clr.white3 }}>
         <Heading level={4} mono subtitle="Formules scientifiques indépendantes">
           % MASSE GRASSE — ÉVOLUTION
         </Heading>
 
         {!hasAny ? (
-          <View style={[s.emptyChart, { borderColor: 'rgba(255,255,255,0.08)' }]}>
+          <View style={[s.emptyChart, { borderColor: Clr.white8 }]}>
             <Text style={[s.labelXs, { color: theme.mute }]}>
               SAISIR LES PLIS CUTANÉS POUR AFFICHER LES COURBES
             </Text>
           </View>
         ) : (
-          <View style={{ marginTop: 20 }}>
+          <View style={{ marginTop: Sp[5] }}>
             <MultiLineChart series13={series13} seriesJP7={seriesJP7} seriesDW4={seriesDW4} />
           </View>
         )}
@@ -323,7 +323,7 @@ export default function ScanTab() {
       {latest && (
         <View style={s.statsRow}>
           {latest.bf13 !== null && (
-            <Card variant="flat" style={{ flex: 1, backgroundColor: 'rgba(255,255,255,0.03)' }}>
+            <Card variant="flat" style={{ flex: 1, backgroundColor: Clr.white3 }}>
               <Text style={[s.statLabel, { color: theme.selected }]}>13 PLIS</Text>
               <Text style={[s.statNum, { color: theme.selected }]}>
                 {latest.bf13}<Text style={[s.unitSm, { color: theme.mute }]}>%</Text>
@@ -332,7 +332,7 @@ export default function ScanTab() {
             </Card>
           )}
           {latest.bfJP7 !== null && (
-            <Card variant="flat" style={{ flex: 1, backgroundColor: 'rgba(255,255,255,0.03)' }}>
+            <Card variant="flat" style={{ flex: 1, backgroundColor: Clr.white3 }}>
               <Text style={[s.statLabel, { color: theme.title }]}>JP7</Text>
               <Text style={[s.statNum, { color: theme.title }]}>
                 {latest.bfJP7}<Text style={[s.unitSm, { color: theme.mute }]}>%</Text>
@@ -341,7 +341,7 @@ export default function ScanTab() {
             </Card>
           )}
           {latest.bfDW4 !== null && (
-            <Card variant="flat" style={{ flex: 1, backgroundColor: 'rgba(255,255,255,0.03)' }}>
+            <Card variant="flat" style={{ flex: 1, backgroundColor: Clr.white3 }}>
               <Text style={[s.statLabel, { color: theme.mute }]}>DW4</Text>
               <Text style={[s.statNum, { color: theme.mute }]}>
                 {latest.bfDW4}<Text style={s.unitSm}>%</Text>
@@ -357,10 +357,10 @@ export default function ScanTab() {
         const vals = [latest.bf13, latest.bfJP7, latest.bfDW4].filter((v): v is number => v !== null);
         const ecart = parseFloat((Math.max(...vals) - Math.min(...vals)).toFixed(1));
         return (
-          <Card variant="flat" style={{ backgroundColor: ecart > 3 ? 'rgba(255,165,0,0.05)' : 'rgba(255,255,255,0.02)' }}>
+          <Card variant="flat" style={{ backgroundColor: ecart > 3 ? Clr.orange5 : Clr.white2 }}>
             <View style={s.ecartRow}>
               <View>
-                <Text style={[s.statLabel, { color: theme.mute, marginBottom: 4 }]}>ÉCART MAX INTER-MÉTHODES</Text>
+                <Text style={[s.statLabel, { color: theme.mute, marginBottom: Sp[1] }]}>ÉCART MAX INTER-MÉTHODES</Text>
                 <Text style={[s.ecartHint, { color: theme.mute }]}>
                   {ecart <= 3 ? 'Cohérence mesure confirmée' : 'Vérifier la technique de saisie'}
                 </Text>
@@ -375,7 +375,7 @@ export default function ScanTab() {
 
       {/* Measurement list */}
       {history.length > 0 && (
-        <View style={{ gap: 12 }}>
+        <View style={{ gap: Sp[3] }}>
           <Text style={[s.historyHeader, { color: theme.mute }]}>HISTORIQUE · {scanRange}J</Text>
           {history.slice(0, 10).map((m, i) => {
             const w = weightStore.entries.filter(e => e.date <= m.date).sort((a, b) => b.date.localeCompare(a.date))[0];
@@ -391,7 +391,7 @@ export default function ScanTab() {
               ? BiometricsService.durninWomersley4(median(sk['biceps']!), median(sk['triceps']!), median(sk['subscapular']!), median(sk['suprailiac']!), age, sex)
               : null;
             return (
-              <Card key={i} variant="flat" style={{ backgroundColor: 'rgba(255,255,255,0.03)' }}>
+              <Card key={i} variant="flat" style={{ backgroundColor: Clr.white3 }}>
                 <View style={s.historyRowHeader}>
                   <Text style={[s.historyDate, { color: theme.selected }]}>
                     {m.date.slice(5).replace('-', '/')}
@@ -434,28 +434,28 @@ export default function ScanTab() {
 }
 
 const s = StyleSheet.create({
-  rangeRow: { flexDirection: 'row', gap: 12 },
-  rangeBtn: { flex: 1, paddingVertical: 8, alignItems: 'center', borderWidth: 1 },
+  rangeRow: { flexDirection: 'row', gap: Sp[3] },
+  rangeBtn: { flex: 1, paddingVertical: Sp[2], alignItems: 'center', borderWidth: 1 },
   rangeLabelMain: { fontFamily: FontMono, fontSize: Fs.md, fontWeight: Fw.display, letterSpacing: Ls.sm_02 },
-  rangeLabelSub: { fontFamily: FontMono, fontSize: Fs.sm, fontWeight: Fw.display, textTransform: 'uppercase', letterSpacing: Ls.sm_02, marginTop: 2 },
+  rangeLabelSub: { fontFamily: FontMono, fontSize: Fs.sm, fontWeight: Fw.display, textTransform: 'uppercase', letterSpacing: Ls.sm_02, marginTop: Sp[0.5] },
   emptyChart: { height: 100, alignItems: 'center', justifyContent: 'center', borderStyle: 'dashed', borderWidth: 1 },
-  legendContainer: { flexDirection: 'row', flexWrap: 'wrap', gap: 16, marginTop: 20, paddingTop: 16, borderTopWidth: 1, borderTopColor: Clr.white5 },
-  legendItem: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  legendContainer: { flexDirection: 'row', flexWrap: 'wrap', gap: Sp[4], marginTop: Sp[5], paddingTop: Sp[4], borderTopWidth: 1, borderTopColor: Clr.white5 },
+  legendItem: { flexDirection: 'row', alignItems: 'center', gap: Sp[2] },
   legendTitle: { fontFamily: FontMono, fontSize: Fs.md, fontWeight: Fw.display, textTransform: 'uppercase', letterSpacing: Ls.sm_02 },
   legendSub: { fontFamily: FontMono, fontSize: Fs.sm },
-  statsRow: { flexDirection: 'row', gap: 12 },
-  statLabel: { fontFamily: FontMono, fontSize: Fs.sm, fontWeight: Fw.display, textTransform: 'uppercase', letterSpacing: Ls.sm_02, marginBottom: 4 },
-  statNum: { fontFamily: FontMono, fontSize: 22, fontWeight: Fw.display },
-  statDate: { fontFamily: FontMono, fontSize: Fs.sm, fontWeight: Fw.display, textTransform: 'uppercase', letterSpacing: Ls.sm_02, marginTop: 4 },
+  statsRow: { flexDirection: 'row', gap: Sp[3] },
+  statLabel: { fontFamily: FontMono, fontSize: Fs.sm, fontWeight: Fw.display, textTransform: 'uppercase', letterSpacing: Ls.sm_02, marginBottom: Sp[1] },
+  statNum: { fontFamily: FontMono, fontSize: Fs.data, fontWeight: Fw.display },
+  statDate: { fontFamily: FontMono, fontSize: Fs.sm, fontWeight: Fw.display, textTransform: 'uppercase', letterSpacing: Ls.sm_02, marginTop: Sp[1] },
   unitSm: { fontFamily: FontMono, fontSize: Fs.xs, opacity: 0.5 },
   ecartRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   ecartHint: { fontFamily: FontMono, fontSize: Fs.sm, lineHeight: 20 },
-  ecartNum: { fontFamily: FontMono, fontSize: 22, fontWeight: Fw.display },
+  ecartNum: { fontFamily: FontMono, fontSize: Fs.data, fontWeight: Fw.display },
   historyHeader: { fontFamily: FontMono, fontSize: Fs.xs, fontWeight: Fw.display, textTransform: 'uppercase', letterSpacing: Ls.body_033 },
-  historyRowHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12 },
+  historyRowHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: Sp[3] },
   historyDate: { fontFamily: FontMono, fontSize: Fs.sm, fontWeight: Fw.value, letterSpacing: Ls.sm_02 },
   historyWeight: { fontFamily: FontMono, fontSize: Fs.sm, fontWeight: Fw.display },
-  historyValues: { flexDirection: 'row', gap: 16 },
-  historyVal: { fontFamily: FontMono, fontSize: 16, fontWeight: Fw.display },
+  historyValues: { flexDirection: 'row', gap: Sp[4] },
+  historyVal: { fontFamily: FontMono, fontSize: Fs.base, fontWeight: Fw.display },
   labelXs: { fontFamily: FontMono, fontSize: Fs.xs, fontWeight: Fw.display, textTransform: 'uppercase', letterSpacing: Ls.sm_02 },
 });

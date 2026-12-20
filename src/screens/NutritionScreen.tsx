@@ -56,7 +56,7 @@ import { scoreMeal } from '../services/nutritionScoreService';
 import { NutritionProfileService } from '../services/nutritionProfileService';
 import { useTheme, type AwanTheme } from '../hooks/useTheme';
 import { FontMono } from '../constants/typography';
-import { Fs, Fw, Ls, Clr } from '../theme/tokens';
+import { Fs, Fw, Ls, Clr, Sp } from '../theme/tokens';
 
 const TextInput = RNTextInput as React.ComponentType<any>;
 const FlatList = RNFlatList as React.ComponentType<any>;
@@ -182,8 +182,8 @@ function ProgressBar({ label, actual, target, unit, accent }: ProgressBarProps) 
  const color = statusColor(actual, target, theme);
  const pct = target > 0 ? Math.min((actual / target) * 100, 120) : 0;
  return (
- <View style={{ backgroundColor: theme.surface, padding: 12, borderWidth: 1, borderColor: Clr.white5 }}>
- <View style={{ marginBottom: 8 }}>
+ <View style={{ backgroundColor: theme.surface, padding: Sp[3], borderWidth: 1, borderColor: Clr.white5 }}>
+ <View style={{ marginBottom: Sp[2] }}>
  <Text style={[sn.xs, { color: accent ?? color }]}>{label}</Text>
  <Text style={{ fontSize: Fs.md, fontFamily: FontMono, fontWeight: Fw.value, color: theme.mute }}>
  <Text style={{ color, fontWeight: Fw.value }}>{Math.round(actual)}</Text>{` / ${target}${unit}`}
@@ -233,21 +233,21 @@ function OnboardingModal({ onComplete }: OnboardingProps) {
  <View style={[sn.sheet, { backgroundColor: theme.surface }]}>
  <View style={sn.grabberWrap}><View style={sn.grabber} /></View>
 
- <View style={{ paddingHorizontal: 24, paddingBottom: 16, borderBottomWidth: 1, borderBottomColor: Clr.white5 }}>
- <Text style={[sn.label, { color: theme.selected, marginBottom: 4 }]}>CALIBRATION MÉTABOLIQUE · ÉTAPE {step}/3</Text>
- <Text style={{ fontSize: 20, fontWeight: Fw.value, color: theme.title, textTransform: 'uppercase', letterSpacing: -0.4 }}>
+ <View style={{ paddingHorizontal: Sp[6], paddingBottom: Sp[4], borderBottomWidth: 1, borderBottomColor: Clr.white5 }}>
+ <Text style={[sn.label, { color: theme.selected, marginBottom: Sp[1] }]}>CALIBRATION MÉTABOLIQUE · ÉTAPE {step}/3</Text>
+ <Text style={{ fontSize: Fs.t20, fontWeight: Fw.value, color: theme.title, textTransform: 'uppercase', letterSpacing: Ls.tn0_4 }}>
  {step === 1 && 'PROFIL BIOMÉTRIQUE'}
  {step === 2 && "NIVEAU D'ACTIVITÉ"}
  {step === 3 && "OBJECTIF ÉNERGÉTIQUE"}
  </Text>
  </View>
 
- <ScrollView style={{ maxHeight: 480 }} contentContainerStyle={{ padding: 24, paddingBottom: 32 }}>
+ <ScrollView style={{ maxHeight: 480 }} contentContainerStyle={{ padding: Sp[6], paddingBottom: Sp[8] }}>
  {step === 1 && (
- <View style={{ gap: 16 }}>
+ <View style={{ gap: Sp[4] }}>
  <View>
- <Text style={[sn.label, { color: theme.mute, marginBottom: 8 }]}>SEXE</Text>
- <View style={{ flexDirection: 'row', gap: 8 }}>
+ <Text style={[sn.label, { color: theme.mute, marginBottom: Sp[2] }]}>SEXE</Text>
+ <View style={{ flexDirection: 'row', gap: Sp[2] }}>
  {([{ k: 'male', l: 'HOMME' }, { k: 'female', l: 'FEMME' }] as Array<{ k: 'male' | 'female'; l: string }>).map(opt => {
  const active = sex === opt.k;
  return (
@@ -259,22 +259,22 @@ function OnboardingModal({ onComplete }: OnboardingProps) {
  </View>
  </View>
  <View>
- <Text style={[sn.label, { color: theme.mute, marginBottom: 8 }]}>POIDS (KG)</Text>
- <TextInput style={[sn.field, { backgroundColor: theme.bg, color: theme.title }]} placeholder="75" placeholderTextColor="#6C665E" value={weight} onChangeText={setWeight} keyboardType="numeric" />
+ <Text style={[sn.label, { color: theme.mute, marginBottom: Sp[2] }]}>POIDS (KG)</Text>
+ <TextInput style={[sn.field, { backgroundColor: theme.bg, color: theme.title }]} placeholder="75" placeholderTextColor={Clr.stone} value={weight} onChangeText={setWeight} keyboardType="numeric" />
  </View>
  <View>
- <Text style={[sn.label, { color: theme.mute, marginBottom: 8 }]}>TAILLE (CM)</Text>
- <TextInput style={[sn.field, { backgroundColor: theme.bg, color: theme.title }]} placeholder="175" placeholderTextColor="#6C665E" value={height} onChangeText={setHeight} keyboardType="numeric" />
+ <Text style={[sn.label, { color: theme.mute, marginBottom: Sp[2] }]}>TAILLE (CM)</Text>
+ <TextInput style={[sn.field, { backgroundColor: theme.bg, color: theme.title }]} placeholder="175" placeholderTextColor={Clr.stone} value={height} onChangeText={setHeight} keyboardType="numeric" />
  </View>
  <View>
- <Text style={[sn.label, { color: theme.mute, marginBottom: 8 }]}>ÂGE (ANS)</Text>
- <TextInput style={[sn.field, { backgroundColor: theme.bg, color: theme.title }]} placeholder="25" placeholderTextColor="#6C665E" value={age} onChangeText={setAge} keyboardType="numeric" />
+ <Text style={[sn.label, { color: theme.mute, marginBottom: Sp[2] }]}>ÂGE (ANS)</Text>
+ <TextInput style={[sn.field, { backgroundColor: theme.bg, color: theme.title }]} placeholder="25" placeholderTextColor={Clr.stone} value={age} onChangeText={setAge} keyboardType="numeric" />
  </View>
  </View>
  )}
 
  {step === 2 && (
- <View style={{ gap: 12 }}>
+ <View style={{ gap: Sp[3] }}>
  {([
  { k: 'sedentary', l: 'SÉDENTAIRE', d: "Peu ou pas d'exercice" },
  { k: 'light', l: 'LÉGER', d: '1-3 sessions / semaine' },
@@ -284,11 +284,11 @@ function OnboardingModal({ onComplete }: OnboardingProps) {
  ] as Array<{ k: Activity; l: string; d: string }>).map((opt) => {
  const active = activity === opt.k;
  return (
- <Touch key={opt.k} onPress={() => setActivity(opt.k)} style={{ padding: 16, borderWidth: 1, backgroundColor: active ? Clr.gold12 : Clr.white5, borderColor: active ? `${theme.selected}66` : Clr.white5 }}>
+ <Touch key={opt.k} onPress={() => setActivity(opt.k)} style={{ padding: Sp[4], borderWidth: 1, backgroundColor: active ? Clr.gold12 : Clr.white5, borderColor: active ? `${theme.selected}66` : Clr.white5 }}>
  <View style={sn.rowBetween}>
  <View>
- <Text style={[sn.md, { color: active ? theme.selected : theme.mute, marginBottom: 4 }]}>{opt.l}</Text>
- <Text style={{ fontSize: 12, fontWeight: Fw.value, color: theme.title, opacity: 0.8 }}>{opt.d}</Text>
+ <Text style={[sn.md, { color: active ? theme.selected : theme.mute, marginBottom: Sp[1] }]}>{opt.l}</Text>
+ <Text style={{ fontSize: Fs.t12, fontWeight: Fw.value, color: theme.title, opacity: 0.8 }}>{opt.d}</Text>
  </View>
  {active && <CheckCircle size={18} color={theme.selected} />}
  </View>
@@ -299,7 +299,7 @@ function OnboardingModal({ onComplete }: OnboardingProps) {
  )}
 
  {step === 3 && (
- <View style={{ gap: 12 }}>
+ <View style={{ gap: Sp[3] }}>
  {([
  { k: 'lose', l: 'PERTE', d: '−300 kcal / jour' },
  { k: 'maintain', l: 'MAINTIEN', d: 'TDEE équilibré' },
@@ -307,11 +307,11 @@ function OnboardingModal({ onComplete }: OnboardingProps) {
  ] as Array<{ k: Goal; l: string; d: string }>).map((opt) => {
  const active = goal === opt.k;
  return (
- <Touch key={opt.k} onPress={() => setGoal(opt.k)} style={{ padding: 16, borderWidth: 1, backgroundColor: active ? Clr.gold12 : Clr.white5, borderColor: active ? `${theme.selected}66` : Clr.white5 }}>
+ <Touch key={opt.k} onPress={() => setGoal(opt.k)} style={{ padding: Sp[4], borderWidth: 1, backgroundColor: active ? Clr.gold12 : Clr.white5, borderColor: active ? `${theme.selected}66` : Clr.white5 }}>
  <View style={sn.rowBetween}>
  <View>
- <Text style={[sn.md, { color: active ? theme.selected : theme.mute, marginBottom: 4 }]}>{opt.l}</Text>
- <Text style={{ fontSize: 12, fontWeight: Fw.value, color: theme.title, opacity: 0.8 }}>{opt.d}</Text>
+ <Text style={[sn.md, { color: active ? theme.selected : theme.mute, marginBottom: Sp[1] }]}>{opt.l}</Text>
+ <Text style={{ fontSize: Fs.t12, fontWeight: Fw.value, color: theme.title, opacity: 0.8 }}>{opt.d}</Text>
  </View>
  {active && <CheckCircle size={18} color={theme.selected} />}
  </View>
@@ -322,7 +322,7 @@ function OnboardingModal({ onComplete }: OnboardingProps) {
  )}
  </ScrollView>
 
- <View style={{ paddingHorizontal: 24, paddingVertical: 16, borderTopWidth: 1, borderTopColor: Clr.white5, flexDirection: 'row', gap: 12 }}>
+ <View style={{ paddingHorizontal: Sp[6], paddingVertical: Sp[4], borderTopWidth: 1, borderTopColor: Clr.white5, flexDirection: 'row', gap: Sp[3] }}>
  {step > 1 && (
  <Touch onPress={() => setStep((step - 1) as 1 | 2 | 3)} style={{ flex: 1, height: 48, backgroundColor: Clr.white5, borderWidth: 1, borderColor: Clr.white10, alignItems: 'center', justifyContent: 'center' }}>
  <Text style={[sn.md, { color: theme.mute }]}>RETOUR</Text>
@@ -330,11 +330,11 @@ function OnboardingModal({ onComplete }: OnboardingProps) {
  )}
  {step < 3 ? (
  <Touch onPress={() => { if (step === 1 && !canNext1) return; setStep((step + 1) as 1 | 2 | 3); }} style={{ flex: 1, height: 48, backgroundColor: theme.selected, alignItems: 'center', justifyContent: 'center' }}>
- <Text style={[sn.md, { color: '#000' }]}>CONTINUER</Text>
+ <Text style={[sn.md, { color: Clr.black }]}>CONTINUER</Text>
  </Touch>
  ) : (
  <Touch onPress={handleSubmit} style={{ flex: 1, height: 48, backgroundColor: theme.selected, alignItems: 'center', justifyContent: 'center' }}>
- <Text style={[sn.md, { color: '#000' }]}>CALCULER & CONTINUER</Text>
+ <Text style={[sn.md, { color: Clr.black }]}>CALCULER & CONTINUER</Text>
  </Touch>
  )}
  </View>
@@ -363,13 +363,13 @@ function MacroPreview({ preview }: { preview: { kcal: number; p: number; c: numb
  ['L', preview.f, false],
  ];
  return (
- <Card style={{ backgroundColor: Clr.white5, borderColor: Clr.gold20, padding: 20 }}>
- <Text style={[sn.label, { color: theme.selected, marginBottom: 12 }]}>APERÇU MACROS</Text>
- <View style={{ flexDirection: 'row', gap: 8 }}>
+ <Card style={{ backgroundColor: Clr.white5, borderColor: Clr.gold20, padding: Sp[5] }}>
+ <Text style={[sn.label, { color: theme.selected, marginBottom: Sp[3] }]}>APERÇU MACROS</Text>
+ <View style={{ flexDirection: 'row', gap: Sp[2] }}>
  {cells.map(([k, v, gold]) => (
  <View key={k} style={[sn.macroBox, { backgroundColor: theme.surface }]}>
- <Text style={[sn.xs, { color: gold ? theme.selected : theme.mute, marginBottom: 4 }]}>{k}</Text>
- <Text style={{ fontSize: 14, fontFamily: FontMono, fontWeight: Fw.value, color: theme.title }}>{v}</Text>
+ <Text style={[sn.xs, { color: gold ? theme.selected : theme.mute, marginBottom: Sp[1] }]}>{k}</Text>
+ <Text style={{ fontSize: Fs.body, fontFamily: FontMono, fontWeight: Fw.value, color: theme.title }}>{v}</Text>
  </View>
  ))}
  </View>
@@ -447,10 +447,10 @@ function AddMealModal({ visible, mealLabel: _mealLabel, foodsReady, onClose, onA
  <View style={[sn.sheet, { backgroundColor: theme.surface }]}>
  <View style={sn.grabberWrap}><View style={sn.grabber} /></View>
 
- <View style={[sn.rowBetween, { paddingHorizontal: 24, paddingBottom: 16, borderBottomWidth: 1, borderBottomColor: Clr.white5 }]}>
+ <View style={[sn.rowBetween, { paddingHorizontal: Sp[6], paddingBottom: Sp[4], borderBottomWidth: 1, borderBottomColor: Clr.white5 }]}>
  <View>
- <Text style={[sn.label, { color: theme.selected, marginBottom: 4 }]}>AJOUTER · {mealLabel}</Text>
- <Text style={{ fontSize: 20, fontWeight: Fw.value, color: theme.title, textTransform: 'uppercase', letterSpacing: -0.4 }}>{selected ? selected.n : 'CHOISIR ALIMENT'}</Text>
+ <Text style={[sn.label, { color: theme.selected, marginBottom: Sp[1] }]}>AJOUTER · {mealLabel}</Text>
+ <Text style={{ fontSize: Fs.t20, fontWeight: Fw.value, color: theme.title, textTransform: 'uppercase', letterSpacing: Ls.tn0_4 }}>{selected ? selected.n : 'CHOISIR ALIMENT'}</Text>
  </View>
  <Touch onPress={onClose} style={{ width: 40, height: 40, backgroundColor: Clr.white5, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: Clr.white10 }}>
  <X size={18} color={theme.mute} />
@@ -458,55 +458,55 @@ function AddMealModal({ visible, mealLabel: _mealLabel, foodsReady, onClose, onA
  </View>
 
  {!selected ? (
- <View style={{ padding: 24 }}>
+ <View style={{ padding: Sp[6] }}>
  {/* N2: Custom aliment toggle */}
- <View style={{ flexDirection: 'row', gap: 8, marginBottom: 16 }}>
- <Touch onPress={() => setCustomMode(false)} style={{ flex: 1, paddingVertical: 8, borderWidth: 1, alignItems: 'center', backgroundColor: !customMode ? Clr.gold12 : Clr.white5, borderColor: !customMode ? theme.selected : Clr.white5 }}>
+ <View style={{ flexDirection: 'row', gap: Sp[2], marginBottom: Sp[4] }}>
+ <Touch onPress={() => setCustomMode(false)} style={{ flex: 1, paddingVertical: Sp[2], borderWidth: 1, alignItems: 'center', backgroundColor: !customMode ? Clr.gold12 : Clr.white5, borderColor: !customMode ? theme.selected : Clr.white5 }}>
  <Text style={[sn.xs, { color: !customMode ? theme.selected : theme.mute }]}>CATALOGUE</Text>
  </Touch>
- <Touch onPress={() => setCustomMode(true)} style={{ flex: 1, paddingVertical: 8, borderWidth: 1, alignItems: 'center', backgroundColor: customMode ? Clr.gold12 : Clr.white5, borderColor: customMode ? theme.selected : Clr.white5 }}>
+ <Touch onPress={() => setCustomMode(true)} style={{ flex: 1, paddingVertical: Sp[2], borderWidth: 1, alignItems: 'center', backgroundColor: customMode ? Clr.gold12 : Clr.white5, borderColor: customMode ? theme.selected : Clr.white5 }}>
  <Text style={[sn.xs, { color: customMode ? theme.selected : theme.mute }]}>ALIMENT CUSTOM</Text>
  </Touch>
  </View>
  {customMode ? (
- <View style={{ gap: 12 }}>
- <TextInput style={[sn.fieldSm, { backgroundColor: theme.bg, color: theme.title }]} placeholder="NOM DE L'ALIMENT" placeholderTextColor="rgba(255,255,255,0.2)" value={customName} onChangeText={setCustomName} />
- <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
- <TextInput style={[sn.fieldSm, sn.half, { backgroundColor: theme.bg, color: theme.title, fontFamily: FontMono }]} placeholder="KCAL /100G" placeholderTextColor="rgba(255,255,255,0.2)" value={customKcal} onChangeText={setCustomKcal} keyboardType="decimal-pad" />
- <TextInput style={[sn.fieldSm, sn.half, { backgroundColor: theme.bg, color: theme.title, fontFamily: FontMono }]} placeholder="PROTÉINES G" placeholderTextColor="rgba(255,255,255,0.2)" value={customP} onChangeText={setCustomP} keyboardType="decimal-pad" />
- <TextInput style={[sn.fieldSm, sn.half, { backgroundColor: theme.bg, color: theme.title, fontFamily: FontMono }]} placeholder="GLUCIDES G" placeholderTextColor="rgba(255,255,255,0.2)" value={customC} onChangeText={setCustomC} keyboardType="decimal-pad" />
- <TextInput style={[sn.fieldSm, sn.half, { backgroundColor: theme.bg, color: theme.title, fontFamily: FontMono }]} placeholder="LIPIDES G" placeholderTextColor="rgba(255,255,255,0.2)" value={customF} onChangeText={setCustomF} keyboardType="decimal-pad" />
+ <View style={{ gap: Sp[3] }}>
+ <TextInput style={[sn.fieldSm, { backgroundColor: theme.bg, color: theme.title }]} placeholder="NOM DE L'ALIMENT" placeholderTextColor={Clr.white20} value={customName} onChangeText={setCustomName} />
+ <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: Sp[2] }}>
+ <TextInput style={[sn.fieldSm, sn.half, { backgroundColor: theme.bg, color: theme.title, fontFamily: FontMono }]} placeholder="KCAL /100G" placeholderTextColor={Clr.white20} value={customKcal} onChangeText={setCustomKcal} keyboardType="decimal-pad" />
+ <TextInput style={[sn.fieldSm, sn.half, { backgroundColor: theme.bg, color: theme.title, fontFamily: FontMono }]} placeholder="PROTÉINES G" placeholderTextColor={Clr.white20} value={customP} onChangeText={setCustomP} keyboardType="decimal-pad" />
+ <TextInput style={[sn.fieldSm, sn.half, { backgroundColor: theme.bg, color: theme.title, fontFamily: FontMono }]} placeholder="GLUCIDES G" placeholderTextColor={Clr.white20} value={customC} onChangeText={setCustomC} keyboardType="decimal-pad" />
+ <TextInput style={[sn.fieldSm, sn.half, { backgroundColor: theme.bg, color: theme.title, fontFamily: FontMono }]} placeholder="LIPIDES G" placeholderTextColor={Clr.white20} value={customF} onChangeText={setCustomF} keyboardType="decimal-pad" />
  </View>
- <TextInput style={[sn.fieldSm, { backgroundColor: theme.bg, color: theme.title, fontFamily: FontMono }]} placeholder="HEURE (OPTIONNEL, ex: 13:30)" placeholderTextColor="rgba(255,255,255,0.2)" value={time} onChangeText={setTime} keyboardType="numbers-and-punctuation" />
+ <TextInput style={[sn.fieldSm, { backgroundColor: theme.bg, color: theme.title, fontFamily: FontMono }]} placeholder="HEURE (OPTIONNEL, ex: 13:30)" placeholderTextColor={Clr.white20} value={time} onChangeText={setTime} keyboardType="numbers-and-punctuation" />
  <Touch onPress={handleCustomSubmit} style={{ height: 56, backgroundColor: theme.selected, alignItems: 'center', justifyContent: 'center' }}>
- <Text style={[sn.label, { color: '#000' }]}>AJOUTER ALIMENT CUSTOM</Text>
+ <Text style={[sn.label, { color: Clr.black }]}>AJOUTER ALIMENT CUSTOM</Text>
  </Touch>
  </View>
  ) : (
  <>
- <View style={[sn.row, { gap: 12, backgroundColor: theme.bg, borderWidth: 1, borderColor: Clr.white5, paddingHorizontal: 16, paddingVertical: 12, marginBottom: 16 }]}>
+ <View style={[sn.row, { gap: Sp[3], backgroundColor: theme.bg, borderWidth: 1, borderColor: Clr.white5, paddingHorizontal: Sp[4], paddingVertical: Sp[3], marginBottom: Sp[4] }]}>
  <Search size={16} color={theme.mute} />
- <TextInput style={{ flex: 1, fontSize: 14, fontWeight: Fw.value, color: theme.title, backgroundColor: 'transparent' }} placeholder="RECHERCHER ALIMENT..." placeholderTextColor="rgba(255,255,255,0.2)" value={query} onChangeText={setQuery} autoFocus />
+ <TextInput style={{ flex: 1, fontSize: Fs.body, fontWeight: Fw.value, color: theme.title, backgroundColor: 'transparent' }} placeholder="RECHERCHER ALIMENT..." placeholderTextColor={Clr.white20} value={query} onChangeText={setQuery} autoFocus />
  </View>
 
  {!foodsReady && (
- <View style={{ alignItems: 'center', paddingVertical: 32 }}>
+ <View style={{ alignItems: 'center', paddingVertical: Sp[8] }}>
  <Text style={[sn.md, { color: theme.mute }]}>CHARGEMENT BASE...</Text>
  </View>
  )}
 
  {foodsReady && !query.trim() && results.length > 0 && (
- <View style={{ marginBottom: 8 }}>
- <Text style={[sn.xs, { color: theme.selected, marginBottom: 4 }]}>RÉCENTS</Text>
+ <View style={{ marginBottom: Sp[2] }}>
+ <Text style={[sn.xs, { color: theme.selected, marginBottom: Sp[1] }]}>RÉCENTS</Text>
  </View>
  )}
  {foodsReady && !query.trim() && results.length === 0 && (
- <View style={{ alignItems: 'center', paddingVertical: 32 }}>
+ <View style={{ alignItems: 'center', paddingVertical: Sp[8] }}>
  <Text style={[sn.md, { color: theme.mute }]}>TAPEZ POUR RECHERCHER</Text>
  </View>
  )}
  {foodsReady && query.trim() && results.length === 0 && (
- <View style={{ alignItems: 'center', paddingVertical: 32 }}>
+ <View style={{ alignItems: 'center', paddingVertical: Sp[8] }}>
  <Text style={[sn.md, { color: theme.mute }]}>AUCUN RÉSULTAT</Text>
  </View>
  )}
@@ -516,11 +516,11 @@ function AddMealModal({ visible, mealLabel: _mealLabel, foodsReady, onClose, onA
  keyExtractor={(item: FoodEntry) => item.id}
  style={{ maxHeight: 360 }}
  renderItem={({ item }: { item: FoodEntry }) => (
- <Touch onPress={() => setSelected(item)} style={{ width: '100%', marginBottom: 8 }}>
- <View style={[sn.rowBetween, { backgroundColor: Clr.white5, borderWidth: 1, borderColor: Clr.white5, paddingHorizontal: 16, paddingVertical: 12 }]}>
+ <Touch onPress={() => setSelected(item)} style={{ width: '100%', marginBottom: Sp[2] }}>
+ <View style={[sn.rowBetween, { backgroundColor: Clr.white5, borderWidth: 1, borderColor: Clr.white5, paddingHorizontal: Sp[4], paddingVertical: Sp[3] }]}>
  <View style={{ flex: 1 }}>
- <Text style={{ fontSize: 14, fontWeight: Fw.value, color: theme.title, textTransform: 'uppercase', letterSpacing: -0.35 }}>{item.n}</Text>
- <Text style={[sn.sm, { color: theme.mute, marginTop: 4, fontFamily: FontMono, fontWeight: Fw.display }]}>{item.kcal} KCAL · P{item.p} · G{item.c} · L{item.f} / 100G</Text>
+ <Text style={{ fontSize: Fs.body, fontWeight: Fw.value, color: theme.title, textTransform: 'uppercase', letterSpacing: Ls.tn0_35 }}>{item.n}</Text>
+ <Text style={[sn.sm, { color: theme.mute, marginTop: Sp[1], fontFamily: FontMono, fontWeight: Fw.display }]}>{item.kcal} KCAL · P{item.p} · G{item.c} · L{item.f} / 100G</Text>
  </View>
  <View style={{ width: 32, height: 32, backgroundColor: Clr.gold12, borderWidth: 1, borderColor: Clr.gold20, alignItems: 'center', justifyContent: 'center' }}>
  <Plus size={16} color={theme.selected} />
@@ -533,15 +533,15 @@ function AddMealModal({ visible, mealLabel: _mealLabel, foodsReady, onClose, onA
  )}
  </View>
  ) : (
- <ScrollView style={{ maxHeight: 520 }} contentContainerStyle={{ padding: 24, paddingBottom: 32 }}>
- <View style={{ gap: 16 }}>
+ <ScrollView style={{ maxHeight: 520 }} contentContainerStyle={{ padding: Sp[6], paddingBottom: Sp[8] }}>
+ <View style={{ gap: Sp[4] }}>
  <View>
- <Text style={[sn.label, { color: theme.mute, marginBottom: 8 }]}>QUANTITÉ (G)</Text>
- <TextInput style={[sn.field, { backgroundColor: theme.bg, color: theme.title, fontFamily: FontMono }]} placeholder="100" placeholderTextColor="#6C665E" value={grams} onChangeText={setGrams} keyboardType="decimal-pad" />
+ <Text style={[sn.label, { color: theme.mute, marginBottom: Sp[2] }]}>QUANTITÉ (G)</Text>
+ <TextInput style={[sn.field, { backgroundColor: theme.bg, color: theme.title, fontFamily: FontMono }]} placeholder="100" placeholderTextColor={Clr.stone} value={grams} onChangeText={setGrams} keyboardType="decimal-pad" />
  </View>
  <View>
- <Text style={[sn.label, { color: theme.mute, marginBottom: 8 }]}>HEURE (OPTIONNEL)</Text>
- <TextInput style={[sn.field, { backgroundColor: theme.bg, color: theme.title, fontFamily: FontMono }]} placeholder="13:30" placeholderTextColor="#6C665E" value={time} onChangeText={setTime} keyboardType="numbers-and-punctuation" />
+ <Text style={[sn.label, { color: theme.mute, marginBottom: Sp[2] }]}>HEURE (OPTIONNEL)</Text>
+ <TextInput style={[sn.field, { backgroundColor: theme.bg, color: theme.title, fontFamily: FontMono }]} placeholder="13:30" placeholderTextColor={Clr.stone} value={time} onChangeText={setTime} keyboardType="numbers-and-punctuation" />
  </View>
  {preview && <MacroPreview preview={preview} />}
  <Touch onPress={() => setSelected(null)} style={{ height: 40, backgroundColor: Clr.white5, borderWidth: 1, borderColor: Clr.white10, alignItems: 'center', justifyContent: 'center' }}>
@@ -552,9 +552,9 @@ function AddMealModal({ visible, mealLabel: _mealLabel, foodsReady, onClose, onA
  )}
 
  {selected && (
- <View style={{ paddingHorizontal: 24, paddingVertical: 16, borderTopWidth: 1, borderTopColor: Clr.white5 }}>
+ <View style={{ paddingHorizontal: Sp[6], paddingVertical: Sp[4], borderTopWidth: 1, borderTopColor: Clr.white5 }}>
  <Touch onPress={handleSubmit} style={{ height: 48, backgroundColor: theme.selected, alignItems: 'center', justifyContent: 'center' }}>
- <Text style={[sn.md, { color: '#000' }]}>AJOUTER</Text>
+ <Text style={[sn.md, { color: Clr.black }]}>AJOUTER</Text>
  </Touch>
  </View>
  )}
@@ -613,33 +613,33 @@ function EditMealModal({ visible, entry, onClose, onUpdate }: EditModalProps) {
  <View style={[sn.sheet, { backgroundColor: theme.surface }]}>
  <View style={sn.grabberWrap}><View style={sn.grabber} /></View>
 
- <View style={[sn.rowBetween, { paddingHorizontal: 24, paddingBottom: 16, borderBottomWidth: 1, borderBottomColor: Clr.white5 }]}>
+ <View style={[sn.rowBetween, { paddingHorizontal: Sp[6], paddingBottom: Sp[4], borderBottomWidth: 1, borderBottomColor: Clr.white5 }]}>
  <View>
- <Text style={[sn.label, { color: theme.selected, marginBottom: 4 }]}>MODIFIER ENTRÉE</Text>
- <Text style={{ fontSize: 20, fontWeight: Fw.value, color: theme.title, textTransform: 'uppercase', letterSpacing: -0.4 }}>{entry.name}</Text>
+ <Text style={[sn.label, { color: theme.selected, marginBottom: Sp[1] }]}>MODIFIER ENTRÉE</Text>
+ <Text style={{ fontSize: Fs.t20, fontWeight: Fw.value, color: theme.title, textTransform: 'uppercase', letterSpacing: Ls.tn0_4 }}>{entry.name}</Text>
  </View>
  <Touch onPress={onClose} style={{ width: 40, height: 40, backgroundColor: Clr.white5, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: Clr.white10 }}>
  <X size={18} color={theme.mute} />
  </Touch>
  </View>
 
- <ScrollView style={{ maxHeight: 520 }} contentContainerStyle={{ padding: 24, paddingBottom: 32 }}>
- <View style={{ gap: 16 }}>
+ <ScrollView style={{ maxHeight: 520 }} contentContainerStyle={{ padding: Sp[6], paddingBottom: Sp[8] }}>
+ <View style={{ gap: Sp[4] }}>
  <View>
- <Text style={[sn.label, { color: theme.mute, marginBottom: 8 }]}>QUANTITÉ (G)</Text>
- <TextInput style={[sn.field, { backgroundColor: theme.bg, color: theme.title, fontFamily: FontMono }]} placeholder="100" placeholderTextColor="#6C665E" value={grams} onChangeText={setGrams} keyboardType="decimal-pad" />
+ <Text style={[sn.label, { color: theme.mute, marginBottom: Sp[2] }]}>QUANTITÉ (G)</Text>
+ <TextInput style={[sn.field, { backgroundColor: theme.bg, color: theme.title, fontFamily: FontMono }]} placeholder="100" placeholderTextColor={Clr.stone} value={grams} onChangeText={setGrams} keyboardType="decimal-pad" />
  </View>
  <View>
- <Text style={[sn.label, { color: theme.mute, marginBottom: 8 }]}>HEURE (OPTIONNEL)</Text>
- <TextInput style={[sn.field, { backgroundColor: theme.bg, color: theme.title, fontFamily: FontMono }]} placeholder="13:30" placeholderTextColor="#6C665E" value={time} onChangeText={setTime} keyboardType="numbers-and-punctuation" />
+ <Text style={[sn.label, { color: theme.mute, marginBottom: Sp[2] }]}>HEURE (OPTIONNEL)</Text>
+ <TextInput style={[sn.field, { backgroundColor: theme.bg, color: theme.title, fontFamily: FontMono }]} placeholder="13:30" placeholderTextColor={Clr.stone} value={time} onChangeText={setTime} keyboardType="numbers-and-punctuation" />
  </View>
  {preview && <MacroPreview preview={preview} />}
  </View>
  </ScrollView>
 
- <View style={{ paddingHorizontal: 24, paddingVertical: 16, borderTopWidth: 1, borderTopColor: Clr.white5 }}>
+ <View style={{ paddingHorizontal: Sp[6], paddingVertical: Sp[4], borderTopWidth: 1, borderTopColor: Clr.white5 }}>
  <Touch onPress={handleSubmit} style={{ height: 48, backgroundColor: theme.selected, alignItems: 'center', justifyContent: 'center' }}>
- <Text style={[sn.md, { color: '#000' }]}>METTRE À JOUR</Text>
+ <Text style={[sn.md, { color: Clr.black }]}>METTRE À JOUR</Text>
  </Touch>
  </View>
  </View>
@@ -898,14 +898,14 @@ export default function NutritionScreen() {
 
  return (
  <View style={{ flex: 1, backgroundColor: theme.bg }}>
- <ScrollView contentContainerStyle={{ paddingBottom: 120 }} style={{ flex: 1, backgroundColor: theme.bg }} showsVerticalScrollIndicator={false}>
- <View style={{ paddingHorizontal: 24, paddingTop: 16, paddingBottom: 16 }}>
+ <ScrollView contentContainerStyle={{ paddingBottom: Sp[30] }} style={{ flex: 1, backgroundColor: theme.bg }} showsVerticalScrollIndicator={false}>
+ <View style={{ paddingHorizontal: Sp[6], paddingTop: Sp[4], paddingBottom: Sp[4] }}>
  <ScreenHeader tag="BODY · NUTRITION" title="NUTRITION" />
- <View style={{ flexDirection: 'row', gap: 8, marginTop: 16 }}>
+ <View style={{ flexDirection: 'row', gap: Sp[2], marginTop: Sp[4] }}>
    {(['journal', 'bilan'] as const).map(tab => {
      const active = activeTab === tab;
      return (
-       <Touch key={tab} onPress={() => setActiveTab(tab)} style={[sn.row, { flex: 1, height: 40, borderWidth: 1, alignItems: 'center', justifyContent: 'center', gap: 8, backgroundColor: active ? Clr.gold12 : Clr.white5, borderColor: active ? theme.selected : Clr.white5 }]}>
+       <Touch key={tab} onPress={() => setActiveTab(tab)} style={[sn.row, { flex: 1, height: 40, borderWidth: 1, alignItems: 'center', justifyContent: 'center', gap: Sp[2], backgroundColor: active ? Clr.gold12 : Clr.white5, borderColor: active ? theme.selected : Clr.white5 }]}>
          {tab === 'bilan' && <BarChart2 size={12} color={active ? theme.selected : theme.mute} />}
          <Text style={[sn.xs, { color: active ? theme.selected : theme.mute }]}>{tab === 'journal' ? 'JOURNAL' : 'BILAN 7J'}</Text>
        </Touch>
@@ -918,52 +918,52 @@ export default function NutritionScreen() {
  </View>
 
  {activeTab === 'bilan' && weeklyReport && (
- <View style={{ paddingHorizontal: 24, marginBottom: 24 }}>
-   <Card style={{ padding: 20, backgroundColor: Clr.white5, borderColor: Clr.white5, marginBottom: 16 }}>
-     <Text style={[sn.label, { color: theme.selected, marginBottom: 4 }]}>DIAGNOSTIC</Text>
+ <View style={{ paddingHorizontal: Sp[6], marginBottom: Sp[6] }}>
+   <Card style={{ padding: Sp[5], backgroundColor: Clr.white5, borderColor: Clr.white5, marginBottom: Sp[4] }}>
+     <Text style={[sn.label, { color: theme.selected, marginBottom: Sp[1] }]}>DIAGNOSTIC</Text>
      <Text style={{ fontSize: Fs.sm, fontWeight: Fw.value, color: theme.title }}>{reportDiagnostic(weeklyReport)}</Text>
    </Card>
-   <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 12, marginBottom: 16 }}>
-     <Card style={[sn.half, { padding: 16, backgroundColor: Clr.white5 }]}>
-       <Text style={[sn.label, { color: theme.mute, marginBottom: 4 }]}>KCAL MOY/J</Text>
-       <Text style={{ fontSize: 24, fontFamily: FontMono, fontWeight: Fw.value, color: theme.selected }}>{weeklyReport.avgKcal}</Text>
+   <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: Sp[3], marginBottom: Sp[4] }}>
+     <Card style={[sn.half, { padding: Sp[4], backgroundColor: Clr.white5 }]}>
+       <Text style={[sn.label, { color: theme.mute, marginBottom: Sp[1] }]}>KCAL MOY/J</Text>
+       <Text style={{ fontSize: Fs.t24, fontFamily: FontMono, fontWeight: Fw.value, color: theme.selected }}>{weeklyReport.avgKcal}</Text>
        {weeklyReport.kcalAdherence !== null && (
          <Text style={{ fontSize: Fs.xs, fontFamily: FontMono, fontWeight: Fw.value, color: weeklyReport.kcalAdherence >= 0.85 && weeklyReport.kcalAdherence <= 1.15 ? theme.statusOk : theme.statusWarn }}>{Math.round(weeklyReport.kcalAdherence * 100)}% cible</Text>
        )}
      </Card>
-     <Card style={[sn.half, { padding: 16, backgroundColor: Clr.white5 }]}>
-       <Text style={[sn.label, { color: theme.mute, marginBottom: 4 }]}>PROTÉINES MOY</Text>
-       <Text style={{ fontSize: 24, fontFamily: FontMono, fontWeight: Fw.value, color: theme.selected }}>{weeklyReport.avgP}g</Text>
+     <Card style={[sn.half, { padding: Sp[4], backgroundColor: Clr.white5 }]}>
+       <Text style={[sn.label, { color: theme.mute, marginBottom: Sp[1] }]}>PROTÉINES MOY</Text>
+       <Text style={{ fontSize: Fs.t24, fontFamily: FontMono, fontWeight: Fw.value, color: theme.selected }}>{weeklyReport.avgP}g</Text>
        {weeklyReport.proteinAdherence !== null && (
          <Text style={{ fontSize: Fs.xs, fontFamily: FontMono, fontWeight: Fw.value, color: weeklyReport.proteinAdherence >= 0.8 ? theme.statusOk : theme.danger }}>{Math.round(weeklyReport.proteinAdherence * 100)}% cible</Text>
        )}
      </Card>
-     <Card style={[sn.half, { padding: 16, backgroundColor: Clr.white5 }]}>
-       <Text style={[sn.label, { color: theme.mute, marginBottom: 4 }]}>GLUCIDES MOY</Text>
-       <Text style={{ fontSize: 24, fontFamily: FontMono, fontWeight: Fw.value, color: theme.title }}>{weeklyReport.avgC}g</Text>
+     <Card style={[sn.half, { padding: Sp[4], backgroundColor: Clr.white5 }]}>
+       <Text style={[sn.label, { color: theme.mute, marginBottom: Sp[1] }]}>GLUCIDES MOY</Text>
+       <Text style={{ fontSize: Fs.t24, fontFamily: FontMono, fontWeight: Fw.value, color: theme.title }}>{weeklyReport.avgC}g</Text>
      </Card>
-     <Card style={[sn.half, { padding: 16, backgroundColor: Clr.white5 }]}>
-       <Text style={[sn.label, { color: theme.mute, marginBottom: 4 }]}>FIBRES MOY</Text>
-       <Text style={{ fontSize: 24, fontFamily: FontMono, fontWeight: Fw.value, color: weeklyReport.avgFiberG >= 20 ? theme.statusOk : theme.statusWarn }}>{weeklyReport.avgFiberG}g</Text>
+     <Card style={[sn.half, { padding: Sp[4], backgroundColor: Clr.white5 }]}>
+       <Text style={[sn.label, { color: theme.mute, marginBottom: Sp[1] }]}>FIBRES MOY</Text>
+       <Text style={{ fontSize: Fs.t24, fontFamily: FontMono, fontWeight: Fw.value, color: weeklyReport.avgFiberG >= 20 ? theme.statusOk : theme.statusWarn }}>{weeklyReport.avgFiberG}g</Text>
      </Card>
    </View>
    {adaptiveTDEE && (
-     <Card style={{ padding: 16, backgroundColor: 'rgba(212,175,55,0.05)', borderColor: Clr.gold20, marginBottom: 16 }}>
-       <Text style={[sn.label, { color: theme.selected, marginBottom: 4 }]}>TDEE ADAPTATIF ({adaptiveTDEE.observationDays}j)</Text>
-       <View style={[sn.row, { alignItems: 'baseline', gap: 8 }]}>
-         <Text style={{ fontSize: 30, fontFamily: FontMono, fontWeight: Fw.value, color: theme.title }}>{adaptiveTDEE.estimatedTDEE}</Text>
+     <Card style={{ padding: Sp[4], backgroundColor: Clr.gold5, borderColor: Clr.gold20, marginBottom: Sp[4] }}>
+       <Text style={[sn.label, { color: theme.selected, marginBottom: Sp[1] }]}>TDEE ADAPTATIF ({adaptiveTDEE.observationDays}j)</Text>
+       <View style={[sn.row, { alignItems: 'baseline', gap: Sp[2] }]}>
+         <Text style={{ fontSize: Fs.t30, fontFamily: FontMono, fontWeight: Fw.value, color: theme.title }}>{adaptiveTDEE.estimatedTDEE}</Text>
          <Text style={[sn.sm, { color: theme.mute }]}>kcal/j · confiance {adaptiveTDEE.confidence}</Text>
        </View>
        {profile && Math.abs(adaptiveTDEE.estimatedTDEE - profile.targetKcal) > 100 && (
-         <Touch onPress={() => { const newProfile = { ...profile, targetKcal: adaptiveTDEE.estimatedTDEE }; saveProfile(newProfile); setProfile(newProfile); }} style={{ marginTop: 12, height: 40, backgroundColor: theme.selected, alignItems: 'center', justifyContent: 'center' }}>
-           <Text style={[sn.xs, { color: '#000' }]}>APPLIQUER {adaptiveTDEE.estimatedTDEE > profile.targetKcal ? '+' : ''}{adaptiveTDEE.estimatedTDEE - profile.targetKcal} KCAL</Text>
+         <Touch onPress={() => { const newProfile = { ...profile, targetKcal: adaptiveTDEE.estimatedTDEE }; saveProfile(newProfile); setProfile(newProfile); }} style={{ marginTop: Sp[3], height: 40, backgroundColor: theme.selected, alignItems: 'center', justifyContent: 'center' }}>
+           <Text style={[sn.xs, { color: Clr.black }]}>APPLIQUER {adaptiveTDEE.estimatedTDEE > profile.targetKcal ? '+' : ''}{adaptiveTDEE.estimatedTDEE - profile.targetKcal} KCAL</Text>
          </Touch>
        )}
      </Card>
    )}
-   <Heading level={4} mono subtitle={`${weeklyReport.periodStart} → ${weeklyReport.periodEnd}`} style={{ marginBottom: 12 }}>7 DERNIERS JOURS</Heading>
+   <Heading level={4} mono subtitle={`${weeklyReport.periodStart} → ${weeklyReport.periodEnd}`} style={{ marginBottom: Sp[3] }}>7 DERNIERS JOURS</Heading>
    {weeklyReport.days.map(day => (
-     <View key={day.date} style={[sn.rowBetween, { paddingVertical: 8, borderBottomWidth: 1, borderBottomColor: Clr.white5 }]}>
+     <View key={day.date} style={[sn.rowBetween, { paddingVertical: Sp[2], borderBottomWidth: 1, borderBottomColor: Clr.white5 }]}>
        <Text style={{ fontSize: Fs.xs, fontFamily: FontMono, color: theme.mute, width: 96 }}>{day.date}</Text>
        <Text style={{ fontSize: Fs.xs, fontFamily: FontMono, color: theme.selected }}>{day.kcal > 0 ? `${day.kcal} kcal` : '—'}</Text>
        <Text style={{ fontSize: Fs.xs, fontFamily: FontMono, color: theme.mute }}>{day.p > 0 ? `P ${day.p}g` : ''}</Text>
@@ -972,20 +972,20 @@ export default function NutritionScreen() {
  </View>
  )}
  {activeTab === 'bilan' && !weeklyReport && (
- <View style={{ paddingHorizontal: 24, paddingVertical: 80, alignItems: 'center', justifyContent: 'center' }}>
+ <View style={{ paddingHorizontal: Sp[6], paddingVertical: Sp[20], alignItems: 'center', justifyContent: 'center' }}>
    <Text style={[sn.label, { color: theme.mute }]}>CHARGEMENT...</Text>
  </View>
  )}
 
  {activeTab === 'journal' && <>
  {/* Day Selector */}
- <View style={{ paddingHorizontal: 24, marginBottom: 24 }}>
+ <View style={{ paddingHorizontal: Sp[6], marginBottom: Sp[6] }}>
    <DateSelectPopup value={selectedDate} onChange={setSelectedDate} label="CYCLE" />
  </View>
 
  {/* Meal Slot Selector — 5 modifiable slots (N1) */}
- <View style={{ paddingHorizontal: 24, marginBottom: 24 }}>
- <View style={{ flexDirection: 'row', gap: 4 }}>
+ <View style={{ paddingHorizontal: Sp[6], marginBottom: Sp[6] }}>
+ <View style={{ flexDirection: 'row', gap: Sp[1] }}>
  {([1, 2, 3, 4, 5] as const).map((slot) => {
  const active = slot === selectedSlot;
  const label = slotLabels[slot] ?? `REPAS ${slot}`;
@@ -995,12 +995,12 @@ export default function NutritionScreen() {
  <Touch
  onPress={() => setSelectedSlot(slot)}
  onLongPress={() => { setSlotLabelInput(label); setEditingSlotLabel(slot); setSelectedSlot(slot); }}
- style={{ paddingVertical: 8, paddingHorizontal: 4, borderWidth: 1, alignItems: 'center', gap: 2, backgroundColor: active ? Clr.gold12 : Clr.white5, borderColor: active ? theme.selected : Clr.white5 }}
+ style={{ paddingVertical: Sp[2], paddingHorizontal: Sp[1], borderWidth: 1, alignItems: 'center', gap: Sp[0.5], backgroundColor: active ? Clr.gold12 : Clr.white5, borderColor: active ? theme.selected : Clr.white5 }}
  >
- <Text style={{ fontSize: Fs.xxs, fontWeight: Fw.display, fontFamily: FontMono, color: active ? theme.selected : 'rgba(255,255,255,0.3)' }}>{slot}</Text>
+ <Text style={{ fontSize: Fs.xxs, fontWeight: Fw.display, fontFamily: FontMono, color: active ? theme.selected : Clr.white30 }}>{slot}</Text>
  {editing ? (
  <TextInput
- style={{ width: '100%', textAlign: 'center', fontSize: 9, fontWeight: Fw.display, color: theme.selected, borderBottomWidth: 1, borderBottomColor: `${theme.selected}80`, padding: 0 }}
+ style={{ width: '100%', textAlign: 'center', fontSize: Fs.sm, fontWeight: Fw.display, color: theme.selected, borderBottomWidth: 1, borderBottomColor: `${theme.selected}80`, padding: 0 }}
  value={slotLabelInput}
  onChangeText={(v: string) => setSlotLabelInput(v.toUpperCase())}
  onBlur={() => {
@@ -1015,25 +1015,25 @@ export default function NutritionScreen() {
  maxLength={10}
  />
  ) : (
- <Text numberOfLines={1} style={{ textAlign: 'center', fontWeight: Fw.display, textTransform: 'uppercase', letterSpacing: 1, fontSize: 8, color: active ? theme.selected : theme.mute }}>{label.slice(0, 8)}</Text>
+ <Text numberOfLines={1} style={{ textAlign: 'center', fontWeight: Fw.display, textTransform: 'uppercase', letterSpacing: Ls.t1, fontSize: Fs.xs, color: active ? theme.selected : theme.mute }}>{label.slice(0, 8)}</Text>
  )}
  </Touch>
  </View>
  );
  })}
  </View>
- <Text style={{ fontSize: Fs.xxs, color: 'rgba(255,255,255,0.2)', marginTop: 4, textAlign: 'right', letterSpacing: 1.4, textTransform: 'uppercase' }}>APPUI LONG POUR RENOMMER</Text>
+ <Text style={{ fontSize: Fs.xxs, color: Clr.white20, marginTop: Sp[1], textAlign: 'right', letterSpacing: Ls.xxs_02, textTransform: 'uppercase' }}>APPUI LONG POUR RENOMMER</Text>
  </View>
 
  {/* Day Totals */}
- <View style={{ paddingHorizontal: 24, marginBottom: 32 }}>
- <Card style={{ padding: 24, backgroundColor: theme.surface, borderColor: Clr.gold20 }}>
- <View style={[sn.rowBetween, { marginBottom: 24 }]}>
+ <View style={{ paddingHorizontal: Sp[6], marginBottom: Sp[8] }}>
+ <Card style={{ padding: Sp[6], backgroundColor: theme.surface, borderColor: Clr.gold20 }}>
+ <View style={[sn.rowBetween, { marginBottom: Sp[6] }]}>
  <View>
  <Text style={[sn.label, { color: theme.selected }]}>INDEX CALORIQUE</Text>
- <View style={[sn.row, { alignItems: 'baseline', gap: 8 }]}>
- <Text style={{ fontSize: 36, fontWeight: Fw.value, fontFamily: FontMono, letterSpacing: -0.72, color: theme.title }}>{totals.kcal}</Text>
- {profile && <Text style={{ fontSize: 14, fontFamily: FontMono, fontWeight: Fw.value, color: theme.mute }}>/ {profile.targetKcal}</Text>}
+ <View style={[sn.row, { alignItems: 'baseline', gap: Sp[2] }]}>
+ <Text style={{ fontSize: Fs.t36, fontWeight: Fw.value, fontFamily: FontMono, letterSpacing: Ls.tn0_72, color: theme.title }}>{totals.kcal}</Text>
+ {profile && <Text style={{ fontSize: Fs.body, fontFamily: FontMono, fontWeight: Fw.value, color: theme.mute }}>/ {profile.targetKcal}</Text>}
  </View>
  </View>
  <View style={{ width: 48, height: 48, backgroundColor: Clr.gold10, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: Clr.gold20 }}>
@@ -1042,43 +1042,43 @@ export default function NutritionScreen() {
  </View>
 
  {profile && (
- <View style={{ marginBottom: 16 }}>
+ <View style={{ marginBottom: Sp[4] }}>
  <ProgressBar label="ÉNERGIE" actual={totals.kcal} target={profile.targetKcal} unit="kcal" accent={theme.selected} />
  </View>
  )}
 
  {profile ? (
  <>
- <View style={{ flexDirection: 'row', gap: 12 }}>
+ <View style={{ flexDirection: 'row', gap: Sp[3] }}>
  <View style={{ flex: 1 }}><ProgressBar label="PROTÉINES" actual={totals.p} target={profile.targetP} unit="g" /></View>
  <View style={{ flex: 1 }}><ProgressBar label="GLUCIDES" actual={totals.c} target={profile.targetC} unit="g" /></View>
  <View style={{ flex: 1 }}><ProgressBar label="LIPIDES" actual={totals.f} target={profile.targetF} unit="g" /></View>
  </View>
  {totals.fiberG > 0 && (
- <View style={{ marginTop: 12 }}>
+ <View style={{ marginTop: Sp[3] }}>
  <ProgressBar label={L.nutrition.fiber} actual={totals.fiberG} target={FIBER_TARGET_G_PER_DAY} unit="g" accent={theme.statusSpirit} />
  </View>
  )}
  </>
  ) : (
- <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 12 }}>
+ <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: Sp[3] }}>
  <View style={[sn.macroStat, { backgroundColor: theme.surface }]}>
- <Text style={[sn.xs, { color: theme.mute, marginBottom: 4 }]}>PROTÉINES</Text>
- <Text style={{ fontSize: 18, fontWeight: Fw.value, fontFamily: FontMono, color: theme.title }}>{totals.p}g</Text>
+ <Text style={[sn.xs, { color: theme.mute, marginBottom: Sp[1] }]}>PROTÉINES</Text>
+ <Text style={{ fontSize: Fs.t18, fontWeight: Fw.value, fontFamily: FontMono, color: theme.title }}>{totals.p}g</Text>
  </View>
  <View style={[sn.macroStat, { backgroundColor: theme.surface }]}>
- <Text style={[sn.xs, { color: theme.mute, marginBottom: 4 }]}>GLUCIDES</Text>
- <Text style={{ fontSize: 18, fontWeight: Fw.value, fontFamily: FontMono, color: theme.title }}>{totals.c}g</Text>
+ <Text style={[sn.xs, { color: theme.mute, marginBottom: Sp[1] }]}>GLUCIDES</Text>
+ <Text style={{ fontSize: Fs.t18, fontWeight: Fw.value, fontFamily: FontMono, color: theme.title }}>{totals.c}g</Text>
  </View>
  <View style={[sn.macroStat, { backgroundColor: theme.surface }]}>
- <Text style={[sn.xs, { color: theme.mute, marginBottom: 4 }]}>LIPIDES</Text>
- <Text style={{ fontSize: 18, fontWeight: Fw.value, fontFamily: FontMono, color: theme.title }}>{totals.f}g</Text>
+ <Text style={[sn.xs, { color: theme.mute, marginBottom: Sp[1] }]}>LIPIDES</Text>
+ <Text style={{ fontSize: Fs.t18, fontWeight: Fw.value, fontFamily: FontMono, color: theme.title }}>{totals.f}g</Text>
  </View>
  {totals.fiberG > 0 && (
  <View style={[sn.macroStat, { backgroundColor: theme.surface }]}>
- <Text style={[sn.xs, { color: theme.mute, marginBottom: 4 }]}>FIBRES</Text>
- <View style={[sn.row, { alignItems: 'baseline', gap: 4 }]}>
- <Text style={{ fontSize: 18, fontWeight: Fw.value, fontFamily: FontMono, color: theme.title }}>{Math.round(totals.fiberG)}g</Text>
+ <Text style={[sn.xs, { color: theme.mute, marginBottom: Sp[1] }]}>FIBRES</Text>
+ <View style={[sn.row, { alignItems: 'baseline', gap: Sp[1] }]}>
+ <Text style={{ fontSize: Fs.t18, fontWeight: Fw.value, fontFamily: FontMono, color: theme.title }}>{Math.round(totals.fiberG)}g</Text>
  <Text style={{ fontSize: Fs.xs, fontWeight: Fw.value, color: theme.mute }}>/ 35g</Text>
  </View>
  </View>
@@ -1089,7 +1089,7 @@ export default function NutritionScreen() {
 
  {/* Adhérence protéines 7j */}
  {profile && proteinAdherence7d !== null && (
- <View style={{ marginTop: 12 }}>
+ <View style={{ marginTop: Sp[3] }}>
  <InstrumentCard
  label={L.nutrition.adherence7d}
  value={proteinAdherence7d}
@@ -1104,18 +1104,18 @@ export default function NutritionScreen() {
 
  {/* Synthèse repas du jour — 5 slots */}
  {dayEntries.length > 0 && (
- <View style={{ paddingHorizontal: 24, marginBottom: 24 }}>
-   <Card variant="flat" style={{ padding: 16, backgroundColor: Clr.white5, borderWidth: 1, borderColor: Clr.white5 }}>
-     <Text style={[sn.xs, { color: theme.mute, marginBottom: 12, fontFamily: FontMono }]}>SYNTHÈSE JOURNALIÈRE</Text>
-     <View style={{ gap: 8 }}>
+ <View style={{ paddingHorizontal: Sp[6], marginBottom: Sp[6] }}>
+   <Card variant="flat" style={{ padding: Sp[4], backgroundColor: Clr.white5, borderWidth: 1, borderColor: Clr.white5 }}>
+     <Text style={[sn.xs, { color: theme.mute, marginBottom: Sp[3], fontFamily: FontMono }]}>SYNTHÈSE JOURNALIÈRE</Text>
+     <View style={{ gap: Sp[2] }}>
        {([1, 2, 3, 4, 5] as const).map(slot => {
          const sm = slotSummaries[slot];
          if (!sm || sm.count === 0) return null;
          const label = slotLabels[slot] ?? `REPAS ${slot}`;
          return (
-           <View key={slot} style={[sn.rowBetween, { paddingVertical: 4, borderBottomWidth: 1, borderBottomColor: Clr.white5 }]}>
+           <View key={slot} style={[sn.rowBetween, { paddingVertical: Sp[1], borderBottomWidth: 1, borderBottomColor: Clr.white5 }]}>
              <Text style={{ fontSize: Fs.xs, fontWeight: Fw.display, fontFamily: FontMono, textTransform: 'uppercase', color: theme.selected }}>{label}</Text>
-             <View style={[sn.row, { gap: 12 }]}>
+             <View style={[sn.row, { gap: Sp[3] }]}>
                <Text style={{ fontSize: Fs.xs, fontFamily: FontMono, color: theme.title, fontWeight: Fw.display }}>{sm.kcal} kcal</Text>
                <Text style={{ fontSize: Fs.xs, fontFamily: FontMono, color: theme.mute }}>P{sm.p} G{sm.c} L{sm.f}</Text>
              </View>
@@ -1128,29 +1128,29 @@ export default function NutritionScreen() {
  )}
 
  {/* Meal Entries */}
- <View style={{ paddingHorizontal: 24, marginBottom: 32 }}>
+ <View style={{ paddingHorizontal: Sp[6], marginBottom: Sp[8] }}>
  <Heading level={4} mono subtitle={MEAL_TYPES.find((m) => m.key === selectedMeal)?.label ?? ''}>ENTRÉES DU REPAS</Heading>
 
  {mealEntries.length === 0 ? (
- <Card variant="flat" style={{ padding: 24, backgroundColor: Clr.white5, borderWidth: 1, borderColor: Clr.white5, alignItems: 'center' }}>
+ <Card variant="flat" style={{ padding: Sp[6], backgroundColor: Clr.white5, borderWidth: 1, borderColor: Clr.white5, alignItems: 'center' }}>
  <Text style={[sn.md, { color: theme.mute, textAlign: 'center' }]}>AUCUNE ENTRÉE</Text>
- <Text style={{ fontSize: 12, fontWeight: Fw.value, color: theme.mute, opacity: 0.7, marginTop: 8, textAlign: 'center' }}>Ajouter un aliment ci-dessous.</Text>
+ <Text style={{ fontSize: Fs.t12, fontWeight: Fw.value, color: theme.mute, opacity: 0.7, marginTop: Sp[2], textAlign: 'center' }}>Ajouter un aliment ci-dessous.</Text>
  </Card>
  ) : (
- <View style={{ gap: 12 }}>
+ <View style={{ gap: Sp[3] }}>
  {mealEntries.map((m) => (
- <Card key={m.id} variant="flat" style={[sn.row, { gap: 16, paddingVertical: 16, paddingHorizontal: 20 }]}>
+ <Card key={m.id} variant="flat" style={[sn.row, { gap: Sp[4], paddingVertical: Sp[4], paddingHorizontal: Sp[5] }]}>
  <View style={{ flex: 1 }}>
- <View style={[sn.row, { alignItems: 'baseline', gap: 8, flexWrap: 'wrap' }]}>
- <Text style={{ fontSize: 14, fontWeight: Fw.value, color: theme.title, textTransform: 'uppercase', letterSpacing: -0.35 }}>{m.name}</Text>
+ <View style={[sn.row, { alignItems: 'baseline', gap: Sp[2], flexWrap: 'wrap' }]}>
+ <Text style={{ fontSize: Fs.body, fontWeight: Fw.value, color: theme.title, textTransform: 'uppercase', letterSpacing: Ls.tn0_35 }}>{m.name}</Text>
  {m.grams !== undefined && <Text style={{ fontSize: Fs.md, fontFamily: FontMono, fontWeight: Fw.value, color: theme.selected }}>{m.grams}g</Text>}
  {m.timeHHMM && <Text style={{ fontSize: Fs.sm, fontFamily: FontMono, fontWeight: Fw.value, color: theme.mute }}>· {m.timeHHMM}</Text>}
  </View>
- <Text style={[sn.sm, { color: theme.mute, marginTop: 4, fontFamily: FontMono, fontWeight: Fw.display }]}>{m.kcal} KCAL · P{m.p} · G{m.c} · L{m.f}</Text>
+ <Text style={[sn.sm, { color: theme.mute, marginTop: Sp[1], fontFamily: FontMono, fontWeight: Fw.display }]}>{m.kcal} KCAL · P{m.p} · G{m.c} · L{m.f}</Text>
  {profile && (() => {
  const score = m.nutritionScore ?? scoreMeal(m, { kcal: profile.targetKcal, p: profile.targetP, c: profile.targetC, f: profile.targetF }).total;
  const color = score >= 70 ? theme.statusOk : score >= 40 ? theme.statusWarn : theme.danger;
- return <Text style={{ fontSize: Fs.xs, fontFamily: FontMono, fontWeight: Fw.display, marginTop: 4, textTransform: 'uppercase', letterSpacing: 1.6, color }}>SCORE {score}/100</Text>;
+ return <Text style={{ fontSize: Fs.xs, fontFamily: FontMono, fontWeight: Fw.display, marginTop: Sp[1], textTransform: 'uppercase', letterSpacing: Ls.xs_02, color }}>SCORE {score}/100</Text>;
  })()}
  </View>
  <Touch onPress={() => setEditEntry(m)} style={{ width: 36, height: 36, backgroundColor: Clr.white5, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: Clr.white10 }}>
@@ -1166,37 +1166,37 @@ export default function NutritionScreen() {
  </View>
 
  {/* Add Button */}
- <View style={{ paddingHorizontal: 24, marginBottom: 24 }}>
+ <View style={{ paddingHorizontal: Sp[6], marginBottom: Sp[6] }}>
  <Touch onPress={() => void openAddMeal()} style={{ height: 56, backgroundColor: theme.selected, alignItems: 'center', justifyContent: 'center' }}>
- <View style={[sn.row, { gap: 12 }]}>
+ <View style={[sn.row, { gap: Sp[3] }]}>
  <Plus size={18} color="black" strokeWidth={3} />
- <Text style={[sn.md, { color: '#000' }]}>AJOUTER UN ALIMENT</Text>
+ <Text style={[sn.md, { color: Clr.black }]}>AJOUTER UN ALIMENT</Text>
  </View>
  </Touch>
  </View>
 
  {/* N5 — Eau / Hydratation */}
- <View style={{ paddingHorizontal: 24, marginBottom: 40 }}>
- <Heading level={4} mono subtitle={`Cible ${waterTarget} mL · 35mL/kg`} style={{ marginBottom: 16 }}>HYDRATATION</Heading>
- <Card variant="flat" style={{ padding: 20, backgroundColor: 'rgba(255,255,255,0.03)', borderWidth: 1, borderColor: Clr.white5 }}>
- <View style={[sn.rowBetween, { marginBottom: 16 }]}>
+ <View style={{ paddingHorizontal: Sp[6], marginBottom: Sp[10] }}>
+ <Heading level={4} mono subtitle={`Cible ${waterTarget} mL · 35mL/kg`} style={{ marginBottom: Sp[4] }}>HYDRATATION</Heading>
+ <Card variant="flat" style={{ padding: Sp[5], backgroundColor: Clr.white3, borderWidth: 1, borderColor: Clr.white5 }}>
+ <View style={[sn.rowBetween, { marginBottom: Sp[4] }]}>
  <View style={[sn.row, { alignItems: 'baseline' }]}>
- <Text style={{ fontSize: 36, fontWeight: Fw.display, fontFamily: FontMono, color: theme.selected }}>{Math.floor(waterMl / 1000) > 0 ? `${(waterMl / 1000).toFixed(1)}L` : `${waterMl}mL`}</Text>
- <Text style={{ fontSize: Fs.sm, fontWeight: Fw.display, color: theme.mute, marginLeft: 8, fontFamily: FontMono, textTransform: 'uppercase' }}>/ {waterTarget >= 1000 ? `${(waterTarget / 1000).toFixed(1)}L` : `${waterTarget}mL`}</Text>
+ <Text style={{ fontSize: Fs.t36, fontWeight: Fw.display, fontFamily: FontMono, color: theme.selected }}>{Math.floor(waterMl / 1000) > 0 ? `${(waterMl / 1000).toFixed(1)}L` : `${waterMl}mL`}</Text>
+ <Text style={{ fontSize: Fs.sm, fontWeight: Fw.display, color: theme.mute, marginLeft: Sp[2], fontFamily: FontMono, textTransform: 'uppercase' }}>/ {waterTarget >= 1000 ? `${(waterTarget / 1000).toFixed(1)}L` : `${waterTarget}mL`}</Text>
  </View>
  <Text style={{ fontSize: Fs.sm, fontWeight: Fw.display, fontFamily: FontMono, color: waterMl >= waterTarget ? theme.statusOk : waterMl >= waterTarget * 0.7 ? theme.statusWarn : theme.danger }}>{Math.round((waterMl / waterTarget) * 100)}%</Text>
  </View>
- <View style={{ width: '100%', height: 6, backgroundColor: Clr.white10, marginBottom: 16 }}>
+ <View style={{ width: '100%', height: 6, backgroundColor: Clr.white10, marginBottom: Sp[4] }}>
  <View style={{ height: '100%', width: `${Math.min(100, (waterMl / waterTarget) * 100)}%`, backgroundColor: theme.selected }} />
  </View>
- <View style={[sn.row, { gap: 12 }]}>
- <Touch onPress={() => void handleAddWater(250)} style={{ flex: 1, paddingVertical: 12, borderWidth: 1, borderColor: Clr.white10, backgroundColor: Clr.white5, alignItems: 'center', justifyContent: 'center' }}>
+ <View style={[sn.row, { gap: Sp[3] }]}>
+ <Touch onPress={() => void handleAddWater(250)} style={{ flex: 1, paddingVertical: Sp[3], borderWidth: 1, borderColor: Clr.white10, backgroundColor: Clr.white5, alignItems: 'center', justifyContent: 'center' }}>
  <Text style={{ fontSize: Fs.sm, fontWeight: Fw.display, fontFamily: FontMono, color: theme.selected }}>+250 mL</Text>
  </Touch>
- <Touch onPress={() => void handleAddWater(500)} style={{ flex: 1, paddingVertical: 12, backgroundColor: Clr.gold20, borderWidth: 1, borderColor: Clr.gold30, alignItems: 'center', justifyContent: 'center' }}>
+ <Touch onPress={() => void handleAddWater(500)} style={{ flex: 1, paddingVertical: Sp[3], backgroundColor: Clr.gold20, borderWidth: 1, borderColor: Clr.gold30, alignItems: 'center', justifyContent: 'center' }}>
  <Text style={{ fontSize: Fs.sm, fontWeight: Fw.display, fontFamily: FontMono, color: theme.selected }}>+500 mL</Text>
  </Touch>
- <Touch onPress={() => void WaterService.reset(selectedDate).then(() => setWaterMl(0))} style={{ width: 48, paddingVertical: 12, borderWidth: 1, borderColor: Clr.white5, backgroundColor: 'rgba(255,255,255,0.03)', alignItems: 'center', justifyContent: 'center' }}>
+ <Touch onPress={() => void WaterService.reset(selectedDate).then(() => setWaterMl(0))} style={{ width: 48, paddingVertical: Sp[3], borderWidth: 1, borderColor: Clr.white5, backgroundColor: Clr.white3, alignItems: 'center', justifyContent: 'center' }}>
  <Text style={{ fontSize: Fs.xs, fontWeight: Fw.display, fontFamily: FontMono, color: theme.mute }}>×0</Text>
  </Touch>
  </View>
@@ -1217,15 +1217,15 @@ const sn = StyleSheet.create({
  rowBetween: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
  sheetOverlay: { flex: 1, justifyContent: 'flex-end' },
  sheet: { width: '100%', maxWidth: 512, alignSelf: 'center', borderTopWidth: 1, borderTopColor: Clr.white10, overflow: 'hidden', maxHeight: '92%' },
- grabberWrap: { alignItems: 'center', paddingTop: 12, paddingBottom: 4 },
+ grabberWrap: { alignItems: 'center', paddingTop: Sp[3], paddingBottom: Sp[1] },
  grabber: { width: 40, height: 4, backgroundColor: Clr.white20 },
  label: { fontFamily: FontMono, fontSize: Fs.sm, fontWeight: Fw.value, textTransform: 'uppercase', letterSpacing: Ls.sm_02 },
  xs: { fontFamily: FontMono, fontSize: Fs.xs, fontWeight: Fw.display, textTransform: 'uppercase', letterSpacing: Ls.xs_02 },
  sm: { fontFamily: FontMono, fontSize: Fs.sm, fontWeight: Fw.display, textTransform: 'uppercase', letterSpacing: Ls.sm_02 },
  md: { fontFamily: FontMono, fontSize: Fs.md, fontWeight: Fw.display, textTransform: 'uppercase', letterSpacing: Ls.md_02 },
- field: { borderWidth: 1, borderColor: Clr.white5, paddingHorizontal: 20, paddingVertical: 16, fontSize: 14, fontWeight: Fw.value },
- fieldSm: { borderWidth: 1, borderColor: Clr.white5, paddingHorizontal: 16, paddingVertical: 12, fontSize: 14, fontWeight: Fw.value },
+ field: { borderWidth: 1, borderColor: Clr.white5, paddingHorizontal: Sp[5], paddingVertical: Sp[4], fontSize: Fs.body, fontWeight: Fw.value },
+ fieldSm: { borderWidth: 1, borderColor: Clr.white5, paddingHorizontal: Sp[4], paddingVertical: Sp[3], fontSize: Fs.body, fontWeight: Fw.value },
  half: { width: '47%', flexGrow: 1 },
- macroBox: { padding: 8, borderWidth: 1, borderColor: Clr.white5, alignItems: 'center', flex: 1 },
- macroStat: { width: '47%', flexGrow: 1, padding: 12, borderWidth: 1, borderColor: Clr.white5 },
+ macroBox: { padding: Sp[2], borderWidth: 1, borderColor: Clr.white5, alignItems: 'center', flex: 1 },
+ macroStat: { width: '47%', flexGrow: 1, padding: Sp[3], borderWidth: 1, borderColor: Clr.white5 },
 });

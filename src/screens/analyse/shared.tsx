@@ -1,7 +1,7 @@
 import React from 'react';
 import { View, Text, ActivityIndicator, Dimensions, StyleSheet } from 'react-native';
 import { FontMono } from '../../constants/typography';
-import { Fs, Fw, Ls } from '../../theme/tokens';
+import { Fs, Fw, Ls, Sp, Clr } from '../../theme/tokens';
 import Svg, { Line, Rect, G, Text as SvgTextEl } from 'react-native-svg';
 import type { LucideIcon } from 'lucide-react-native';
 import { useTheme } from '../../hooks/useTheme';
@@ -49,11 +49,11 @@ export function BarChart({ data, dataKey, color, height = 180, yUnit, xLabels, y
           return (
             <SvgG key={i}>
               <SvgLine x1={padLeft} y1={y} x2={padLeft + chartW} y2={y}
-                stroke="rgba(255,255,255,0.05)" strokeWidth="1" />
+                stroke={Clr.white5} strokeWidth="1" />
               {yUnit !== undefined && (
-                <SvgText x={padLeft - 4} y={y + 3} textAnchor="end" fontSize="7"
-                  fontFamily={FontMono} fontWeight="700"
-                  fill="rgba(255,255,255,0.35)">
+                <SvgText x={padLeft - 4} y={y + 3} textAnchor="end" fontSize={Fs.xxs}
+                  fontFamily={FontMono} fontWeight={Fw.value}
+                  fill={Clr.white35}>
                   {i === ticks.length - 1 ? `${label}${yUnit}` : label}
                 </SvgText>
               )}
@@ -73,11 +73,11 @@ export function BarChart({ data, dataKey, color, height = 180, yUnit, xLabels, y
           return (
             <SvgG key={i}>
               <SvgRect x={x} y={y} width={barWidth} height={Math.max(barH, 0)} fill={color} rx={2} />
-              {val > 0 && <SvgRect x={x} y={y} width={barWidth} height={2} fill="#FFF" opacity={0.5} />}
+              {val > 0 && <SvgRect x={x} y={y} width={barWidth} height={2} fill={Clr.white} opacity={0.5} />}
               {xLabel !== undefined && (
                 <SvgText x={xCenter} y={padTop + chartH + padBot - 2} textAnchor="middle"
-                  fontSize="7" fontFamily={FontMono} fontWeight="700"
-                  fill="rgba(255,255,255,0.35)">
+                  fontSize={Fs.xxs} fontFamily={FontMono} fontWeight={Fw.value}
+                  fill={Clr.white35}>
                   {xLabel}
                 </SvgText>
               )}
@@ -138,7 +138,7 @@ export function StackedBarChart({ data, lineA, lineB, height = 200 }: StackedBar
               {cH > 0 && <SvgRect x={x} y={baseY - pH - cH} width={barWidth} height={cH} fill={theme.statusInfo} />}
               {/* Fat — top */}
               {fH > 0 && <SvgRect x={x} y={baseY - pH - cH - fH} width={barWidth} height={fH} fill={theme.statusWarn} />}
-              {total > 0 && <SvgRect x={x} y={toY(total)} width={barWidth} height={2} fill="#FFF" opacity={0.5} />}
+              {total > 0 && <SvgRect x={x} y={toY(total)} width={barWidth} height={2} fill={Clr.white} opacity={0.5} />}
             </SvgG>
           );
         })}
@@ -188,7 +188,7 @@ export function LoadingState({ label }: { label: string }) {
   const theme = useTheme();
   return (
     <View style={sh.emptyContainer}>
-      <ActivityIndicator size="small" color={theme.selected} style={{ marginBottom: 16 }} />
+      <ActivityIndicator size="small" color={theme.selected} style={{ marginBottom: Sp[4] }} />
       <Text style={[sh.loadLabel, { color: theme.mute }]}>{label}</Text>
     </View>
   );
@@ -204,10 +204,10 @@ export function GuardCard({ message }: { message: string }) {
 }
 
 const sh = StyleSheet.create({
-  emptyContainer: { alignItems: 'center', paddingVertical: 80, opacity: 0.3 },
-  emptyLabel: { fontFamily: FontMono, fontSize: Fs.xs, fontWeight: Fw.value, textTransform: 'uppercase', letterSpacing: Ls.xs_02, marginTop: 16 },
+  emptyContainer: { alignItems: 'center', paddingVertical: Sp[20], opacity: 0.3 },
+  emptyLabel: { fontFamily: FontMono, fontSize: Fs.xs, fontWeight: Fw.value, textTransform: 'uppercase', letterSpacing: Ls.xs_02, marginTop: Sp[4] },
   loadLabel: { fontFamily: FontMono, fontSize: Fs.md, fontWeight: Fw.display, textTransform: 'uppercase', letterSpacing: Ls.md_02 },
-  guardContainer: { paddingVertical: 40, alignItems: 'center', paddingHorizontal: 24 },
+  guardContainer: { paddingVertical: Sp[10], alignItems: 'center', paddingHorizontal: Sp[6] },
   guardText: { fontFamily: FontMono, fontSize: Fs.md, fontWeight: Fw.display, textTransform: 'uppercase', letterSpacing: Ls.md_02, textAlign: 'center' },
 });
 

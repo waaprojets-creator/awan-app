@@ -9,7 +9,7 @@ import { useAppStore } from '@/data/store/appStore';
 import { L } from '../constants/labels';
 import { useTheme } from '../hooks/useTheme';
 import { FontSans } from '../constants/typography';
-import { Fw, Ls } from '../theme/tokens';
+import { Fw, Ls, Sp, Fs } from '../theme/tokens';
 
 export default function LockScreen() {
   const theme = useTheme();
@@ -93,7 +93,7 @@ export default function LockScreen() {
           </Animated.View>
           <Animated.View style={[StyleSheet.absoluteFill, s.row, latinStyle]}>
             {letters.map((char, i) => (
-              <Animated.Text key={i} style={[s.text, { color: theme.title, marginHorizontal: 2 }, letterStyles[i]]}>
+              <Animated.Text key={i} style={[s.text, { color: theme.title, marginHorizontal: Sp[0.5] }, letterStyles[i]]}>
                 {char}
               </Animated.Text>
             ))}
@@ -107,14 +107,14 @@ export default function LockScreen() {
 const s = StyleSheet.create({
   root: { flex: 1, alignItems: 'center', justifyContent: 'center' },
   center: { alignItems: 'center' },
-  logoPress: { padding: 20 },
-  textContainer: { height: 64, width: 224, alignItems: 'center', justifyContent: 'center', marginTop: 8 },
+  logoPress: { padding: Sp[5] },
+  textContainer: { height: 64, width: 224, alignItems: 'center', justifyContent: 'center', marginTop: Sp[2] },
   centered: { alignItems: 'center', justifyContent: 'center' },
   row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center' },
   text: {
     fontFamily: FontSans,
-    fontSize: 28,
+    fontSize: Fs.t28,
     fontWeight: Fw.display,
-    letterSpacing: 7,
+    letterSpacing: Ls.t7,
   },
 });

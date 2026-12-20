@@ -21,7 +21,7 @@ import { computeWeeklyTonnage } from '../../services/analyticsService';
 import { PeriodizationService } from '../../services/periodizationService';
 import { BarChart, EmptyState } from './shared';
 import { FontMono } from '../../constants/typography';
-import { Fs, Fw, Ls, Clr } from '../../theme/tokens';
+import { Fs, Fw, Ls, Clr, Sp } from '../../theme/tokens';
 
 const SvgPath_ = Path as any;
 const SvgCircle_ = Circle as any;
@@ -138,16 +138,16 @@ export function PerformanceTab({ sessions, assessments = [] }: PerformanceTabPro
   if (sessions.length === 0) return <EmptyState Icon={Dumbbell} label="Aucune séance enregistrée" />;
 
   return (
-    <View style={{ gap: 32 }}>
+    <View style={{ gap: Sp[8] }}>
       <WidgetInfo
         id="W2"
         title="PERFORMANCE MÉCANIQUE"
         content="Tonnage par chaîne cinétique (Push / Pull / Legs). 1RM estimé via formule Brzycki. 3 échelles temporelles : séance (intensité/chaîne), cycle (densité 2 mois), tendance (progression hebdo). SMA_7 par chaîne pour seuils de tolérance."
       />
       {hasPRthisWeek && (
-        <Card variant="flat" style={{ borderColor: theme.selected, backgroundColor: 'rgba(212,175,55,0.1)' }}>
+        <Card variant="flat" style={{ borderColor: theme.selected, backgroundColor: Clr.gold10 }}>
           <View style={s.row}>
-            <Text style={{ fontSize: 20 }}>🏆</Text>
+            <Text style={{ fontSize: Fs.t20 }}>🏆</Text>
             <Text style={[s.prLabel, { color: theme.selected }]}>
               Nouveau Record Personnel cette semaine
             </Text>
@@ -188,7 +188,7 @@ export function PerformanceTab({ sessions, assessments = [] }: PerformanceTabPro
         <Heading level={4} mono subtitle="Estimations · reps ≤ 12 · Brzycki·Epley·O'Conner">
           1RM ESTIMÉ · TOP 5
         </Heading>
-        <View style={{ gap: 12, marginTop: 20 }}>
+        <View style={{ gap: Sp[3], marginTop: Sp[5] }}>
           {top5.length === 0 ? (
             <Text style={[s.mutedText, { color: theme.mute }]}>Pas de données sur 90 jours</Text>
           ) : top5.map((entry, i) => (
@@ -214,11 +214,11 @@ export function PerformanceTab({ sessions, assessments = [] }: PerformanceTabPro
         </View>
 
         {selectedExercise && oneRmTrend[selectedExercise] && (
-          <View style={{ marginTop: 16, borderTopWidth: 1, borderTopColor: Clr.white5, paddingTop: 16 }}>
+          <View style={{ marginTop: Sp[4], borderTopWidth: 1, borderTopColor: Clr.white5, paddingTop: Sp[4] }}>
             <Text style={[s.sparklineLabel, { color: theme.mute }]}>
               ÉVOLUTION 90J · {top5.find(e => e.exerciseId === selectedExercise)?.name ?? ''}
             </Text>
-            <View style={{ marginTop: 8 }}>
+            <View style={{ marginTop: Sp[2] }}>
               <OneRMSparkline points={oneRmTrend[selectedExercise]!} />
             </View>
             <View style={s.sparklineDates}>
@@ -236,7 +236,7 @@ export function PerformanceTab({ sessions, assessments = [] }: PerformanceTabPro
       {chainTotal > 0 && (
         <Card variant="flat">
           <Heading level={4} mono subtitle="Équilibre cinétique · 28 jours">CHAÎNES MUSCULAIRES</Heading>
-          <View style={{ gap: 12, marginTop: 16 }}>
+          <View style={{ gap: Sp[3], marginTop: Sp[4] }}>
             {(['push', 'pull', 'legs', 'core'] as ChainKey[]).map(key => {
               const kg = chainTotals[key];
               const pct = chainTotal > 0 ? (kg / chainTotal) * 100 : 0;
@@ -264,7 +264,7 @@ export function PerformanceTab({ sessions, assessments = [] }: PerformanceTabPro
 
       <Card variant="flat">
         <Heading level={4} mono subtitle="Charge totale · 8 semaines glissantes">TONNAGE HEBDOMADAIRE</Heading>
-        <View style={{ height: 200, marginTop: 24 }}>
+        <View style={{ height: 200, marginTop: Sp[6] }}>
           <BarChart data={weeklyTonnage} dataKey="weight" color={theme.title} yUnit="kg" xLabels={weeklyTonnage.map(w => w.label)} />
         </View>
       </Card>
@@ -273,20 +273,20 @@ export function PerformanceTab({ sessions, assessments = [] }: PerformanceTabPro
 }
 
 const s = StyleSheet.create({
-  row: { flexDirection: 'row', alignItems: 'center', gap: 12 },
-  grid2: { flexDirection: 'row', flexWrap: 'wrap', gap: 12, marginTop: 16 },
-  grid3: { flexDirection: 'row', gap: 12, marginTop: 16 },
+  row: { flexDirection: 'row', alignItems: 'center', gap: Sp[3] },
+  grid2: { flexDirection: 'row', flexWrap: 'wrap', gap: Sp[3], marginTop: Sp[4] },
+  grid3: { flexDirection: 'row', gap: Sp[3], marginTop: Sp[4] },
   gridCell: { width: '47%' },
   prLabel: { fontFamily: FontMono, fontSize: Fs.md, fontWeight: Fw.display, textTransform: 'uppercase', letterSpacing: Ls.sm_02, flex: 1 },
-  exerciseRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', borderBottomWidth: 1, paddingBottom: 12 },
+  exerciseRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', borderBottomWidth: 1, paddingBottom: Sp[3] },
   indexNum: { fontFamily: FontMono, fontSize: Fs.xs, fontWeight: Fw.display, width: 16 },
-  exerciseName: { fontFamily: FontMono, fontSize: Fs.md, fontWeight: Fw.display, textTransform: 'uppercase', letterSpacing: 1.8 },
+  exerciseName: { fontFamily: FontMono, fontSize: Fs.md, fontWeight: Fw.display, textTransform: 'uppercase', letterSpacing: Ls.sm_02 },
   dateText: { fontFamily: FontMono, fontSize: Fs.xs },
-  rmNum: { fontFamily: FontMono, fontSize: 20, fontWeight: Fw.display },
+  rmNum: { fontFamily: FontMono, fontSize: Fs.t20, fontWeight: Fw.display },
   unitSm: { fontFamily: FontMono, fontSize: Fs.sm, opacity: 0.5 },
   sparklineLabel: { fontFamily: FontMono, fontSize: Fs.xs, fontWeight: Fw.display, textTransform: 'uppercase', letterSpacing: Ls.sm_02 },
-  sparklineDates: { flexDirection: 'row', justifyContent: 'space-between', marginTop: 4 },
-  chainHeader: { flexDirection: 'row', justifyContent: 'space-between', marginBottom: 4 },
+  sparklineDates: { flexDirection: 'row', justifyContent: 'space-between', marginTop: Sp[1] },
+  chainHeader: { flexDirection: 'row', justifyContent: 'space-between', marginBottom: Sp[1] },
   chainLabel: { fontFamily: FontMono, fontSize: Fs.xs, fontWeight: Fw.display, textTransform: 'uppercase' },
   barTrack: { height: 6, width: '100%' },
   mutedText: { fontFamily: FontMono, fontSize: Fs.md },

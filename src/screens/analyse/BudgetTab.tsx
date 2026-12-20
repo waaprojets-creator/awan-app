@@ -16,7 +16,7 @@ import {
 import { EmptyState } from './shared';
 import { useTheme, type AwanTheme } from '../../hooks/useTheme';
 import { FontMono } from '../../constants/typography';
-import { Fs, Fw, Ls, Clr } from '../../theme/tokens';
+import { Fs, Fw, Ls, Clr, Sp } from '../../theme/tokens';
 
 const SvgPath_ = Path as any;
 const SvgCircle_ = Circle as any;
@@ -114,11 +114,11 @@ function CetGauge({ value }: { value: number }) {
         <SvgLine_ x1={cx} y1={cy} x2={needleX} y2={needleY}
           stroke={theme.selected} strokeWidth="2.5" strokeLinecap="round" />
         <SvgCircle_ cx={cx} cy={cy} r={6} fill={theme.selected} />
-        <SvgText_ x={cx} y={cy - 24} textAnchor="middle" fontSize="22" fontWeight="900"
+        <SvgText_ x={cx} y={cy - 24} textAnchor="middle" fontSize={Fs.data} fontWeight={Fw.display}
           fontFamily={FontMono} fill={theme.title}>{(value * 100).toFixed(1)}%</SvgText_>
-        <SvgText_ x={14} y={cy + 20} fontSize="8" fontWeight="700" fill={theme.mute}>0%</SvgText_>
-        <SvgText_ x={W - 26} y={cy + 20} fontSize="8" fontWeight="700" fill={theme.mute}>100%</SvgText_>
-        <SvgText_ x={cx} y={cy + 20} textAnchor="middle" fontSize="8" fontWeight="900"
+        <SvgText_ x={14} y={cy + 20} fontSize={Fs.xs} fontWeight={Fw.value} fill={theme.mute}>0%</SvgText_>
+        <SvgText_ x={W - 26} y={cy + 20} fontSize={Fs.xs} fontWeight={Fw.value} fill={theme.mute}>100%</SvgText_>
+        <SvgText_ x={cx} y={cy + 20} textAnchor="middle" fontSize={Fs.xs} fontWeight={Fw.display}
           fill={activeZone.color}>{activeZone.label}</SvgText_>
       </Svg>
     </View>
@@ -176,7 +176,7 @@ export function BudgetTab() {
 
   if (loading) return (
     <View style={s.center}>
-      <ActivityIndicator size="small" color={theme.selected} style={{ marginBottom: 8 }} />
+      <ActivityIndicator size="small" color={theme.selected} style={{ marginBottom: Sp[2] }} />
       <Text style={[s.label, { color: theme.mute }]}>Calcul…</Text>
     </View>
   );
@@ -188,11 +188,11 @@ export function BudgetTab() {
   const phLabel = `${Math.round(frame.periodHours)}h`;
 
   return (
-    <View style={{ gap: 32 }}>
+    <View style={{ gap: Sp[8] }}>
       <WidgetInfo id="Wt1" title="BUDGET TEMPOREL" content="Coefficient d'Efficience Temporel (Cet) = (T_production + T_slack) / T_éveil. Cible > 86.6%. T_friction cible < 15h/sem — toute tâche sans valeur ajoutée directe." />
 
       {/* Sélecteur de granularité */}
-      <View style={{ paddingHorizontal: 8, gap: 8 }}>
+      <View style={{ paddingHorizontal: Sp[2], gap: Sp[2] }}>
         <View style={s.granularityRow}>
           {GRANULARITIES.map(g => {
             const active = granularity === g.id;
@@ -205,7 +205,7 @@ export function BudgetTab() {
                   borderColor: active ? theme.selected : Clr.white10,
                 }]}
               >
-                <Text style={{ fontFamily: FontMono, fontSize: Fs.xs, fontWeight: Fw.display, color: active ? theme.selected : theme.mute, letterSpacing: 1.6, textTransform: 'uppercase' }}>
+                <Text style={{ fontFamily: FontMono, fontSize: Fs.xs, fontWeight: Fw.display, color: active ? theme.selected : theme.mute, letterSpacing: Ls.xs_02, textTransform: 'uppercase' }}>
                   {g.label}
                 </Text>
               </Touch>
@@ -219,7 +219,7 @@ export function BudgetTab() {
             <ChevronLeft size={18} color={theme.mute} />
           </Touch>
           <View style={{ flex: 1, alignItems: 'center' }}>
-            <Text style={{ fontFamily: FontMono, fontSize: Fs.md, fontWeight: Fw.display, color: theme.title, letterSpacing: 2, textTransform: 'uppercase' }}>
+            <Text style={{ fontFamily: FontMono, fontSize: Fs.md, fontWeight: Fw.display, color: theme.title, letterSpacing: Ls.md_02, textTransform: 'uppercase' }}>
               {periodLabel}
             </Text>
           </View>
@@ -241,7 +241,7 @@ export function BudgetTab() {
         <Heading level={4} mono subtitle="(T_production + T_slack) / T_éveil · Cible > 86.6%">
           COEFFICIENT D'EFFICIENCE
         </Heading>
-        <View style={{ marginTop: 16 }}>
+        <View style={{ marginTop: Sp[4] }}>
           <CetGauge value={frame.Cet} />
           <View style={s.legendRow}>
             {[
@@ -282,11 +282,11 @@ export function BudgetTab() {
           <Text style={[s.labelXs, { color: theme.mute }]}>Cet · {granularity}</Text>
           <Text style={[s.bigNum, { color: cetColor }]}>{cetPct}%</Text>
         </View>
-        <Text style={[s.labelXs, { color: theme.mute, marginTop: 8 }]}>
+        <Text style={[s.labelXs, { color: theme.mute, marginTop: Sp[2] }]}>
           T_éveil {frame.T_eveil.toFixed(0)}h · {frame.periodStart} — {frame.periodEnd}
         </Text>
         {frame.T_production === 0 && frame.T_friction === 0 && (
-          <Text style={[s.labelXs, { color: theme.mute, marginTop: 12 }]}>
+          <Text style={[s.labelXs, { color: theme.mute, marginTop: Sp[3] }]}>
             Astuce : classe tes tâches (Planifier → catégorie Production / Friction) pour un calcul automatique.
           </Text>
         )}
@@ -300,17 +300,17 @@ function getStatusColorMap(t: Pick<AwanTheme, 'statusOk' | 'statusWarn' | 'dange
 }
 
 const s = StyleSheet.create({
-  center: { alignItems: 'center', justifyContent: 'center', paddingVertical: 64 },
-  legendRow: { flexDirection: 'row', justifyContent: 'center', gap: 16, marginTop: 16 },
-  legendItem: { flexDirection: 'row', alignItems: 'center', gap: 4 },
+  center: { alignItems: 'center', justifyContent: 'center', paddingVertical: Sp[16] },
+  legendRow: { flexDirection: 'row', justifyContent: 'center', gap: Sp[4], marginTop: Sp[4] },
+  legendItem: { flexDirection: 'row', alignItems: 'center', gap: Sp[1] },
   dot: { width: 8, height: 8, borderRadius: 4 },
-  grid2: { flexDirection: 'row', flexWrap: 'wrap', gap: 12, marginTop: 16 },
+  grid2: { flexDirection: 'row', flexWrap: 'wrap', gap: Sp[3], marginTop: Sp[4] },
   gridCell: { width: '47%' },
   rowBetween: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   label: { fontFamily: FontMono, fontSize: Fs.md, fontWeight: Fw.display, textTransform: 'uppercase', letterSpacing: Ls.sm_02 },
   labelXs: { fontFamily: FontMono, fontSize: Fs.xs, fontWeight: Fw.display, textTransform: 'uppercase', letterSpacing: Ls.sm_02 },
-  bigNum: { fontFamily: FontMono, fontSize: 20, fontWeight: Fw.display, letterSpacing: Ls.tight },
-  granularityRow: { flexDirection: 'row', gap: 6 },
+  bigNum: { fontFamily: FontMono, fontSize: Fs.t20, fontWeight: Fw.display, letterSpacing: Ls.tight },
+  granularityRow: { flexDirection: 'row', gap: Sp[1.5] },
   granularityBtn: { flex: 1, height: 40, alignItems: 'center', justifyContent: 'center', borderWidth: 1 },
   navRow: { flexDirection: 'row', alignItems: 'center', borderWidth: 1, height: 44 },
   navArrow: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },

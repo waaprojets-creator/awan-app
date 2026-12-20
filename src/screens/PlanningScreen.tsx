@@ -30,15 +30,15 @@ import { Heading } from '../components/ui/Heading';
 import { ScreenHeader } from '../components/ui/ScreenHeader';
 import { Touch } from '../components/ui/Touch';
 import { TimelineView } from '../components/planning/TimelineView';
-import { Fs, Fw, Ls, Clr } from '../theme/tokens';
+import { Fs, Fw, Ls, Clr, Sp } from '../theme/tokens';
 
 const TextInput = RNTextInput as React.ComponentType<any>;
 
 const DraggableEvent = React.memo(({ ev, hourHeight, handleEventDragEnd, setEditEv, setShowEvModal, categories }: any) => {
   const theme = useTheme();
   const sd = StyleSheet.create({
-    evAbsolute: { position: 'absolute', left: 0, right: 0, backgroundColor: 'rgba(255,255,255,0.03)', borderLeftWidth: 4, borderRadius: 12, padding: 8, overflow: 'hidden', borderWidth: 1, borderColor: theme.borderSoft },
-    evAbsTitle: { fontSize: 10, fontWeight: '900', letterSpacing: -0.2, textTransform: 'uppercase' },
+    evAbsolute: { position: 'absolute', left: 0, right: 0, backgroundColor: Clr.white3, borderLeftWidth: 4, borderRadius: 12, padding: Sp[2], overflow: 'hidden', borderWidth: 1, borderColor: theme.borderSoft },
+    evAbsTitle: { fontSize: Fs.md, fontWeight: Fw.display, letterSpacing: Ls.tn0_2, textTransform: 'uppercase' },
   });
 
   const translateY = useSharedValue(0);
@@ -73,7 +73,7 @@ const DraggableEvent = React.memo(({ ev, hourHeight, handleEventDragEnd, setEdit
           style={StyleSheet.flatten([sd.evAbsolute, { height, borderLeftColor: ev.color || categories[ev.category]?.c || theme.title, position: 'relative', top: 0, left: 0, right: 0 }])}
           onPress={() => !ev.isRt && (setEditEv(ev), setShowEvModal(true))}
         >
-          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: Sp[1] }}>
              {ev.isRt && <Zap size={6} color={theme.mute} />}
              <Text style={[sd.evAbsTitle, { color: theme.title }]} numberOfLines={hourHeight === 20 ? 1 : 2}>{hourHeight === 20 ? ev.title : `${ev.time} - ${ev.title}`}</Text>
           </View>
@@ -107,7 +107,7 @@ const MonthlyCellItem = React.memo(function MonthlyCellItem({ cell, isSel, onSel
   const numColor = !cell.cur
     ? theme.title
     : isSel
-      ? '#000'
+      ? Clr.black
       : cell.isToday === true
         ? theme.selected
         : theme.title;
@@ -117,10 +117,10 @@ const MonthlyCellItem = React.memo(function MonthlyCellItem({ cell, isSel, onSel
       style={{ width: '14.28%', height: 64, alignItems: 'center', justifyContent: 'center', position: 'relative', backgroundColor: isSel ? theme.selected : 'transparent' }}
       onPress={() => cell.dstr && onSelect(cell.dstr)}
     >
-      <Text style={{ fontSize: 14, color: numColor, fontWeight: numWeight, opacity: !cell.cur ? 0.1 : 1 }}>{cell.day}</Text>
-      <View style={{ flexDirection: 'row', gap: 2, marginTop: 4 }}>
+      <Text style={{ fontSize: Fs.body, color: numColor, fontWeight: numWeight, opacity: !cell.cur ? 0.1 : 1 }}>{cell.day}</Text>
+      <View style={{ flexDirection: 'row', gap: Sp[0.5], marginTop: Sp[1] }}>
         {cell.evs.slice(0, 3).map((_ev: any, idx: number) => (
-          <View key={idx} style={{ width: 4, height: 4, borderRadius: 2, backgroundColor: isSel ? 'rgba(0,0,0,0.6)' : 'rgba(212,175,55,0.6)' }} />
+          <View key={idx} style={{ width: 4, height: 4, borderRadius: 2, backgroundColor: isSel ? Clr.black60 : Clr.gold60 }} />
         ))}
       </View>
     </Touch>
@@ -337,27 +337,27 @@ export default function PlanningScreen() {
 
   function renderMonthly() {
     return (
-      <ScrollView style={{ flex: 1, backgroundColor: theme.bg }} contentContainerStyle={{ paddingBottom: 100 }} showsVerticalScrollIndicator={false}>
-        <View style={[sp.rowBetween, { paddingHorizontal: 24, marginBottom: 32 }]}>
+      <ScrollView style={{ flex: 1, backgroundColor: theme.bg }} contentContainerStyle={{ paddingBottom: Sp[25] }} showsVerticalScrollIndicator={false}>
+        <View style={[sp.rowBetween, { paddingHorizontal: Sp[6], marginBottom: Sp[8] }]}>
           <Touch onPress={() => setCalDate(new Date(calDate.getFullYear(), calDate.getMonth()-1, 1))} style={[sp.navBtn, { borderColor: theme.border }]}>
             <ChevronLeft size={20} color={theme.mute} />
           </Touch>
           <View style={{ alignItems: 'center' }}>
-            <Text style={{ fontSize: 14, fontWeight: Fw.display, color: theme.title, textTransform: 'uppercase', letterSpacing: 4.2, fontFamily: FontMono }}>{MONTHS[calDate.getMonth()]}</Text>
+            <Text style={{ fontSize: Fs.body, fontWeight: Fw.display, color: theme.title, textTransform: 'uppercase', letterSpacing: Ls.t4_2, fontFamily: FontMono }}>{MONTHS[calDate.getMonth()]}</Text>
             <Text style={[sp.sm, { color: theme.selected, textAlign: 'center' }]}>{calDate.getFullYear()}</Text>
           </View>
           <Touch onPress={() => setCalDate(new Date(calDate.getFullYear(), calDate.getMonth()+1, 1))} style={[sp.navBtn, { borderColor: theme.border }]}>
             <ChevronRight size={20} color={theme.mute} />
           </Touch>
         </View>
-        <View style={{ flexDirection: 'row', paddingHorizontal: 16, marginBottom: 16 }}>
+        <View style={{ flexDirection: 'row', paddingHorizontal: Sp[4], marginBottom: Sp[4] }}>
           {DAYS_S.map((d, i) => (
             <View key={i} style={{ flex: 1, alignItems: 'center' }}>
-              <Text style={{ fontSize: Fs.xs, fontWeight: Fw.display, textTransform: 'uppercase', fontFamily: FontMono, letterSpacing: 1.6, color: i >= 5 ? theme.selected : theme.mute, opacity: i >= 5 ? 0.5 : 1 }}>{d}</Text>
+              <Text style={{ fontSize: Fs.xs, fontWeight: Fw.display, textTransform: 'uppercase', fontFamily: FontMono, letterSpacing: Ls.xs_02, color: i >= 5 ? theme.selected : theme.mute, opacity: i >= 5 ? 0.5 : 1 }}>{d}</Text>
             </View>
           ))}
         </View>
-        <View style={{ flexDirection: 'row', flexWrap: 'wrap', paddingHorizontal: 16, marginBottom: 24 }}>
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', paddingHorizontal: Sp[4], marginBottom: Sp[6] }}>
           {monthlyCells.map((cell, i) => (
             <MonthlyCellItem
               key={i}
@@ -368,8 +368,8 @@ export default function PlanningScreen() {
           ))}
         </View>
         {/* Événements du jour sélectionné */}
-        <View style={{ paddingHorizontal: 16, paddingBottom: 24 }}>
-          <Text style={{ textTransform: 'uppercase', marginBottom: 12, fontFamily: FontSans, fontSize: 7, fontWeight: Fw.value, color: theme.mute, letterSpacing: 2.1 }}>
+        <View style={{ paddingHorizontal: Sp[4], paddingBottom: Sp[6] }}>
+          <Text style={{ textTransform: 'uppercase', marginBottom: Sp[3], fontFamily: FontSans, fontSize: Fs.xxs, fontWeight: Fw.value, color: theme.mute, letterSpacing: Ls.t2_1 }}>
             {new Date(selDate).toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }).toUpperCase()}
           </Text>
           <SelDaySection items={selDayItems} onAdd={() => setShowEvModal(true)} onAddRt={() => setShowRtModal(true)} />
@@ -391,27 +391,27 @@ export default function PlanningScreen() {
     const hours = Array.from({ length: 24 }).map((_, h) => `${String(h).padStart(2, '0')}:00`);
     return (
       <View style={{ flex: 1 }}>
-        <View style={[sp.rowBetween, { paddingHorizontal: 24, marginBottom: 32 }]}>
+        <View style={[sp.rowBetween, { paddingHorizontal: Sp[6], marginBottom: Sp[8] }]}>
           <Touch onPress={() => setWkDate(new Date(wkDate.getTime() - 7*86400000))} style={[sp.navBtn, { borderColor: theme.border }]}><ChevronLeft size={20} color={theme.mute} /></Touch>
-          <Text style={{ fontSize: Fs.md, fontWeight: Fw.display, color: theme.title, textTransform: 'uppercase', letterSpacing: 4, fontFamily: FontMono }}>{lbl.toUpperCase()}</Text>
+          <Text style={{ fontSize: Fs.md, fontWeight: Fw.display, color: theme.title, textTransform: 'uppercase', letterSpacing: Ls.t4, fontFamily: FontMono }}>{lbl.toUpperCase()}</Text>
           <Touch onPress={() => setWkDate(new Date(wkDate.getTime() + 7*86400000))} style={[sp.navBtn, { borderColor: theme.border }]}><ChevronRight size={20} color={theme.mute} /></Touch>
         </View>
-        <View style={{ flexDirection: 'row', paddingLeft: 48, paddingRight: 16, marginBottom: 24 }}>
+        <View style={{ flexDirection: 'row', paddingLeft: Sp[12], paddingRight: Sp[4], marginBottom: Sp[6] }}>
           {cols.map((c, i) => {
             const isToday = c.dstr === ds(new Date());
             return (
               <Touch key={i} style={{ flex: 1, alignItems: 'center', justifyContent: 'center', height: 64, borderWidth: 1, borderColor: isToday ? Clr.gold30 : 'transparent', backgroundColor: isToday ? Clr.gold10 : 'transparent' }} onPress={() => selectDate(c.dstr)}>
-                <Text style={{ fontSize: Fs.xs, fontWeight: Fw.display, color: theme.mute, marginBottom: 8, textTransform: 'uppercase', letterSpacing: 1.6, fontFamily: FontMono }}>{DAYS_S[i]}</Text>
-                <Text style={{ fontSize: 20, fontWeight: Fw.display, color: isToday ? theme.selected : theme.title }}>{c.day.getDate()}</Text>
-                {(dayCounts[c.dstr] ?? 0) > 0 && <View style={{ width: 4, height: 4, borderRadius: 2, backgroundColor: isToday ? theme.selected : 'rgba(212,175,55,0.5)', marginTop: 3 }} />}
+                <Text style={{ fontSize: Fs.xs, fontWeight: Fw.display, color: theme.mute, marginBottom: Sp[2], textTransform: 'uppercase', letterSpacing: Ls.xs_02, fontFamily: FontMono }}>{DAYS_S[i]}</Text>
+                <Text style={{ fontSize: Fs.t20, fontWeight: Fw.display, color: isToday ? theme.selected : theme.title }}>{c.day.getDate()}</Text>
+                {(dayCounts[c.dstr] ?? 0) > 0 && <View style={{ width: 4, height: 4, borderRadius: 2, backgroundColor: isToday ? theme.selected : Clr.gold50, marginTop: Sp[0.75] }} />}
               </Touch>
             );
           })}
         </View>
-        <ScrollView ref={scrollRef} contentContainerStyle={{ paddingBottom: 100 }} style={{ flex: 1, backgroundColor: theme.bg }}>
+        <ScrollView ref={scrollRef} contentContainerStyle={{ paddingBottom: Sp[25] }} style={{ flex: 1, backgroundColor: theme.bg }}>
           <View style={{ flexDirection: 'row' }}>
             <View style={{ width: 48, borderRightWidth: 1, borderRightColor: Clr.white5 }}>
-              {hours.map((h, i) => <View key={i} style={{ height: 80, alignItems: 'center' }}><Text style={{ fontSize: Fs.sm, fontFamily: FontMono, color: theme.mute, fontWeight: Fw.display, marginTop: 8, opacity: 0.4 }}>{h}</Text></View>)}
+              {hours.map((h, i) => <View key={i} style={{ height: 80, alignItems: 'center' }}><Text style={{ fontSize: Fs.sm, fontFamily: FontMono, color: theme.mute, fontWeight: Fw.display, marginTop: Sp[2], opacity: 0.4 }}>{h}</Text></View>)}
             </View>
             <View style={{ flex: 1, flexDirection: 'row', position: 'relative' }}>
               {cols.map((c, i) => (
@@ -430,13 +430,13 @@ export default function PlanningScreen() {
   function renderAnnual() {
     const yr = annDate.getFullYear();
     return (
-      <ScrollView showsVerticalScrollIndicator={false} style={{ paddingHorizontal: 24 }}>
-        <View style={[sp.rowBetween, { marginBottom: 32, paddingBottom: 16, borderBottomWidth: 1, borderBottomColor: Clr.white5 }]}>
+      <ScrollView showsVerticalScrollIndicator={false} style={{ paddingHorizontal: Sp[6] }}>
+        <View style={[sp.rowBetween, { marginBottom: Sp[8], paddingBottom: Sp[4], borderBottomWidth: 1, borderBottomColor: Clr.white5 }]}>
           <Touch onPress={() => setAnnDate(new Date(yr - 1, 0, 1))} style={[sp.navBtn, { borderColor: theme.border }]}><ChevronLeft size={18} color={theme.mute} /></Touch>
-          <Text style={{ fontSize: 30, fontWeight: Fw.display, color: theme.title, letterSpacing: -0.6 }}>{yr}</Text>
+          <Text style={{ fontSize: Fs.t30, fontWeight: Fw.display, color: theme.title, letterSpacing: Ls.tn0_6 }}>{yr}</Text>
           <Touch onPress={() => setAnnDate(new Date(yr + 1, 0, 1))} style={[sp.navBtn, { borderColor: theme.border }]}><ChevronRight size={18} color={theme.mute} /></Touch>
         </View>
-        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 16, marginBottom: 96 }}>
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: Sp[4], marginBottom: Sp[24] }}>
           {Array.from({ length: 12 }).map((_, mo) => {
             const dim = new Date(yr, mo + 1, 0).getDate();
             const moStr = String(mo + 1).padStart(2, '0');
@@ -451,8 +451,8 @@ export default function PlanningScreen() {
             for (let i = 0; i < start; i++) cells.push(null);
             for (let day = 1; day <= dim; day++) cells.push({ day, has: daysSet.has(day) });
             return (
-              <Card key={mo} variant="flat" style={{ width: '47%', padding: 16, backgroundColor: Clr.white5, borderWidth: 1, borderColor: Clr.white5 }}>
-                <Text style={{ fontSize: Fs.md, fontWeight: Fw.display, color: theme.selected, textTransform: 'uppercase', marginBottom: 12, textAlign: 'center', letterSpacing: 3, fontFamily: FontMono }}>{MONTHS[mo]}</Text>
+              <Card key={mo} variant="flat" style={{ width: '47%', padding: Sp[4], backgroundColor: Clr.white5, borderWidth: 1, borderColor: Clr.white5 }}>
+                <Text style={{ fontSize: Fs.md, fontWeight: Fw.display, color: theme.selected, textTransform: 'uppercase', marginBottom: Sp[3], textAlign: 'center', letterSpacing: Ls.md_03, fontFamily: FontMono }}>{MONTHS[mo]}</Text>
                 <View style={{ flexDirection: 'row', flexWrap: 'wrap' }}>
                   {cells.map((c, i) => <View key={i} style={{ width: '14.28%', height: 16, alignItems: 'center', justifyContent: 'center' }}>{c && <View style={{ width: 6, height: 6, borderRadius: 3, backgroundColor: c.has ? theme.selected : Clr.white5 }} />}</View>)}
                 </View>
@@ -480,20 +480,20 @@ export default function PlanningScreen() {
       .onFinalize(() => { runOnJS(endCreate)(); });
     return (
       <View style={{ flex: 1 }}>
-        <View style={[sp.row, { paddingHorizontal: 24, marginBottom: 24 }]}>
+        <View style={[sp.row, { paddingHorizontal: Sp[6], marginBottom: Sp[6] }]}>
           <Touch onPress={() => setSubTab(prevTab)} style={[sp.navBtn, { borderColor: theme.border }]}><ChevronLeft size={20} color={theme.mute} /></Touch>
-          <View style={{ flex: 1, alignItems: 'center' }}><Text style={{ fontSize: 12, fontWeight: Fw.display, color: theme.title, textTransform: 'uppercase', letterSpacing: 4.8, fontFamily: FontMono }}>{lbl.toUpperCase()}</Text></View>
+          <View style={{ flex: 1, alignItems: 'center' }}><Text style={{ fontSize: Fs.t12, fontWeight: Fw.display, color: theme.title, textTransform: 'uppercase', letterSpacing: Ls.t4_8, fontFamily: FontMono }}>{lbl.toUpperCase()}</Text></View>
           <Touch onPress={() => setShowEvModal(true)} style={{ width: 32, height: 32, alignItems: 'center', justifyContent: 'center', backgroundColor: theme.selected }}><Plus size={18} color={theme.bg} strokeWidth={3} /></Touch>
         </View>
-        <ScrollView ref={scrollRef} contentContainerStyle={{ paddingBottom: 100 }} scrollEnabled={!creatingEv} style={{ flex: 1, backgroundColor: theme.bg }}>
+        <ScrollView ref={scrollRef} contentContainerStyle={{ paddingBottom: Sp[25] }} scrollEnabled={!creatingEv} style={{ flex: 1, backgroundColor: theme.bg }}>
           <View style={{ flexDirection: 'row' }}>
             <View style={{ width: 48, borderRightWidth: 1, borderRightColor: Clr.white5 }}>
-              {hours.map((h, i) => <View key={i} style={{ height: 80, alignItems: 'center', paddingTop: 8 }}><Text style={{ fontSize: Fs.md, fontFamily: FontMono, fontWeight: Fw.display, color: theme.mute, opacity: 0.4 }}>{h}</Text></View>)}
+              {hours.map((h, i) => <View key={i} style={{ height: 80, alignItems: 'center', paddingTop: Sp[2] }}><Text style={{ fontSize: Fs.md, fontFamily: FontMono, fontWeight: Fw.display, color: theme.mute, opacity: 0.4 }}>{h}</Text></View>)}
             </View>
             <GestureDetector gesture={gridGesture}>
               <View style={{ flex: 1, position: 'relative' }}>
                 {hours.map((_, h) => <View key={h} style={{ height: 80, borderBottomWidth: 1, borderBottomColor: Clr.white5, opacity: 0.05 }} />)}
-                {creatingEv && <View style={{ position: 'absolute', left: 4, right: 4, backgroundColor: Clr.gold20, borderLeftWidth: 4, borderLeftColor: theme.selected, padding: 12, zIndex: 10, top: (creatingEv.startMins / 60) * 80, height: (creatingEv.duration / 60) * 80 }}><Text style={{ fontSize: Fs.md, fontWeight: Fw.display, color: theme.title, textTransform: 'uppercase', letterSpacing: 1.8 }}>{creatingEv.title}</Text></View>}
+                {creatingEv && <View style={{ position: 'absolute', left: 4, right: 4, backgroundColor: Clr.gold20, borderLeftWidth: 4, borderLeftColor: theme.selected, padding: Sp[3], zIndex: 10, top: (creatingEv.startMins / 60) * 80, height: (creatingEv.duration / 60) * 80 }}><Text style={{ fontSize: Fs.md, fontWeight: Fw.display, color: theme.title, textTransform: 'uppercase', letterSpacing: Ls.sm_02 }}>{creatingEv.title}</Text></View>}
                 {(db?.events || []).filter((e: any) => e.date === dstr).map((ev: any) => ev.time && <DraggableEvent key={ev.id} ev={ev} hourHeight={80} handleEventDragEnd={handleEventDragEnd} setEditEv={setEditEv} setShowEvModal={setShowEvModal} categories={categories} />)}
                 {selDayItems.filter(item => item.startMin != null).map(item => <TimelineBar key={item.id} item={item} hourHeight={80} theme={theme} />)}
               </View>
@@ -532,12 +532,12 @@ export default function PlanningScreen() {
     };
 
     return (
-      <ScrollView contentContainerStyle={{ paddingBottom: 120 }} style={{ flex: 1, backgroundColor: theme.bg }} showsVerticalScrollIndicator={false}>
-        <View style={{ paddingHorizontal: 24, paddingTop: 8, gap: 32 }}>
+      <ScrollView contentContainerStyle={{ paddingBottom: Sp[30] }} style={{ flex: 1, backgroundColor: theme.bg }} showsVerticalScrollIndicator={false}>
+        <View style={{ paddingHorizontal: Sp[6], paddingTop: Sp[2], gap: Sp[8] }}>
           {/* Add task form */}
           <View>
             <Heading level={4} mono subtitle="Injection de Tâche">NOUVELLE MISSION</Heading>
-            <View style={{ gap: 12 }}>
+            <View style={{ gap: Sp[3] }}>
               <TextInput
                 style={[sp.field, { backgroundColor: theme.bg, color: theme.title }]}
                 placeholder="TITRE DE LA TÂCHE..."
@@ -545,9 +545,9 @@ export default function PlanningScreen() {
                 value={aiTitle}
                 onChangeText={setAiTitle}
               />
-              <View style={[sp.row, { gap: 12, alignItems: 'flex-start' }]}>
+              <View style={[sp.row, { gap: Sp[3], alignItems: 'flex-start' }]}>
                 <View style={{ flex: 1 }}>
-                  <Text style={[sp.label, { color: theme.mute, marginBottom: 8 }]}>DURÉE (MIN)</Text>
+                  <Text style={[sp.label, { color: theme.mute, marginBottom: Sp[2] }]}>DURÉE (MIN)</Text>
                   <TextInput
                     style={[sp.field, { backgroundColor: theme.bg, color: theme.title, fontFamily: FontMono }]}
                     placeholder="30"
@@ -558,13 +558,13 @@ export default function PlanningScreen() {
                   />
                 </View>
                 <View style={{ flex: 1 }}>
-                  <Text style={[sp.label, { color: theme.mute, marginBottom: 8 }]}>PRIORITÉ</Text>
-                  <View style={[sp.row, { gap: 4 }]}>
+                  <Text style={[sp.label, { color: theme.mute, marginBottom: Sp[2] }]}>PRIORITÉ</Text>
+                  <View style={[sp.row, { gap: Sp[1] }]}>
                     {([1, 2, 3] as const).map(p => {
                       const active = aiPriority === p;
                       return (
                         <Touch key={p} onPress={() => setAiPriority(p)} style={{ flex: 1, height: 56, alignItems: 'center', justifyContent: 'center', borderWidth: 1, backgroundColor: active ? Clr.gold20 : Clr.white5, borderColor: active ? theme.selected : Clr.white5 }}>
-                          <Text style={{ fontSize: 12, fontWeight: Fw.display, fontFamily: FontMono, color: active ? theme.selected : theme.mute }}>{p}</Text>
+                          <Text style={{ fontSize: Fs.t12, fontWeight: Fw.display, fontFamily: FontMono, color: active ? theme.selected : theme.mute }}>{p}</Text>
                         </Touch>
                       );
                     })}
@@ -572,8 +572,8 @@ export default function PlanningScreen() {
                 </View>
               </View>
               <View>
-                <Text style={[sp.label, { color: theme.mute, marginBottom: 8 }]}>CATÉGORIE TEMPS</Text>
-                <View style={[sp.row, { gap: 4 }]}>
+                <Text style={[sp.label, { color: theme.mute, marginBottom: Sp[2] }]}>CATÉGORIE TEMPS</Text>
+                <View style={[sp.row, { gap: Sp[1] }]}>
                   {([null, 'production', 'friction', 'slack'] as const).map(cat => {
                     const active = aiTimeCategory === cat;
                     const label = cat === null ? 'AUCUNE' : cat.toUpperCase();
@@ -590,7 +590,7 @@ export default function PlanningScreen() {
                 </View>
               </View>
               <Touch onPress={addAiTask} style={{ height: 56, backgroundColor: Clr.white5, borderWidth: 1, borderColor: Clr.white10, alignItems: 'center', justifyContent: 'center' }}>
-                <View style={[sp.row, { gap: 12 }]}>
+                <View style={[sp.row, { gap: Sp[3] }]}>
                   <Plus size={18} color={theme.selected} />
                   <Text style={[sp.label, { color: theme.selected }]}>INJECTER TÂCHE</Text>
                 </View>
@@ -602,7 +602,7 @@ export default function PlanningScreen() {
           {planner.tasks.length > 0 && (
             <View>
               <Heading level={4} mono subtitle={`${planner.tasks.length} missions`}>FILE D'ATTENTE</Heading>
-              <View style={{ gap: 8 }}>
+              <View style={{ gap: Sp[2] }}>
                 {planner.tasks.map(t => {
                   const domainColor = (categories[t.domain] ?? CATS[t.domain as keyof typeof CATS])?.c ?? theme.mute;
                   const titleWeight: any = t.priority <= 1 ? Fw.display : t.priority <= 2 ? Fw.value : t.priority <= 3 ? Fw.label : Fw.body;
@@ -610,10 +610,10 @@ export default function PlanningScreen() {
                   return (
                     <View key={t.id} style={[sp.row, { borderWidth: 1, borderColor: theme.border, backgroundColor: theme.surface }]}>
                       <View style={{ width: 3, alignSelf: 'stretch', backgroundColor: domainColor }} />
-                      <View style={{ flex: 1, paddingHorizontal: 16, paddingVertical: 12 }}>
-                        <Text style={{ fontFamily: FontMono, fontSize: 7, fontWeight: Fw.value, color: domainColor, letterSpacing: 2.1, marginBottom: 2 }}>{(categories[t.domain]?.l ?? t.domain ?? '').toUpperCase()}</Text>
+                      <View style={{ flex: 1, paddingHorizontal: Sp[4], paddingVertical: Sp[3] }}>
+                        <Text style={{ fontFamily: FontMono, fontSize: Fs.xxs, fontWeight: Fw.value, color: domainColor, letterSpacing: Ls.t2_1, marginBottom: Sp[0.5] }}>{(categories[t.domain]?.l ?? t.domain ?? '').toUpperCase()}</Text>
                         <Text style={{ fontFamily: FontSans, fontSize: titleSize, fontWeight: titleWeight, color: theme.title, letterSpacing: titleSize * 0.04, textTransform: 'uppercase' }}>{t.title}</Text>
-                        <Text style={{ fontFamily: FontMono, fontSize: 8, color: theme.mute, letterSpacing: 0.8, marginTop: 2 }}>{t.durationMin} MIN · P{t.priority}</Text>
+                        <Text style={{ fontFamily: FontMono, fontSize: Fs.xs, color: theme.mute, letterSpacing: Ls.t0_8, marginTop: Sp[0.5] }}>{t.durationMin} MIN · P{t.priority}</Text>
                       </View>
                       <Touch onPress={() => planner.deleteTask(t.id)} style={{ width: 36, height: 36, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: theme.border }}>
                         <Trash size={14} color={theme.mute} />
@@ -627,7 +627,7 @@ export default function PlanningScreen() {
 
           {/* Optimize button */}
           <Touch onPress={() => planner.optimize(today)} style={{ height: 64, alignItems: 'center', justifyContent: 'center', borderWidth: 1, backgroundColor: planner.optimizing ? Clr.white5 : Clr.gold10, borderColor: planner.optimizing ? Clr.white10 : Clr.gold30 }}>
-            <View style={[sp.row, { gap: 12 }]}>
+            <View style={[sp.row, { gap: Sp[3] }]}>
               <Zap size={20} color={planner.optimizing ? theme.mute : theme.selected} />
               <Text style={[sp.label, { color: planner.optimizing ? theme.mute : theme.selected }]}>{planner.optimizing ? 'CALCUL EN COURS...' : 'OPTIMISER AUJOURD\'HUI'}</Text>
             </View>
@@ -638,29 +638,29 @@ export default function PlanningScreen() {
             <View>
               <Heading level={4} mono subtitle={`${planner.schedule.slots.length} créneaux`}>PLANNING OPTIMISÉ</Heading>
               {planner.schedule.slots.length === 0 ? (
-                <Card variant="flat" style={{ paddingVertical: 40, alignItems: 'center', backgroundColor: Clr.white5, borderWidth: 1, borderColor: Clr.white5 }}>
+                <Card variant="flat" style={{ paddingVertical: Sp[10], alignItems: 'center', backgroundColor: Clr.white5, borderWidth: 1, borderColor: Clr.white5 }}>
                   <Text style={[sp.label, { color: theme.mute }]}>AUCUN CRÉNEAU GÉNÉRÉ</Text>
                 </Card>
               ) : (
-                <View style={{ gap: 8 }}>
+                <View style={{ gap: Sp[2] }}>
                   {planner.schedule.slots.map((slot, i) => {
                     const task = taskMap.get(slot.taskId);
                     return (
-                      <Card key={i} variant="flat" style={[sp.row, { gap: 16, paddingVertical: 16, paddingHorizontal: 20, backgroundColor: theme.surface, borderWidth: 1, borderColor: Clr.gold10 }]}>
+                      <Card key={i} variant="flat" style={[sp.row, { gap: Sp[4], paddingVertical: Sp[4], paddingHorizontal: Sp[5], backgroundColor: theme.surface, borderWidth: 1, borderColor: Clr.gold10 }]}>
                         <View style={{ width: 64, alignItems: 'center' }}>
                           <Text style={{ fontSize: Fs.md, fontWeight: Fw.display, color: theme.selected, fontFamily: FontMono }}>{minToTime(slot.startMin)}</Text>
                           <Text style={{ fontSize: Fs.xs, fontWeight: Fw.value, color: theme.mute, fontFamily: FontMono }}>{minToTime(slot.endMin)}</Text>
                         </View>
                         <View style={{ width: 1, height: 32, backgroundColor: Clr.gold20 }} />
                         <View style={{ flex: 1 }}>
-                          <Text style={{ fontSize: 14, fontWeight: Fw.value, color: theme.title, textTransform: 'uppercase', letterSpacing: -0.35 }}>{task?.title ?? slot.taskId}</Text>
+                          <Text style={{ fontSize: Fs.body, fontWeight: Fw.value, color: theme.title, textTransform: 'uppercase', letterSpacing: Ls.tn0_35 }}>{task?.title ?? slot.taskId}</Text>
                           <Text style={[sp.sm, { color: theme.mute }]}>{slot.endMin - slot.startMin} MIN</Text>
                         </View>
                       </Card>
                     );
                   })}
                   {planner.schedule.unscheduled.length > 0 && (
-                    <Card variant="flat" style={{ paddingVertical: 16, paddingHorizontal: 20, backgroundColor: `${theme.danger}0D`, borderWidth: 1, borderColor: `${theme.danger}33` }}>
+                    <Card variant="flat" style={{ paddingVertical: Sp[4], paddingHorizontal: Sp[5], backgroundColor: `${theme.danger}0D`, borderWidth: 1, borderColor: `${theme.danger}33` }}>
                       <Text style={[sp.sm, { color: theme.danger }]}>{planner.schedule.unscheduled.length} TÂCHES NON PLANIFIÉES</Text>
                     </Card>
                   )}
@@ -683,10 +683,10 @@ export default function PlanningScreen() {
   function renderAnalyse() {
     if (!planner.schedule) {
       return (
-        <ScrollView contentContainerStyle={{ paddingBottom: 120 }}>
-          <View style={{ paddingHorizontal: 24, paddingTop: 32, gap: 16 }}>
-            <Card variant="flat" style={{ padding: 24, backgroundColor: Clr.white5, borderWidth: 1, borderColor: Clr.white5 }}>
-              <Text style={{ fontSize: Fs.md, fontWeight: Fw.display, color: theme.mute, textTransform: 'uppercase', letterSpacing: 2, textAlign: 'center' }}>
+        <ScrollView contentContainerStyle={{ paddingBottom: Sp[30] }}>
+          <View style={{ paddingHorizontal: Sp[6], paddingTop: Sp[8], gap: Sp[4] }}>
+            <Card variant="flat" style={{ padding: Sp[6], backgroundColor: Clr.white5, borderWidth: 1, borderColor: Clr.white5 }}>
+              <Text style={{ fontSize: Fs.md, fontWeight: Fw.display, color: theme.mute, textTransform: 'uppercase', letterSpacing: Ls.md_02, textAlign: 'center' }}>
                 Lance l'optimiseur d'abord (onglet PLANIFIER)
               </Text>
             </Card>
@@ -711,35 +711,35 @@ export default function PlanningScreen() {
     const minToHH = (m: number) => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
 
     return (
-      <ScrollView contentContainerStyle={{ paddingBottom: 120 }} style={{ backgroundColor: theme.bg }} showsVerticalScrollIndicator={false}>
-        <View style={{ paddingHorizontal: 24, paddingTop: 16, gap: 24 }}>
+      <ScrollView contentContainerStyle={{ paddingBottom: Sp[30] }} style={{ backgroundColor: theme.bg }} showsVerticalScrollIndicator={false}>
+        <View style={{ paddingHorizontal: Sp[6], paddingTop: Sp[4], gap: Sp[6] }}>
           {/* Summary cards */}
-          <Card variant="flat" style={{ padding: 24, backgroundColor: Clr.white5, borderWidth: 1, borderColor: Clr.white5 }}>
+          <Card variant="flat" style={{ padding: Sp[6], backgroundColor: Clr.white5, borderWidth: 1, borderColor: Clr.white5 }}>
             <Heading level={4} mono subtitle="Analyse du planning optimisé">RÉSULTATS</Heading>
-            <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 12, marginTop: 16 }}>
-              <View style={{ width: '47%', borderWidth: 1, borderColor: Clr.white5, padding: 16 }}>
-                <Text style={[sp.label, { color: theme.mute, marginBottom: 4 }]}>CRÉNEAUX PLACÉS</Text>
-                <Text style={{ fontSize: 24, fontWeight: Fw.display, fontFamily: FontMono, color: theme.title }}>{slots.length}</Text>
+            <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: Sp[3], marginTop: Sp[4] }}>
+              <View style={{ width: '47%', borderWidth: 1, borderColor: Clr.white5, padding: Sp[4] }}>
+                <Text style={[sp.label, { color: theme.mute, marginBottom: Sp[1] }]}>CRÉNEAUX PLACÉS</Text>
+                <Text style={{ fontSize: Fs.t24, fontWeight: Fw.display, fontFamily: FontMono, color: theme.title }}>{slots.length}</Text>
                 {unscheduled.length > 0 && (
-                  <Text style={{ fontSize: Fs.xs, fontFamily: FontMono, color: theme.statusWarn, marginTop: 4 }}>{unscheduled.length} non placé{unscheduled.length > 1 ? 's' : ''}</Text>
+                  <Text style={{ fontSize: Fs.xs, fontFamily: FontMono, color: theme.statusWarn, marginTop: Sp[1] }}>{unscheduled.length} non placé{unscheduled.length > 1 ? 's' : ''}</Text>
                 )}
               </View>
-              <View style={{ width: '47%', borderWidth: 1, borderColor: Clr.white5, padding: 16 }}>
-                <Text style={[sp.label, { color: theme.mute, marginBottom: 4 }]}>TEMPS LIBRE</Text>
-                <Text style={{ fontSize: 24, fontWeight: Fw.display, fontFamily: FontMono, color: theme.title }}>{Math.round(totalSlackMin / 60)}h{totalSlackMin % 60 > 0 ? `${totalSlackMin % 60}m` : ''}</Text>
-                <Text style={{ fontSize: Fs.xs, fontFamily: FontMono, color: theme.mute, marginTop: 4 }}>entre créneaux</Text>
+              <View style={{ width: '47%', borderWidth: 1, borderColor: Clr.white5, padding: Sp[4] }}>
+                <Text style={[sp.label, { color: theme.mute, marginBottom: Sp[1] }]}>TEMPS LIBRE</Text>
+                <Text style={{ fontSize: Fs.t24, fontWeight: Fw.display, fontFamily: FontMono, color: theme.title }}>{Math.round(totalSlackMin / 60)}h{totalSlackMin % 60 > 0 ? `${totalSlackMin % 60}m` : ''}</Text>
+                <Text style={{ fontSize: Fs.xs, fontFamily: FontMono, color: theme.mute, marginTop: Sp[1] }}>entre créneaux</Text>
               </View>
             </View>
             {alignPct !== null && (
-              <View style={{ marginTop: 16, borderWidth: 1, borderColor: Clr.white5, padding: 16 }}>
-                <View style={[sp.rowBetween, { alignItems: 'baseline', marginBottom: 8 }]}>
+              <View style={{ marginTop: Sp[4], borderWidth: 1, borderColor: Clr.white5, padding: Sp[4] }}>
+                <View style={[sp.rowBetween, { alignItems: 'baseline', marginBottom: Sp[2] }]}>
                   <Text style={[sp.label, { color: theme.mute }]}>ALIGNEMENT ÉNERGIE</Text>
-                  <Text style={{ fontSize: 20, fontWeight: Fw.display, fontFamily: FontMono, color: alignPct >= 80 ? theme.statusOk : alignPct >= 50 ? theme.statusWarn : theme.danger }}>{alignPct}%</Text>
+                  <Text style={{ fontSize: Fs.t20, fontWeight: Fw.display, fontFamily: FontMono, color: alignPct >= 80 ? theme.statusOk : alignPct >= 50 ? theme.statusWarn : theme.danger }}>{alignPct}%</Text>
                 </View>
                 <Text style={{ fontSize: Fs.xs, color: theme.mute, lineHeight: Math.round(Fs.xs * 1.5) }}>
                   Tâches haute priorité placées en créneau haute énergie circadienne (06h–09h, 17h–19h)
                 </Text>
-                <View style={{ marginTop: 8, height: 6, width: '100%', backgroundColor: theme.borderSoft }}>
+                <View style={{ marginTop: Sp[2], height: 6, width: '100%', backgroundColor: theme.borderSoft }}>
                   <View style={{ height: '100%', width: `${alignPct}%`, backgroundColor: alignPct >= 80 ? theme.statusOk : alignPct >= 50 ? theme.statusWarn : theme.danger }} />
                 </View>
               </View>
@@ -747,18 +747,18 @@ export default function PlanningScreen() {
           </Card>
 
           {/* Slot list */}
-          <Card variant="flat" style={{ padding: 24, backgroundColor: Clr.white5, borderWidth: 1, borderColor: Clr.white5 }}>
+          <Card variant="flat" style={{ padding: Sp[6], backgroundColor: Clr.white5, borderWidth: 1, borderColor: Clr.white5 }}>
             <Heading level={4} mono subtitle="Ordre chronologique">SÉQUENCE</Heading>
-            <View style={{ gap: 8, marginTop: 16 }}>
+            <View style={{ gap: Sp[2], marginTop: Sp[4] }}>
               {slots.map((slot, i) => {
                 const task = taskMap.get(slot.taskId);
                 const energy = dominantEnergy(slot.startMin, slot.endMin - slot.startMin);
                 const energyColor = energy === 'high' ? theme.statusOk : energy === 'medium' ? theme.statusWarn : theme.mute;
                 return (
-                  <View key={i} style={[sp.row, { gap: 12, borderBottomWidth: 1, borderBottomColor: Clr.white5, paddingBottom: 8 }]}>
+                  <View key={i} style={[sp.row, { gap: Sp[3], borderBottomWidth: 1, borderBottomColor: Clr.white5, paddingBottom: Sp[2] }]}>
                     <Text style={{ fontSize: Fs.xs, fontFamily: FontMono, color: theme.mute, width: 80 }}>{minToHH(slot.startMin)}–{minToHH(slot.endMin)}</Text>
                     <View style={{ width: 6, height: 6, borderRadius: 3, backgroundColor: energyColor }} />
-                    <Text numberOfLines={1} style={{ fontSize: Fs.sm, fontWeight: Fw.display, color: theme.title, flex: 1, textTransform: 'uppercase', letterSpacing: 0.5 }}>{task?.title ?? slot.taskId}</Text>
+                    <Text numberOfLines={1} style={{ fontSize: Fs.sm, fontWeight: Fw.display, color: theme.title, flex: 1, textTransform: 'uppercase', letterSpacing: Ls.t0_5 }}>{task?.title ?? slot.taskId}</Text>
                     {task && task.priority === 1 && (
                       <Text style={{ fontSize: Fs.xs, fontFamily: FontMono, color: theme.selected }}>P{task.priority}</Text>
                     )}
@@ -774,12 +774,12 @@ export default function PlanningScreen() {
 
   return (
     <View style={{ flex: 1, backgroundColor: theme.bg }}>
-      <View style={{ paddingHorizontal: 24, paddingTop: 16, paddingBottom: 4 }}>
+      <View style={{ paddingHorizontal: Sp[6], paddingTop: Sp[4], paddingBottom: Sp[1] }}>
         <View style={[sp.rowBetween, { alignItems: 'baseline' }]}>
           <View style={{ flex: 1 }}>
             <ScreenHeader tag="TIME · PLANNING" title="PLANNING" />
           </View>
-          <Touch onPress={() => setShowImportModal(true)} style={{ marginBottom: 24, width: 32, height: 32, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: theme.border }}>
+          <Touch onPress={() => setShowImportModal(true)} style={{ marginBottom: Sp[6], width: 32, height: 32, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: theme.border }}>
             <Download size={16} color={theme.mute} />
           </Touch>
         </View>
@@ -787,9 +787,9 @@ export default function PlanningScreen() {
           {STABS.map(({ id, label, Icon }) => {
             const active = subTab === id;
             return (
-              <Touch key={id} style={{ flex: 1, paddingVertical: 12, alignItems: 'center', justifyContent: 'center', gap: 6, borderBottomWidth: 2, borderBottomColor: active ? theme.selected : 'transparent', opacity: active ? 1 : 0.4 }} onPress={() => setSubTab(id)}>
+              <Touch key={id} style={{ flex: 1, paddingVertical: Sp[3], alignItems: 'center', justifyContent: 'center', gap: Sp[1.5], borderBottomWidth: 2, borderBottomColor: active ? theme.selected : 'transparent', opacity: active ? 1 : 0.4 }} onPress={() => setSubTab(id)}>
                 <Icon size={18} color={active ? theme.selected : theme.mute} />
-                <Text style={{ fontSize: Fs.sm, fontWeight: Fw.display, textTransform: 'uppercase', letterSpacing: 1.8, fontFamily: FontMono, color: active ? theme.title : theme.mute }}>{label}</Text>
+                <Text style={{ fontSize: Fs.sm, fontWeight: Fw.display, textTransform: 'uppercase', letterSpacing: Ls.sm_02, fontFamily: FontMono, color: active ? theme.title : theme.mute }}>{label}</Text>
               </Touch>
             );
           })}
@@ -804,28 +804,28 @@ export default function PlanningScreen() {
         {subTab === 5 && renderUnifiedTimeline()}
         {subTab === 6 && renderAnalyse()}
       </Animated.View>
-      <View style={{ paddingHorizontal: 24, paddingBottom: 96, flexDirection: 'row', gap: 16, marginTop: 'auto' }}>
-        <Card variant="flat" style={[sp.row, { flex: 1, gap: 16, paddingVertical: 24, paddingHorizontal: 24, backgroundColor: theme.surface, borderWidth: 1, borderColor: theme.border }]}>
+      <View style={{ paddingHorizontal: Sp[6], paddingBottom: Sp[24], flexDirection: 'row', gap: Sp[4], marginTop: 'auto' }}>
+        <Card variant="flat" style={[sp.row, { flex: 1, gap: Sp[4], paddingVertical: Sp[6], paddingHorizontal: Sp[6], backgroundColor: theme.surface, borderWidth: 1, borderColor: theme.border }]}>
           <View style={{ width: 40, height: 40, backgroundColor: Clr.gold10, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: Clr.gold20 }}><Zap size={18} color={theme.selected} /></View>
-          <View><Text style={{ fontSize: 24, fontWeight: Fw.display, color: theme.title }}>{todayCount}</Text><Text style={[sp.sm, { color: theme.mute, fontFamily: FontMono }]}>Auj.</Text></View>
+          <View><Text style={{ fontSize: Fs.t24, fontWeight: Fw.display, color: theme.title }}>{todayCount}</Text><Text style={[sp.sm, { color: theme.mute, fontFamily: FontMono }]}>Auj.</Text></View>
         </Card>
-        <Card variant="flat" style={[sp.row, { flex: 1, gap: 16, paddingVertical: 24, paddingHorizontal: 24, backgroundColor: theme.surface, borderWidth: 1, borderColor: theme.border }]}>
+        <Card variant="flat" style={[sp.row, { flex: 1, gap: Sp[4], paddingVertical: Sp[6], paddingHorizontal: Sp[6], backgroundColor: theme.surface, borderWidth: 1, borderColor: theme.border }]}>
           <View style={{ width: 40, height: 40, backgroundColor: theme.surface, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: theme.border }}><Layers size={18} color={theme.mute} /></View>
-          <View><Text style={{ fontSize: 24, fontWeight: Fw.display, color: theme.title }}>{(db?.tasks || []).filter((t: any) => !t.done).length}</Text><Text style={[sp.sm, { color: theme.mute, fontFamily: FontMono }]}>Tâches</Text></View>
+          <View><Text style={{ fontSize: Fs.t24, fontWeight: Fw.display, color: theme.title }}>{(db?.tasks || []).filter((t: any) => !t.done).length}</Text><Text style={[sp.sm, { color: theme.mute, fontFamily: FontMono }]}>Tâches</Text></View>
         </Card>
       </View>
       <EventModal visible={showEvModal} initial={editEv} defaultDate={ds(selDate)} categories={categories} onClose={() => setShowEvModal(false)} onSave={async (ev: any) => { const evs = db.events || []; const newEvs = editEv ? evs.map((e: any) => e.id === editEv.id ? { ...e, ...ev } : e) : [...evs, { id: uid(), ...ev }]; await updateDb({ ...db, events: newEvs }); setShowEvModal(false); }} />
       <ImportModal visible={showImportModal} onClose={() => setShowImportModal(false)} onImport={async (json: string) => { try { const raw = JSON.parse(json); const newRoutines = (Array.isArray(raw) ? raw : [raw]).map(r => ({ id: uid(), name: r.name || 'Importé', time: r.time || '08:00', frequency: 'daily', color: theme.title })); await updateDb({ ...db, routines: [...(db.routines || []), ...newRoutines] }); setShowImportModal(false); } catch (e) { Alert.alert('Erreur', 'JSON invalide'); } }} />
       {dragConfirm && (
         <Modal transparent visible animationType="fade">
-          <View style={{ flex: 1, backgroundColor: 'rgba(0,0,0,0.9)', justifyContent: 'center', alignItems: 'center', padding: 32 }}>
-            <Card variant="flat" style={{ width: '100%', padding: 32, backgroundColor: theme.surface, borderWidth: 1, borderColor: theme.selected }}>
-              <Heading level={4} mono subtitle="Mise à jour routine" style={{ marginBottom: 24 }}>{L.planning.editRoutine}</Heading>
-              <Text style={{ fontSize: 14, color: theme.mute, marginBottom: 32, lineHeight: 22 }}>{L.planning.editPrompt}</Text>
-              <View style={{ gap: 16 }}>
-                <Touch style={{ backgroundColor: theme.selected, height: 64, alignItems: 'center', justifyContent: 'center' }} onPress={() => confirmRoutineUpdate(true)}><Text style={{ fontWeight: Fw.display, color: '#000', fontSize: 12, textTransform: 'uppercase', letterSpacing: 1.8, fontFamily: FontMono }}>{L.planning.allOccurrences}</Text></Touch>
-                <Touch style={{ backgroundColor: Clr.white5, borderWidth: 1, borderColor: Clr.white10, height: 64, alignItems: 'center', justifyContent: 'center' }} onPress={() => confirmRoutineUpdate(false)}><Text style={{ fontWeight: Fw.display, color: theme.title, fontSize: 12, textTransform: 'uppercase', letterSpacing: 1.8, fontFamily: FontMono }}>{L.planning.onlyThis}</Text></Touch>
-                <Touch style={{ height: 48, alignItems: 'center', justifyContent: 'center' }} onPress={() => setDragConfirm(null)}><Text style={{ fontSize: Fs.md, fontWeight: Fw.display, color: theme.mute, textTransform: 'uppercase', letterSpacing: 2, fontFamily: FontMono }}>{L.common.cancel}</Text></Touch>
+          <View style={{ flex: 1, backgroundColor: Clr.black90, justifyContent: 'center', alignItems: 'center', padding: Sp[8] }}>
+            <Card variant="flat" style={{ width: '100%', padding: Sp[8], backgroundColor: theme.surface, borderWidth: 1, borderColor: theme.selected }}>
+              <Heading level={4} mono subtitle="Mise à jour routine" style={{ marginBottom: Sp[6] }}>{L.planning.editRoutine}</Heading>
+              <Text style={{ fontSize: Fs.body, color: theme.mute, marginBottom: Sp[8], lineHeight: 22 }}>{L.planning.editPrompt}</Text>
+              <View style={{ gap: Sp[4] }}>
+                <Touch style={{ backgroundColor: theme.selected, height: 64, alignItems: 'center', justifyContent: 'center' }} onPress={() => confirmRoutineUpdate(true)}><Text style={{ fontWeight: Fw.display, color: Clr.black, fontSize: Fs.t12, textTransform: 'uppercase', letterSpacing: Ls.sm_02, fontFamily: FontMono }}>{L.planning.allOccurrences}</Text></Touch>
+                <Touch style={{ backgroundColor: Clr.white5, borderWidth: 1, borderColor: Clr.white10, height: 64, alignItems: 'center', justifyContent: 'center' }} onPress={() => confirmRoutineUpdate(false)}><Text style={{ fontWeight: Fw.display, color: theme.title, fontSize: Fs.t12, textTransform: 'uppercase', letterSpacing: Ls.sm_02, fontFamily: FontMono }}>{L.planning.onlyThis}</Text></Touch>
+                <Touch style={{ height: 48, alignItems: 'center', justifyContent: 'center' }} onPress={() => setDragConfirm(null)}><Text style={{ fontSize: Fs.md, fontWeight: Fw.display, color: theme.mute, textTransform: 'uppercase', letterSpacing: Ls.md_02, fontFamily: FontMono }}>{L.common.cancel}</Text></Touch>
               </View>
             </Card>
           </View>
@@ -838,31 +838,31 @@ export default function PlanningScreen() {
 function EvListSection({ events, categories, onAdd, onAddRt, onEdit }: any) {
   const theme = useTheme();
   return (
-    <View style={{ gap: 16 }}>
+    <View style={{ gap: Sp[4] }}>
       {events.map((ev: any) => {
         const evColor = ev.color || categories[ev.category]?.c || theme.title;
         return (
-          <Touch key={ev.id} style={{ overflow: 'hidden', flexDirection: 'row', borderWidth: 1, borderColor: theme.border, backgroundColor: 'rgba(255,255,255,0.02)' }} onPress={() => !ev.isRt && onEdit(ev)}>
+          <Touch key={ev.id} style={{ overflow: 'hidden', flexDirection: 'row', borderWidth: 1, borderColor: theme.border, backgroundColor: Clr.white2 }} onPress={() => !ev.isRt && onEdit(ev)}>
             <View style={{ width: 3, backgroundColor: evColor }} />
-            <View style={{ flex: 1, paddingHorizontal: 16, paddingVertical: 12 }}>
-              <View style={[sp.rowBetween, { marginBottom: 4 }]}>
-                <View style={[sp.row, { gap: 8 }]}>
+            <View style={{ flex: 1, paddingHorizontal: Sp[4], paddingVertical: Sp[3] }}>
+              <View style={[sp.rowBetween, { marginBottom: Sp[1] }]}>
+                <View style={[sp.row, { gap: Sp[2] }]}>
                   <Clock size={10} color={theme.mute} />
-                  <Text style={{ fontFamily: FontMono, fontSize: 10, fontWeight: Fw.value, color: theme.title, letterSpacing: 0.5 }}>{ev.time || '--:--'}</Text>
+                  <Text style={{ fontFamily: FontMono, fontSize: Fs.md, fontWeight: Fw.value, color: theme.title, letterSpacing: Ls.t0_5 }}>{ev.time || '--:--'}</Text>
                 </View>
                 {ev.isRt
-                  ? <View style={{ paddingHorizontal: 8, paddingVertical: 2, borderWidth: 1, borderColor: theme.selected, backgroundColor: Clr.gold8 }}><Text style={{ fontFamily: FontMono, fontSize: 7, fontWeight: Fw.value, color: theme.selected, letterSpacing: 1.75 }}>ROUTINE</Text></View>
-                  : <Text style={{ fontFamily: FontMono, fontSize: 7, fontWeight: Fw.value, color: evColor, letterSpacing: 1.75 }}>{(categories[ev.category]?.l || ev.category || '').toUpperCase()}</Text>
+                  ? <View style={{ paddingHorizontal: Sp[2], paddingVertical: Sp[0.5], borderWidth: 1, borderColor: theme.selected, backgroundColor: Clr.gold8 }}><Text style={{ fontFamily: FontMono, fontSize: Fs.xxs, fontWeight: Fw.value, color: theme.selected, letterSpacing: Ls.t1_75 }}>ROUTINE</Text></View>
+                  : <Text style={{ fontFamily: FontMono, fontSize: Fs.xxs, fontWeight: Fw.value, color: evColor, letterSpacing: Ls.t1_75 }}>{(categories[ev.category]?.l || ev.category || '').toUpperCase()}</Text>
                 }
               </View>
-              <Text style={{ fontFamily: FontSans, fontSize: 13, fontWeight: Fw.value, color: theme.title, letterSpacing: 0.52, textTransform: 'uppercase' }}>{ev.title}</Text>
+              <Text style={{ fontFamily: FontSans, fontSize: Fs.t13, fontWeight: Fw.value, color: theme.title, letterSpacing: Ls.t0_52, textTransform: 'uppercase' }}>{ev.title}</Text>
             </View>
           </Touch>
         );
       })}
-      <View style={[sp.row, { gap: 16, paddingTop: 16 }]}>
-        <Touch onPress={onAdd} style={{ flex: 1, backgroundColor: theme.selected, height: 56, alignItems: 'center', justifyContent: 'center' }}><Text style={{ fontSize: Fs.md, fontWeight: Fw.display, color: '#000', textTransform: 'uppercase', letterSpacing: 2, fontFamily: FontMono }}>Nouvel Événement</Text></Touch>
-        <Touch onPress={onAddRt} style={{ flex: 1, backgroundColor: Clr.white5, borderWidth: 1, borderColor: Clr.white10, height: 56, alignItems: 'center', justifyContent: 'center' }}><Text style={{ fontSize: Fs.md, fontWeight: Fw.display, color: theme.mute, textTransform: 'uppercase', letterSpacing: 2, fontFamily: FontMono }}>Routine</Text></Touch>
+      <View style={[sp.row, { gap: Sp[4], paddingTop: Sp[4] }]}>
+        <Touch onPress={onAdd} style={{ flex: 1, backgroundColor: theme.selected, height: 56, alignItems: 'center', justifyContent: 'center' }}><Text style={{ fontSize: Fs.md, fontWeight: Fw.display, color: Clr.black, textTransform: 'uppercase', letterSpacing: Ls.md_02, fontFamily: FontMono }}>Nouvel Événement</Text></Touch>
+        <Touch onPress={onAddRt} style={{ flex: 1, backgroundColor: Clr.white5, borderWidth: 1, borderColor: Clr.white10, height: 56, alignItems: 'center', justifyContent: 'center' }}><Text style={{ fontSize: Fs.md, fontWeight: Fw.display, color: theme.mute, textTransform: 'uppercase', letterSpacing: Ls.md_02, fontFamily: FontMono }}>Routine</Text></Touch>
       </View>
     </View>
   );
@@ -877,41 +877,41 @@ function EventModal({ visible, initial, defaultDate, categories, onClose, onSave
   React.useEffect(() => { if (visible) { setTitle(initial?.title || ''); setCat(initial?.category || 'perso'); setTime(initial?.time || '12:00'); setReminder(initial?.reminder || 0); } }, [visible, initial]);
   return (
     <Modal visible={visible} transparent animationType="slide">
-      <View style={{ flex: 1, backgroundColor: 'rgba(0,0,0,0.7)', justifyContent: 'flex-end' }}>
+      <View style={{ flex: 1, backgroundColor: Clr.black70, justifyContent: 'flex-end' }}>
         <View style={[sp.sheet, { backgroundColor: theme.surface }]}>
-          <View style={{ width: 48, height: 1, alignSelf: 'center', marginBottom: 24, backgroundColor: theme.border }} />
-          <Heading level={2} subtitle="Paramètres du Segment" style={{ alignItems: 'center', marginBottom: 48 }}>PLANIFICATION</Heading>
-          <View style={{ gap: 32 }}>
+          <View style={{ width: 48, height: 1, alignSelf: 'center', marginBottom: Sp[6], backgroundColor: theme.border }} />
+          <Heading level={2} subtitle="Paramètres du Segment" style={{ alignItems: 'center', marginBottom: Sp[12] }}>PLANIFICATION</Heading>
+          <View style={{ gap: Sp[8] }}>
             <View>
               <Text style={[sp.fieldLabel, { color: theme.mute }]}>Identifiant de Mission</Text>
-              <TextInput style={{ backgroundColor: theme.surface, borderWidth: 1, borderColor: Clr.white5, padding: 20, color: theme.title, fontWeight: Fw.value, fontSize: 16 }} value={title} onChangeText={setTitle} placeholder="TITRE DE L'OPÉRATION..." placeholderTextColor={theme.mute} />
+              <TextInput style={{ backgroundColor: theme.surface, borderWidth: 1, borderColor: Clr.white5, padding: Sp[5], color: theme.title, fontWeight: Fw.value, fontSize: Fs.base }} value={title} onChangeText={setTitle} placeholder="TITRE DE L'OPÉRATION..." placeholderTextColor={theme.mute} />
             </View>
-            <View style={[sp.row, { gap: 24, alignItems: 'flex-start' }]}>
+            <View style={[sp.row, { gap: Sp[6], alignItems: 'flex-start' }]}>
               <View style={{ flex: 1 }}>
                 <Text style={[sp.fieldLabel, { color: theme.mute }]}>Heure de Lancement</Text>
-                <TextInput style={{ backgroundColor: theme.surface, borderWidth: 1, borderColor: Clr.white5, padding: 20, color: theme.title, fontFamily: FontMono, textAlign: 'center', fontSize: 18 }} value={time} onChangeText={setTime} placeholder="12:00" placeholderTextColor={theme.mute} keyboardType="numbers-and-punctuation" />
+                <TextInput style={{ backgroundColor: theme.surface, borderWidth: 1, borderColor: Clr.white5, padding: Sp[5], color: theme.title, fontFamily: FontMono, textAlign: 'center', fontSize: Fs.t18 }} value={time} onChangeText={setTime} placeholder="12:00" placeholderTextColor={theme.mute} keyboardType="numbers-and-punctuation" />
               </View>
               <View style={{ flex: 1 }}>
                 <Text style={[sp.fieldLabel, { color: theme.mute }]}>Anticipation</Text>
-                <Touch style={{ backgroundColor: theme.surface, borderWidth: 1, borderColor: Clr.white5, height: 64, alignItems: 'center', justifyContent: 'center' }}><Text style={{ fontSize: 12, fontWeight: Fw.display, color: theme.selected, textTransform: 'uppercase', letterSpacing: 1.8, fontFamily: FontMono }}>{reminder > 0 ? `${reminder}M` : 'OFF'}</Text></Touch>
+                <Touch style={{ backgroundColor: theme.surface, borderWidth: 1, borderColor: Clr.white5, height: 64, alignItems: 'center', justifyContent: 'center' }}><Text style={{ fontSize: Fs.t12, fontWeight: Fw.display, color: theme.selected, textTransform: 'uppercase', letterSpacing: Ls.sm_02, fontFamily: FontMono }}>{reminder > 0 ? `${reminder}M` : 'OFF'}</Text></Touch>
               </View>
             </View>
             <View>
-              <Text style={[sp.fieldLabel, { color: theme.mute, marginBottom: 16 }]}>Classification Stratégique</Text>
-              <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
+              <Text style={[sp.fieldLabel, { color: theme.mute, marginBottom: Sp[4] }]}>Classification Stratégique</Text>
+              <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: Sp[2] }}>
                 {Object.entries(categories).map(([k, c]: [any, any]) => (
-                  <Touch key={k} style={{ paddingHorizontal: 16, paddingVertical: 8, borderWidth: 1, borderColor: cat === k ? `${theme.title}4D` : 'transparent', opacity: cat === k ? 1 : 0.4, backgroundColor: cat === k ? 'rgba(255,255,255,0.06)' : theme.surface }} onPress={() => setCat(k)}>
-                    <View style={[sp.row, { gap: 8 }]}>
+                  <Touch key={k} style={{ paddingHorizontal: Sp[4], paddingVertical: Sp[2], borderWidth: 1, borderColor: cat === k ? `${theme.title}4D` : 'transparent', opacity: cat === k ? 1 : 0.4, backgroundColor: cat === k ? Clr.white6 : theme.surface }} onPress={() => setCat(k)}>
+                    <View style={[sp.row, { gap: Sp[2] }]}>
                       <View style={{ width: 8, height: 8, backgroundColor: c.c }} />
-                      <Text style={{ fontSize: Fs.xs, fontWeight: Fw.display, color: theme.title, textTransform: 'uppercase', letterSpacing: 1.6, fontFamily: FontMono }}>{c.l}</Text>
+                      <Text style={{ fontSize: Fs.xs, fontWeight: Fw.display, color: theme.title, textTransform: 'uppercase', letterSpacing: Ls.xs_02, fontFamily: FontMono }}>{c.l}</Text>
                     </View>
                   </Touch>
                 ))}
               </View>
             </View>
-            <View style={[sp.row, { gap: 16, paddingTop: 16 }]}>
-              <Touch onPress={onClose} style={{ flex: 1, height: 64, alignItems: 'center', justifyContent: 'center', backgroundColor: Clr.white5, borderWidth: 1, borderColor: Clr.white5 }}><Text style={{ fontSize: 12, fontWeight: Fw.display, color: theme.mute, textTransform: 'uppercase', letterSpacing: 1.8, fontFamily: FontMono }}>Abandonner</Text></Touch>
-              <Touch onPress={() => onSave({ title, date: defaultDate, category: cat, time, reminder })} style={{ flex: 1, height: 64, alignItems: 'center', justifyContent: 'center', backgroundColor: theme.selected }}><Text style={{ fontSize: 12, fontWeight: Fw.display, color: '#000', textTransform: 'uppercase', letterSpacing: 1.8, fontFamily: FontMono }}>Initialiser</Text></Touch>
+            <View style={[sp.row, { gap: Sp[4], paddingTop: Sp[4] }]}>
+              <Touch onPress={onClose} style={{ flex: 1, height: 64, alignItems: 'center', justifyContent: 'center', backgroundColor: Clr.white5, borderWidth: 1, borderColor: Clr.white5 }}><Text style={{ fontSize: Fs.t12, fontWeight: Fw.display, color: theme.mute, textTransform: 'uppercase', letterSpacing: Ls.sm_02, fontFamily: FontMono }}>Abandonner</Text></Touch>
+              <Touch onPress={() => onSave({ title, date: defaultDate, category: cat, time, reminder })} style={{ flex: 1, height: 64, alignItems: 'center', justifyContent: 'center', backgroundColor: theme.selected }}><Text style={{ fontSize: Fs.t12, fontWeight: Fw.display, color: Clr.black, textTransform: 'uppercase', letterSpacing: Ls.sm_02, fontFamily: FontMono }}>Initialiser</Text></Touch>
             </View>
           </View>
         </View>
@@ -925,14 +925,14 @@ function ImportModal({ visible, onClose, onImport }: any) {
   const [json, setJson] = useState('');
   return (
     <Modal visible={visible} transparent animationType="fade">
-      <View style={{ flex: 1, backgroundColor: 'rgba(0,0,0,0.8)', justifyContent: 'flex-end' }}>
+      <View style={{ flex: 1, backgroundColor: Clr.black80, justifyContent: 'flex-end' }}>
         <View style={[sp.sheet, { backgroundColor: theme.surface }]}>
-          <View style={{ width: 48, height: 1, alignSelf: 'center', marginBottom: 24, backgroundColor: theme.border }} />
-          <Heading level={2} subtitle="Base de Données Routines" style={{ alignItems: 'center', marginBottom: 48 }}>IMPORTATION</Heading>
-          <TextInput style={{ backgroundColor: theme.surface, borderWidth: 1, borderColor: Clr.white5, padding: 24, color: theme.title, fontFamily: FontMono, fontSize: 12, marginBottom: 40, minHeight: 200, textAlignVertical: 'top' }} multiline value={json} onChangeText={setJson} placeholder="[{'name': 'Routine'}]" placeholderTextColor={theme.mute} />
-          <View style={[sp.row, { gap: 16 }]}>
-            <Touch onPress={onClose} style={{ flex: 1, height: 64, alignItems: 'center', justifyContent: 'center', backgroundColor: Clr.white5, borderWidth: 1, borderColor: Clr.white5 }}><Text style={{ fontSize: 12, fontWeight: Fw.display, color: theme.mute, textTransform: 'uppercase', letterSpacing: 1.8, fontFamily: FontMono }}>Annuler</Text></Touch>
-            <Touch onPress={() => onImport(json)} style={{ flex: 1, height: 64, alignItems: 'center', justifyContent: 'center', backgroundColor: theme.selected }}><Text style={{ fontSize: 12, fontWeight: Fw.display, color: '#000', textTransform: 'uppercase', letterSpacing: 1.8, fontFamily: FontMono }}>Exécuter Import</Text></Touch>
+          <View style={{ width: 48, height: 1, alignSelf: 'center', marginBottom: Sp[6], backgroundColor: theme.border }} />
+          <Heading level={2} subtitle="Base de Données Routines" style={{ alignItems: 'center', marginBottom: Sp[12] }}>IMPORTATION</Heading>
+          <TextInput style={{ backgroundColor: theme.surface, borderWidth: 1, borderColor: Clr.white5, padding: Sp[6], color: theme.title, fontFamily: FontMono, fontSize: Fs.t12, marginBottom: Sp[10], minHeight: 200, textAlignVertical: 'top' }} multiline value={json} onChangeText={setJson} placeholder="[{'name': 'Routine'}]" placeholderTextColor={theme.mute} />
+          <View style={[sp.row, { gap: Sp[4] }]}>
+            <Touch onPress={onClose} style={{ flex: 1, height: 64, alignItems: 'center', justifyContent: 'center', backgroundColor: Clr.white5, borderWidth: 1, borderColor: Clr.white5 }}><Text style={{ fontSize: Fs.t12, fontWeight: Fw.display, color: theme.mute, textTransform: 'uppercase', letterSpacing: Ls.sm_02, fontFamily: FontMono }}>Annuler</Text></Touch>
+            <Touch onPress={() => onImport(json)} style={{ flex: 1, height: 64, alignItems: 'center', justifyContent: 'center', backgroundColor: theme.selected }}><Text style={{ fontSize: Fs.t12, fontWeight: Fw.display, color: Clr.black, textTransform: 'uppercase', letterSpacing: Ls.sm_02, fontFamily: FontMono }}>Exécuter Import</Text></Touch>
           </View>
         </View>
       </View>
@@ -954,9 +954,9 @@ function TimelineBar({ item, hourHeight, theme }: { item: TimelineItem; hourHeig
       position: 'absolute', left: 2, right: 2, top,
       height: Math.max(heightPx, 12),
       backgroundColor: `${color}14`, borderLeftWidth: 3, borderLeftColor: color,
-      borderRadius: 4, padding: 4,
+      borderRadius: 4, padding: Sp[1],
     }}>
-      <Text style={{ fontSize: 9, color: theme.title, fontFamily: FontMono, opacity: 0.8 }} numberOfLines={1}>{item.title}</Text>
+      <Text style={{ fontSize: Fs.sm, color: theme.title, fontFamily: FontMono, opacity: 0.8 }} numberOfLines={1}>{item.title}</Text>
     </View>
   );
 }
@@ -964,20 +964,20 @@ function TimelineBar({ item, hourHeight, theme }: { item: TimelineItem; hourHeig
 function SelDaySection({ items, onAdd, onAddRt }: { items: TimelineItem[]; onAdd: () => void; onAddRt: () => void }) {
   const theme = useTheme();
   return (
-    <View style={{ gap: 8 }}>
+    <View style={{ gap: Sp[2] }}>
       {items.length === 0 ? (
-        <View style={{ paddingVertical: 20, alignItems: 'center' }}>
-          <Text style={{ fontFamily: FontMono, fontSize: Fs.xs, color: theme.mute, letterSpacing: 1.8, textTransform: 'uppercase' }}>Aucune activité</Text>
+        <View style={{ paddingVertical: Sp[5], alignItems: 'center' }}>
+          <Text style={{ fontFamily: FontMono, fontSize: Fs.xs, color: theme.mute, letterSpacing: Ls.sm_02, textTransform: 'uppercase' }}>Aucune activité</Text>
         </View>
       ) : (
         items.map(item => <SelDayItem key={item.id} item={item} />)
       )}
-      <View style={[sp.row, { gap: 16, paddingTop: 8 }]}>
+      <View style={[sp.row, { gap: Sp[4], paddingTop: Sp[2] }]}>
         <Touch onPress={onAdd} style={{ flex: 1, backgroundColor: theme.selected, height: 56, alignItems: 'center', justifyContent: 'center' }}>
-          <Text style={{ fontSize: Fs.md, fontWeight: Fw.display, color: '#000', textTransform: 'uppercase', letterSpacing: 2, fontFamily: FontMono }}>Nouvel Événement</Text>
+          <Text style={{ fontSize: Fs.md, fontWeight: Fw.display, color: Clr.black, textTransform: 'uppercase', letterSpacing: Ls.md_02, fontFamily: FontMono }}>Nouvel Événement</Text>
         </Touch>
         <Touch onPress={onAddRt} style={{ flex: 1, backgroundColor: Clr.white5, borderWidth: 1, borderColor: Clr.white10, height: 56, alignItems: 'center', justifyContent: 'center' }}>
-          <Text style={{ fontSize: Fs.md, fontWeight: Fw.display, color: theme.mute, textTransform: 'uppercase', letterSpacing: 2, fontFamily: FontMono }}>Routine</Text>
+          <Text style={{ fontSize: Fs.md, fontWeight: Fw.display, color: theme.mute, textTransform: 'uppercase', letterSpacing: Ls.md_02, fontFamily: FontMono }}>Routine</Text>
         </Touch>
       </View>
     </View>
@@ -991,20 +991,20 @@ function SelDayItem({ item }: { item: TimelineItem }) {
     : '--:--';
   const color = (theme.palette as string[])?.[TYPE_COLOR_IDX[item.type] ?? 0] ?? theme.selected;
   return (
-    <View style={{ flexDirection: 'row', borderWidth: 1, borderColor: theme.border, backgroundColor: 'rgba(255,255,255,0.02)', overflow: 'hidden' }}>
+    <View style={{ flexDirection: 'row', borderWidth: 1, borderColor: theme.border, backgroundColor: Clr.white2, overflow: 'hidden' }}>
       <View style={{ width: 3, backgroundColor: color }} />
-      <View style={{ flex: 1, paddingHorizontal: 16, paddingVertical: 12 }}>
-        <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginBottom: 4 }}>
-          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+      <View style={{ flex: 1, paddingHorizontal: Sp[4], paddingVertical: Sp[3] }}>
+        <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginBottom: Sp[1] }}>
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: Sp[2] }}>
             <Clock size={10} color={theme.mute} />
-            <Text style={{ fontFamily: FontMono, fontSize: 10, fontWeight: Fw.value, color: theme.title, letterSpacing: 0.5 }}>{time}</Text>
+            <Text style={{ fontFamily: FontMono, fontSize: Fs.md, fontWeight: Fw.value, color: theme.title, letterSpacing: Ls.t0_5 }}>{time}</Text>
           </View>
-          <Text style={{ fontFamily: FontMono, fontSize: 7, fontWeight: Fw.value, color, letterSpacing: 1.75 }}>
+          <Text style={{ fontFamily: FontMono, fontSize: Fs.xxs, fontWeight: Fw.value, color, letterSpacing: Ls.t1_75 }}>
             {(TASK_TYPE_META[item.type]?.label ?? item.type).toUpperCase()}
           </Text>
         </View>
-        <Text style={{ fontFamily: FontSans, fontSize: 13, fontWeight: Fw.value, color: theme.title, letterSpacing: 0.52, textTransform: 'uppercase' }} numberOfLines={1}>{item.title}</Text>
-        {item.subtitle ? <Text style={{ fontFamily: FontMono, fontSize: 8, color: theme.mute, letterSpacing: 0.8, marginTop: 2 }}>{item.subtitle}</Text> : null}
+        <Text style={{ fontFamily: FontSans, fontSize: Fs.t13, fontWeight: Fw.value, color: theme.title, letterSpacing: Ls.t0_52, textTransform: 'uppercase' }} numberOfLines={1}>{item.title}</Text>
+        {item.subtitle ? <Text style={{ fontFamily: FontMono, fontSize: Fs.xs, color: theme.mute, letterSpacing: Ls.t0_8, marginTop: Sp[0.5] }}>{item.subtitle}</Text> : null}
       </View>
     </View>
   );
@@ -1016,7 +1016,7 @@ const sp = StyleSheet.create({
   navBtn: { width: 32, height: 32, backgroundColor: Clr.white5, alignItems: 'center', justifyContent: 'center', borderWidth: 1 },
   label: { fontFamily: FontMono, fontSize: Fs.sm, fontWeight: Fw.value, textTransform: 'uppercase', letterSpacing: Ls.sm_02 },
   sm: { fontFamily: FontMono, fontSize: Fs.sm, fontWeight: Fw.display, textTransform: 'uppercase', letterSpacing: Ls.sm_02 },
-  field: { borderWidth: 1, borderColor: Clr.white5, paddingHorizontal: 20, paddingVertical: 16, fontSize: 14, fontWeight: Fw.value },
-  fieldLabel: { fontSize: Fs.md, fontWeight: Fw.display, textTransform: 'uppercase', letterSpacing: Ls.md_02, marginLeft: 4, marginBottom: 12, fontFamily: FontMono },
-  sheet: { padding: 32, paddingTop: 16, borderTopWidth: 1, borderTopColor: Clr.white10, width: '100%', maxWidth: 512, alignSelf: 'center' },
+  field: { borderWidth: 1, borderColor: Clr.white5, paddingHorizontal: Sp[5], paddingVertical: Sp[4], fontSize: Fs.body, fontWeight: Fw.value },
+  fieldLabel: { fontSize: Fs.md, fontWeight: Fw.display, textTransform: 'uppercase', letterSpacing: Ls.md_02, marginLeft: Sp[1], marginBottom: Sp[3], fontFamily: FontMono },
+  sheet: { padding: Sp[8], paddingTop: Sp[4], borderTopWidth: 1, borderTopColor: Clr.white10, width: '100%', maxWidth: 512, alignSelf: 'center' },
 });

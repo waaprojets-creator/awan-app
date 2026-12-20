@@ -18,7 +18,7 @@ import { sessionsThisWeek } from '../hooks/useAwanScore';
 import { getAdviceText } from '../constants/coachAdvice';
 import { DEFAULT_KCAL_TARGET } from '../constants/app';
 import { NutritionProfileService } from '../services/nutritionProfileService';
-import { Fs, Fw, Clr } from '../theme/tokens';
+import { Fs, Fw, Clr, Sp, Ls } from '../theme/tokens';
 import { FontMono } from '../constants/typography';
 import type { Severity } from '../data/schemas/coach/rule';
 import type { Advice } from '../data/schemas/coach/assessment';
@@ -112,13 +112,13 @@ export default function SanteScreen({ navigate }: any) {
   return (
     <ScrollView
       style={{ flex: 1, width: '100%', maxWidth: '100%', backgroundColor: theme.bg }}
-      contentContainerStyle={{ paddingHorizontal: 24, paddingTop: 16, paddingBottom: 100 }}
+      contentContainerStyle={{ paddingHorizontal: Sp[6], paddingTop: Sp[4], paddingBottom: Sp[25] }}
       showsVerticalScrollIndicator={false}
     >
       <ScreenHeader tag="SANTÉ" title="SANTÉ" />
 
       {/* SPORT */}
-      <Touch onPress={() => navigate('Sport')} style={{ marginBottom: 16 }}>
+      <Touch onPress={() => navigate('Sport')} style={{ marginBottom: Sp[4] }}>
         <Card variant="flat">
           <View style={styles.cardInner}>
             <View style={styles.cardHeader}>
@@ -161,7 +161,7 @@ export default function SanteScreen({ navigate }: any) {
       </Touch>
 
       {/* NUTRITION */}
-      <Touch onPress={() => navigate('Nutrition')} style={{ marginBottom: 16 }}>
+      <Touch onPress={() => navigate('Nutrition')} style={{ marginBottom: Sp[4] }}>
         <Card variant="flat">
           <View style={styles.cardInner}>
             <View style={styles.cardHeader}>
@@ -177,7 +177,7 @@ export default function SanteScreen({ navigate }: any) {
               <View>
                 <Text style={[styles.smallLabel, { color: theme.mute }]}>KCAL</Text>
                 <Text style={[styles.bigNumber, { color: theme.title }]}>
-                  {kcal}<Text style={{ fontSize: Fs.sm, marginLeft: 4, opacity: 0.5, color: theme.selected }}>/{KCAL_TARGET}</Text>
+                  {kcal}<Text style={{ fontSize: Fs.sm, marginLeft: Sp[1], opacity: 0.5, color: theme.selected }}>/{KCAL_TARGET}</Text>
                 </Text>
               </View>
               {(['p', 'c', 'f'] as const).map(m => (
@@ -186,7 +186,7 @@ export default function SanteScreen({ navigate }: any) {
                     {m === 'p' ? 'PROT' : m === 'c' ? 'GLUC' : 'LIP'}
                   </Text>
                   <Text style={[styles.medNumber, { color: theme.title }]}>
-                    {mealStore.totals[m]}<Text style={{ fontSize: Fs.md, marginLeft: 2, opacity: 0.5, color: theme.selected }}>g</Text>
+                    {mealStore.totals[m]}<Text style={{ fontSize: Fs.md, marginLeft: Sp[0.5], opacity: 0.5, color: theme.selected }}>g</Text>
                   </Text>
                 </View>
               ))}
@@ -201,7 +201,7 @@ export default function SanteScreen({ navigate }: any) {
       </Touch>
 
       {/* MENSURATION */}
-      <Touch onPress={() => navigate('Mensuration')} style={{ marginBottom: 16 }}>
+      <Touch onPress={() => navigate('Mensuration')} style={{ marginBottom: Sp[4] }}>
         <Card variant="flat">
           <View style={styles.cardInner}>
             <View style={styles.cardHeader}>
@@ -223,7 +223,7 @@ export default function SanteScreen({ navigate }: any) {
                       <View style={styles.valueWithDelta}>
                         <Text style={[styles.medNumber, { color: theme.title }]}>
                           {weightStore.entries.filter(e => e.date <= (latestMeasure?.date ?? '')).sort((a,b)=>b.date.localeCompare(a.date))[0]?.weight ?? '—'}
-                          <Text style={{ fontSize: Fs.xs, marginLeft: 4, color: theme.selected }}>kg</Text>
+                          <Text style={{ fontSize: Fs.xs, marginLeft: Sp[1], color: theme.selected }}>kg</Text>
                         </Text>
                         {weightDelta !== null && (
                           <Text style={[styles.deltaText, { color: weightDelta < 0 ? theme.statusOk : weightDelta > 0 ? theme.statusWarn : theme.mute }]}>
@@ -236,7 +236,7 @@ export default function SanteScreen({ navigate }: any) {
                       <View>
                         <Text style={[styles.smallLabel, { color: theme.mute }]}>MASSE GRASSE</Text>
                         <Text style={[styles.medNumber, { color: theme.title }]}>
-                          {latestMeasure.body_fat_pct!.toFixed(1)}<Text style={{ fontSize: Fs.xs, marginLeft: 4, color: theme.selected }}>%</Text>
+                          {latestMeasure.body_fat_pct!.toFixed(1)}<Text style={{ fontSize: Fs.xs, marginLeft: Sp[1], color: theme.selected }}>%</Text>
                         </Text>
                       </View>
                     )}
@@ -257,7 +257,7 @@ export default function SanteScreen({ navigate }: any) {
       </Touch>
 
       {/* SOMMEIL */}
-      <Touch onPress={() => navigate('Sleep')} style={{ marginBottom: 16 }}>
+      <Touch onPress={() => navigate('Sleep')} style={{ marginBottom: Sp[4] }}>
         <Card variant="flat">
           <View style={styles.cardInner}>
             <View style={styles.cardHeader}>
@@ -287,7 +287,7 @@ export default function SanteScreen({ navigate }: any) {
       </Touch>
 
       {/* COACH */}
-      <Touch onPress={() => navigate('Coach')} style={{ marginBottom: 16 }}>
+      <Touch onPress={() => navigate('Coach')} style={{ marginBottom: Sp[4] }}>
         <Card variant="flat">
           <View style={styles.cardInner}>
             <View style={styles.cardHeader}>
@@ -319,18 +319,18 @@ export default function SanteScreen({ navigate }: any) {
 
 const styles = StyleSheet.create({
   cardInner: {
-    padding: 20,
+    padding: Sp[5],
   },
   cardHeader: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    marginBottom: 16,
+    marginBottom: Sp[4],
   },
   cardHeaderLeft: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 12,
+    gap: Sp[3],
   },
   iconWrapper: {
     width: 32,
@@ -346,16 +346,16 @@ const styles = StyleSheet.create({
     fontSize: Fs.sm,
     fontWeight: Fw.display,
     textTransform: 'uppercase',
-    letterSpacing: 1.8,
+    letterSpacing: Ls.sm_02,
   },
   statsRow: {
     flexDirection: 'row',
-    gap: 32,
+    gap: Sp[8],
     alignItems: 'flex-end',
   },
   nutritionRow: {
     flexDirection: 'row',
-    gap: 24,
+    gap: Sp[6],
     flexWrap: 'wrap',
   },
   smallLabel: {
@@ -363,25 +363,25 @@ const styles = StyleSheet.create({
     fontSize: Fs.xxs,
     fontWeight: Fw.display,
     textTransform: 'uppercase',
-    letterSpacing: 1.4,
-    marginBottom: 4,
+    letterSpacing: Ls.xxs_02,
+    marginBottom: Sp[1],
   },
   valueWithDelta: {
     flexDirection: 'row',
     alignItems: 'baseline',
-    gap: 8,
+    gap: Sp[2],
   },
   bigNumber: {
     fontFamily: FontMono,
-    fontSize: 30,
+    fontSize: Fs.t30,
     fontWeight: Fw.display,
-    letterSpacing: -0.6,
+    letterSpacing: Ls.tn0_6,
   },
   medNumber: {
     fontFamily: FontMono,
-    fontSize: 24,
+    fontSize: Fs.t24,
     fontWeight: Fw.display,
-    letterSpacing: -0.5,
+    letterSpacing: Ls.neg,
   },
   deltaText: {
     fontFamily: FontMono,
@@ -389,7 +389,7 @@ const styles = StyleSheet.create({
     fontWeight: Fw.display,
   },
   progressTrack: {
-    marginTop: 12,
+    marginTop: Sp[3],
     height: 2,
     backgroundColor: Clr.white5,
     overflow: 'hidden',
@@ -399,12 +399,12 @@ const styles = StyleSheet.create({
   },
   mensuRow: {
     flexDirection: 'row',
-    gap: 24,
+    gap: Sp[6],
     alignItems: 'center',
   },
   mensuDetails: {
     flexDirection: 'column',
-    gap: 12,
+    gap: Sp[3],
     flex: 1,
   },
   sleepCol: {
@@ -412,14 +412,14 @@ const styles = StyleSheet.create({
   },
   sleepSubtitle: {
     fontSize: Fs.sm,
-    marginTop: 4,
+    marginTop: Sp[1],
   },
   emptyLabel: {
     fontFamily: FontMono,
     fontSize: Fs.md,
     fontWeight: Fw.display,
     textTransform: 'uppercase',
-    letterSpacing: 1.4,
+    letterSpacing: Ls.xxs_02,
     opacity: 0.4,
   },
   coachSeverity: {
@@ -427,17 +427,17 @@ const styles = StyleSheet.create({
     fontSize: Fs.sm,
     fontWeight: Fw.display,
     textTransform: 'uppercase',
-    letterSpacing: 1.8,
-    marginBottom: 4,
+    letterSpacing: Ls.sm_02,
+    marginBottom: Sp[1],
   },
   coachTitle: {
-    fontSize: 14,
+    fontSize: Fs.body,
     fontWeight: Fw.value,
-    marginBottom: 2,
+    marginBottom: Sp[0.5],
   },
   coachAdvice: {
     fontSize: Fs.xs,
-    marginTop: 2,
+    marginTop: Sp[0.5],
     lineHeight: 16,
     opacity: 0.7,
   },

@@ -2,7 +2,7 @@ import React, { useEffect, useState, useMemo } from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import { useTheme } from '../../hooks/useTheme';
 import { FontMono } from '../../constants/typography';
-import { Fs, Fw, Ls } from '../../theme/tokens';
+import { Fs, Fw, Ls, Sp } from '../../theme/tokens';
 import { Card } from '../../components/ui/Card';
 import { WidgetInfo } from '../../components/ui/WidgetInfo';
 import { InstrumentCard } from '../../components/ui/InstrumentCard';
@@ -50,7 +50,7 @@ export function PerfStartupTab() {
   const hydrStatus = stats.avgHydrationMs === null ? 'mute' : stats.avgHydrationMs < 500 ? 'ok' : 'warn';
 
   return (
-    <View style={{ gap: 24 }}>
+    <View style={{ gap: Sp[6] }}>
       <WidgetInfo
         id="Wx2"
         title="DÉMARRAGE"
@@ -80,7 +80,7 @@ export function PerfStartupTab() {
         <>
           <Card variant="flat">
             <Text style={[s.sectionTitle, { color: theme.mute }]}>BOOT MS — ÉVOLUTION</Text>
-            <View style={{ height: 160, marginTop: 12 }}>
+            <View style={{ height: 160, marginTop: Sp[3] }}>
               <BarChart data={chartData} dataKey="boot_ms" color={theme.selected} yUnit="ms" xLabels={chartData.map(d => d.label)} />
             </View>
           </Card>
@@ -108,9 +108,9 @@ export function PerfStartupTab() {
 }
 
 const s = StyleSheet.create({
-  rangeRow: { flexDirection: 'row', gap: 12 },
-  rangeBtn: { flex: 1, paddingVertical: 8, alignItems: 'center', borderWidth: 1 },
+  rangeRow: { flexDirection: 'row', gap: Sp[3] },
+  rangeBtn: { flex: 1, paddingVertical: Sp[2], alignItems: 'center', borderWidth: 1 },
   rangeLbl: { fontFamily: FontMono, fontSize: Fs.md, fontWeight: Fw.display, letterSpacing: Ls.sm_02 },
   sectionTitle: { fontFamily: FontMono, fontSize: Fs.xs, fontWeight: Fw.display, textTransform: 'uppercase', letterSpacing: Ls.body_033 },
-  grid2: { flexDirection: 'row', gap: 12 },
+  grid2: { flexDirection: 'row', gap: Sp[3] },
 });

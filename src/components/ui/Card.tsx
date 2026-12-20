@@ -2,7 +2,7 @@ import React from 'react';
 import { View, StyleSheet } from 'react-native';
 import { Touch } from './Touch';
 import { useTheme } from '../../hooks/useTheme';
-import { Clr } from '../../theme/tokens';
+import { Clr, Sp } from '../../theme/tokens';
 
 interface CardProps {
   title?: string;
@@ -35,15 +35,15 @@ export function Card({
   const theme = useTheme();
 
   const borderColor = highlight
-    ? 'rgba(212,175,55,0.30)'
+    ? Clr.gold30
     : variant === 'outline'
     ? Clr.white10
     : theme.border;
 
   const bgColor = highlight
-    ? 'rgba(212,175,55,0.04)'
+    ? Clr.gold4
     : variant === 'flat'
-    ? 'rgba(0,0,0,0)'
+    ? Clr.black0
     : theme.surface;
 
   const inner = (
@@ -77,7 +77,7 @@ export function Card({
 
 const s = StyleSheet.create({
   card: {
-    padding: 20,
+    padding: Sp[5],
     borderWidth: 1,
     borderRadius: 0,
     overflow: 'hidden',

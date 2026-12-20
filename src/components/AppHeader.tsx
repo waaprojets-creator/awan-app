@@ -7,7 +7,7 @@ import { L } from '../constants/labels';
 import { Touch } from './ui/Touch';
 import { useTheme } from '../hooks/useTheme';
 import { FontSans } from '../constants/typography';
-import { Fw, Ls, Clr } from '../theme/tokens';
+import { Fw, Ls, Clr, Sp, Fs } from '../theme/tokens';
 
 interface AppHeaderProps {
   currentRoute: string;
@@ -39,7 +39,7 @@ export default function AppHeader({ currentRoute, onNavigate }: AppHeaderProps) 
       style={[
         s.header,
         {
-          paddingTop: insets.top + 8,
+          paddingTop: insets.top + Sp[2],
           backgroundColor: theme.bg,
           borderBottomColor: Clr.white5,
         },
@@ -82,23 +82,23 @@ const s = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingHorizontal: 24,
-    paddingBottom: 8,
+    paddingHorizontal: Sp[6],
+    paddingBottom: Sp[2],
     borderBottomWidth: 1,
   },
   side: { flex: 1 },
   sideRight: { alignItems: 'flex-end' },
-  center: { paddingHorizontal: 16, alignItems: 'center', justifyContent: 'center' },
+  center: { paddingHorizontal: Sp[4], alignItems: 'center', justifyContent: 'center' },
   label: {
     fontFamily: FontSans,
-    fontSize: 13,
+    fontSize: Fs.t13,
     fontWeight: Fw.display,
     letterSpacing: Ls.body_033,
     textTransform: 'uppercase',
   },
   labelArabic: {
     fontFamily: FontSans,
-    fontSize: 14,
+    fontSize: Fs.body,
     fontWeight: Fw.display,
     letterSpacing: Ls.body_033,
     textTransform: 'uppercase',

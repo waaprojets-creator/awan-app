@@ -8,7 +8,7 @@ import type { MeasurementLatest } from '../../data/schemas/anthropo/measurement'
 import type { WeightEntryLatest } from '../../data/schemas/body/weightEntry';
 import { Card } from '../../components/ui/Card';
 import { FontMono } from '../../constants/typography';
-import { Fs, Fw, Ls } from '../../theme/tokens';
+import { Fs, Fw, Ls, Sp, Clr } from '../../theme/tokens';
 
 interface CorrelationTabProps {
   sessions: WorkoutSessionLatest[];
@@ -46,14 +46,14 @@ export function CorrelationTab({ sessions, history, weightEntries, todayKcal }: 
     : theme.title;
 
   return (
-    <View style={{ gap: 24 }}>
+    <View style={{ gap: Sp[6] }}>
       <WidgetInfo id="Wx1" title="CORRÉLATIONS INTER-MODULES" content="Croisement Sport × Poids sur 30 jours — fréquence d'entraînement, delta pondéral total, KCAL du jour. Insights automatiques basés sur les seuils OMS (150 min/sem)." />
       <Text style={[s.headerLabel, { color: theme.mute }]}>
         CORRÉLATIONS INTER-MODULES · 30 JOURS
       </Text>
 
       <Card variant="flat">
-        <Text style={[s.sectionLabel, { color: theme.selected, marginBottom: 16 }]}>SPORT × POIDS</Text>
+        <Text style={[s.sectionLabel, { color: theme.selected, marginBottom: Sp[4] }]}>SPORT × POIDS</Text>
         <View style={s.barsContainer}>
           {last30.map((d, i) => (
             <View key={i} style={s.barColumn}>
@@ -61,7 +61,7 @@ export function CorrelationTab({ sessions, history, weightEntries, todayKcal }: 
                 <View style={{
                   width: '100%',
                   height: Math.max(4, Math.min(48, (d.weight / avgWeight) * 32)),
-                  backgroundColor: d.hasWorkout ? theme.selected : 'rgba(255,255,255,0.12)',
+                  backgroundColor: d.hasWorkout ? theme.selected : Clr.white12,
                 }} />
               ) : (
                 <View style={{ width: '100%', height: 4, backgroundColor: d.hasWorkout ? theme.selected : 'transparent' }} />
@@ -69,48 +69,48 @@ export function CorrelationTab({ sessions, history, weightEntries, todayKcal }: 
             </View>
           ))}
         </View>
-        <View style={[s.row, { gap: 16, marginTop: 12 }]}>
+        <View style={[s.row, { gap: Sp[4], marginTop: Sp[3] }]}>
           <View style={s.row}>
             <View style={[s.legendDot, { backgroundColor: theme.selected }]} />
-            <Text style={[s.labelXs, { color: theme.mute, marginLeft: 6 }]}>Séance</Text>
+            <Text style={[s.labelXs, { color: theme.mute, marginLeft: Sp[1.5] }]}>Séance</Text>
           </View>
           <View style={s.row}>
-            <View style={[s.legendDot, { backgroundColor: 'rgba(255,255,255,0.12)' }]} />
-            <Text style={[s.labelXs, { color: theme.mute, marginLeft: 6 }]}>Repos</Text>
+            <View style={[s.legendDot, { backgroundColor: Clr.white12 }]} />
+            <Text style={[s.labelXs, { color: theme.mute, marginLeft: Sp[1.5] }]}>Repos</Text>
           </View>
         </View>
       </Card>
 
       <View style={s.grid2}>
         <Card variant="flat" style={{ flex: 1 }}>
-          <Text style={[s.sectionLabel, { color: theme.mute, marginBottom: 8 }]}>FRÉQUENCE</Text>
+          <Text style={[s.sectionLabel, { color: theme.mute, marginBottom: Sp[2] }]}>FRÉQUENCE</Text>
           <Text style={[s.bigNum, { color: theme.selected }]}>{sessionsPerWeek.toFixed(1)}</Text>
-          <Text style={[s.labelXs, { color: theme.mute, marginTop: 4 }]}>séances/sem · 30j</Text>
+          <Text style={[s.labelXs, { color: theme.mute, marginTop: Sp[1] }]}>séances/sem · 30j</Text>
         </Card>
         <Card variant="flat" style={{ flex: 1 }}>
-          <Text style={[s.sectionLabel, { color: theme.mute, marginBottom: 8 }]}>POIDS · DELTA</Text>
+          <Text style={[s.sectionLabel, { color: theme.mute, marginBottom: Sp[2] }]}>POIDS · DELTA</Text>
           <Text style={[s.bigNum, { color: weightDeltaColor }]}>
             {weightDelta != null ? `${weightDelta > 0 ? '+' : ''}${weightDelta.toFixed(1)}` : '—'}
           </Text>
-          <Text style={[s.labelXs, { color: theme.mute, marginTop: 4 }]}>kg · total historique</Text>
+          <Text style={[s.labelXs, { color: theme.mute, marginTop: Sp[1] }]}>kg · total historique</Text>
         </Card>
         <Card variant="flat" style={{ flex: 1 }}>
-          <Text style={[s.sectionLabel, { color: theme.mute, marginBottom: 8 }]}>JOURS SPORT</Text>
+          <Text style={[s.sectionLabel, { color: theme.mute, marginBottom: Sp[2] }]}>JOURS SPORT</Text>
           <Text style={[s.bigNum, { color: theme.title }]}>
             {workoutDays}<Text style={{ fontSize: Fs.sm, opacity: 0.5 }}>/30</Text>
           </Text>
-          <Text style={[s.labelXs, { color: theme.mute, marginTop: 4 }]}>jours actifs</Text>
+          <Text style={[s.labelXs, { color: theme.mute, marginTop: Sp[1] }]}>jours actifs</Text>
         </Card>
         <Card variant="flat" style={{ flex: 1 }}>
-          <Text style={[s.sectionLabel, { color: theme.mute, marginBottom: 8 }]}>KCAL JOUR</Text>
+          <Text style={[s.sectionLabel, { color: theme.mute, marginBottom: Sp[2] }]}>KCAL JOUR</Text>
           <Text style={[s.bigNum, { color: theme.title }]}>{todayKcal || '—'}</Text>
-          <Text style={[s.labelXs, { color: theme.mute, marginTop: 4 }]}>aujourd'hui</Text>
+          <Text style={[s.labelXs, { color: theme.mute, marginTop: Sp[1] }]}>aujourd'hui</Text>
         </Card>
       </View>
 
       <Card variant="flat" style={{ borderColor: `${theme.selected}33`, backgroundColor: `${theme.selected}0D` }}>
-        <Text style={[s.sectionLabel, { color: theme.selected, marginBottom: 12 }]}>INSIGHTS</Text>
-        <View style={{ gap: 8 }}>
+        <Text style={[s.sectionLabel, { color: theme.selected, marginBottom: Sp[3] }]}>INSIGHTS</Text>
+        <View style={{ gap: Sp[2] }}>
           {sessionsPerWeek < 2 && (
             <Text style={[s.bodyText, { color: theme.text }]}>· Fréquence en dessous des recommandations OMS (150 min/sem)</Text>
           )}
@@ -137,13 +137,13 @@ export function CorrelationTab({ sessions, history, weightEntries, todayKcal }: 
 
 const s = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center' },
-  grid2: { flexDirection: 'row', flexWrap: 'wrap', gap: 12 },
-  barsContainer: { flexDirection: 'row', gap: 2, height: 64, alignItems: 'flex-end', marginBottom: 8 },
+  grid2: { flexDirection: 'row', flexWrap: 'wrap', gap: Sp[3] },
+  barsContainer: { flexDirection: 'row', gap: Sp[0.5], height: 64, alignItems: 'flex-end', marginBottom: Sp[2] },
   barColumn: { flex: 1, alignItems: 'center', justifyContent: 'flex-end' },
   legendDot: { width: 12, height: 12 },
   headerLabel: { fontFamily: FontMono, fontSize: Fs.xs, fontWeight: Fw.display, letterSpacing: Ls.body_033, textTransform: 'uppercase' },
   sectionLabel: { fontFamily: FontMono, fontSize: Fs.sm, fontWeight: Fw.display, letterSpacing: Ls.body_033, textTransform: 'uppercase' },
   labelXs: { fontFamily: FontMono, fontSize: Fs.xs, fontWeight: Fw.display, textTransform: 'uppercase', letterSpacing: Ls.sm_02 },
-  bigNum: { fontFamily: FontMono, fontSize: 30, fontWeight: Fw.display, letterSpacing: Ls.tight },
+  bigNum: { fontFamily: FontMono, fontSize: Fs.t30, fontWeight: Fw.display, letterSpacing: Ls.tight },
   bodyText: { fontFamily: FontMono, fontSize: Fs.md },
 });

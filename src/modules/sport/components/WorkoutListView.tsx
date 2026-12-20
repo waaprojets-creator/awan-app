@@ -8,7 +8,7 @@ import { Heading } from '@/components/ui/Heading';
 import { Touch } from '@/components/ui/Touch';
 import { useTheme } from '@/hooks/useTheme';
 import { FontMono } from '@/constants/typography';
-import { Fs, Fw, Ls, Clr } from '@/theme/tokens';
+import { Fs, Fw, Ls, Clr, Sp } from '@/theme/tokens';
 import { L } from '@/constants/labels';
 import { SYMBOLS } from '@/constants/symbols';
 import type { RoutineLatest, WorkoutSessionLatest } from '@/data/schemas/sport/routine';
@@ -47,7 +47,7 @@ export function WorkoutListView({
 
   return (
     <PageWrapper style={{ flex: 1, backgroundColor: 'transparent' }}>
-      <ScrollView contentContainerStyle={{ paddingBottom: 160 }} style={{ flex: 1 }} showsVerticalScrollIndicator={false}>
+      <ScrollView contentContainerStyle={{ paddingBottom: Sp[40] }} style={{ flex: 1 }} showsVerticalScrollIndicator={false}>
         <View style={s.headerPad}>
           <View style={s.headerRow}>
             <Touch
@@ -73,12 +73,12 @@ export function WorkoutListView({
                 const uniqueMuscles = [...new Set(r.exercises.map(e => e.primaryMuscle).filter(Boolean))];
 
                 return (
-                  <StaggerItem key={r.id} style={{ marginBottom: 16 }}>
+                  <StaggerItem key={r.id} style={{ marginBottom: Sp[4] }}>
                     <Card onPress={() => onStart(r)}>
                       <View style={s.cardHeader}>
-                        <View style={{ flex: 1, paddingRight: 12 }}>
+                        <View style={{ flex: 1, paddingRight: Sp[3] }}>
                           {isCoach && (
-                            <View style={[s.badge, { backgroundColor: 'rgba(212,175,55,0.15)', borderColor: 'rgba(212,175,55,0.30)' }]}>
+                            <View style={[s.badge, { backgroundColor: Clr.gold15, borderColor: Clr.gold30 }]}>
                               <Text style={[s.labelXs, { color: theme.selected }]}>{L.sport.coachBadge}</Text>
                             </View>
                           )}
@@ -87,10 +87,10 @@ export function WorkoutListView({
                         <View style={s.cardActions}>
                           {!isCoach && (
                             <Touch onPress={() => handleDelete(r)} style={s.deleteBtn}>
-                              <Trash2 size={15} color="rgba(255,255,255,0.20)" />
+                              <Trash2 size={15} color={Clr.white20} />
                             </Touch>
                           )}
-                          <View style={[s.playBtn, { backgroundColor: 'rgba(212,175,55,0.20)', borderColor: 'rgba(212,175,55,0.30)' }]}>
+                          <View style={[s.playBtn, { backgroundColor: Clr.gold20, borderColor: Clr.gold30 }]}>
                             <Play size={18} color={theme.selected} strokeWidth={3} />
                           </View>
                         </View>
@@ -98,7 +98,7 @@ export function WorkoutListView({
 
                       <View style={s.badges}>
                         {r.cycleLetter && (
-                          <View style={[s.tag, { backgroundColor: 'rgba(212,175,55,0.10)', borderColor: 'rgba(212,175,55,0.20)' }]}>
+                          <View style={[s.tag, { backgroundColor: Clr.gold10, borderColor: Clr.gold20 }]}>
                             <Text style={[s.labelSm, { color: theme.selected }]}>{L.sport.cycle} {r.cycleLetter}</Text>
                           </View>
                         )}
@@ -125,7 +125,7 @@ export function WorkoutListView({
                       {isCoach && (
                         <Touch
                           onPress={() => onAdopt(r)}
-                          style={[s.adoptBtn, { borderColor: 'rgba(212,175,55,0.40)', backgroundColor: 'rgba(212,175,55,0.08)' }]}
+                          style={[s.adoptBtn, { borderColor: Clr.gold40, backgroundColor: Clr.gold8 }]}
                         >
                           <Text style={[s.labelMd, { color: theme.selected }]}>{L.sport.adoptRoutine}</Text>
                         </Touch>
@@ -143,33 +143,33 @@ export function WorkoutListView({
         onPress={onGenerate}
         style={s.fab}
       >
-        <Zap size={16} color="#000" strokeWidth={3} />
-        <Text style={[s.labelLg, { color: '#000' }]}>{L.sport.generate}</Text>
+        <Zap size={16} color={Clr.black} strokeWidth={3} />
+        <Text style={[s.labelLg, { color: Clr.black }]}>{L.sport.generate}</Text>
       </Touch>
     </PageWrapper>
   );
 }
 
 const s = StyleSheet.create({
-  headerPad: { paddingHorizontal: 24, paddingTop: 16, paddingBottom: 8 },
-  headerRow: { flexDirection: 'row', alignItems: 'center', gap: 16, marginBottom: 16 },
+  headerPad: { paddingHorizontal: Sp[6], paddingTop: Sp[4], paddingBottom: Sp[2] },
+  headerRow: { flexDirection: 'row', alignItems: 'center', gap: Sp[4], marginBottom: Sp[4] },
   iconBtn: { width: 40, height: 40, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
-  listPad: { paddingHorizontal: 24, paddingBottom: 24 },
-  emptyCard: { paddingVertical: 80, alignItems: 'center' },
-  cardHeader: { flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'space-between', marginBottom: 12 },
-  cardActions: { flexDirection: 'row', gap: 8, alignItems: 'center' },
+  listPad: { paddingHorizontal: Sp[6], paddingBottom: Sp[6] },
+  emptyCard: { paddingVertical: Sp[20], alignItems: 'center' },
+  cardHeader: { flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'space-between', marginBottom: Sp[3] },
+  cardActions: { flexDirection: 'row', gap: Sp[2], alignItems: 'center' },
   deleteBtn: { width: 32, height: 32, alignItems: 'center', justifyContent: 'center' },
   playBtn: { width: 40, height: 40, alignItems: 'center', justifyContent: 'center', borderWidth: 1 },
-  badge: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 8, paddingVertical: 2, marginBottom: 4, borderWidth: 1 },
-  badges: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginBottom: 8 },
-  tag: { paddingHorizontal: 8, paddingVertical: 2, borderWidth: 1 },
-  muscleRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 4, marginTop: 8 },
-  adoptBtn: { marginTop: 16, height: 40, alignItems: 'center', justifyContent: 'center', borderWidth: 1 },
+  badge: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: Sp[2], paddingVertical: Sp[0.5], marginBottom: Sp[1], borderWidth: 1 },
+  badges: { flexDirection: 'row', flexWrap: 'wrap', gap: Sp[2], marginBottom: Sp[2] },
+  tag: { paddingHorizontal: Sp[2], paddingVertical: Sp[0.5], borderWidth: 1 },
+  muscleRow: { flexDirection: 'row', flexWrap: 'wrap', gap: Sp[1], marginTop: Sp[2] },
+  adoptBtn: { marginTop: Sp[4], height: 40, alignItems: 'center', justifyContent: 'center', borderWidth: 1 },
   fab: {
     position: 'absolute', bottom: 90, right: 24,
-    paddingHorizontal: 20, height: 48,
-    flexDirection: 'row', alignItems: 'center', gap: 8,
-    backgroundColor: 'rgba(212,175,55,1)',
+    paddingHorizontal: Sp[5], height: 48,
+    flexDirection: 'row', alignItems: 'center', gap: Sp[2],
+    backgroundColor: Clr.gold100,
   },
   label: { fontFamily: FontMono, fontSize: Fs.sm, fontWeight: Fw.value, textTransform: 'uppercase', letterSpacing: Ls.sm_02 },
   labelXs: { fontFamily: FontMono, fontSize: Fs.xs, fontWeight: Fw.value, textTransform: 'uppercase', letterSpacing: Ls.xs_02 },

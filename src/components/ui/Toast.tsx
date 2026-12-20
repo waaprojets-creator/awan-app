@@ -63,7 +63,7 @@ const s = StyleSheet.create({
     left: 0,
     right: 0,
     alignItems: 'center',
-    gap: 6,
+    gap: Sp[1.5],
     zIndex: 9999,
   },
   toast: {

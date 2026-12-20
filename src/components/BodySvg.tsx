@@ -1,3 +1,4 @@
+import { Fs, Ls, Fw, Clr } from '../theme/tokens';
 import React from 'react';
 import { View } from 'react-native';
 import Svg, { Ellipse, Path, G, Text as SvgTextEl } from 'react-native-svg';
@@ -98,7 +99,7 @@ function HeatmapSvg({
   highlightedMuscle?: MuscleId | undefined;
 }) {
   const theme = useTheme();
-  const DIM = 'rgba(255,255,255,0.18)';
+  const DIM = Clr.white18;
 
   return (
     <View style={{ width: '100%', aspectRatio: 350 / 530, maxHeight: 520 }}>
@@ -109,8 +110,8 @@ function HeatmapSvg({
         preserveAspectRatio="xMidYMid meet"
       >
         {/* Silhouette labels */}
-        <SvgText x={95} y={510} textAnchor="middle" fontSize={8} fontWeight="900" fontFamily={FontMono} fill={DIM} letterSpacing={2}>FACE</SvgText>
-        <SvgText x={255} y={510} textAnchor="middle" fontSize={8} fontWeight="900" fontFamily={FontMono} fill={DIM} letterSpacing={2}>DOS</SvgText>
+        <SvgText x={95} y={510} textAnchor="middle" fontSize={Fs.xs} fontWeight={Fw.display} fontFamily={FontMono} fill={DIM} letterSpacing={Ls.md_02}>FACE</SvgText>
+        <SvgText x={255} y={510} textAnchor="middle" fontSize={Fs.xs} fontWeight={Fw.display} fontFamily={FontMono} fill={DIM} letterSpacing={Ls.md_02}>DOS</SvgText>
 
         {/* Silhouette outline — front */}
         <SilhouetteOutlines />
@@ -145,7 +146,7 @@ function HeatmapSvg({
 // ─── Silhouette helper (shared between measure and heatmap) ───────────────────
 
 function SilhouetteOutlines() {
-  const DIM = 'rgba(255,255,255,0.18)';
+  const DIM = Clr.white18;
   const frontCx = 95;
   const backCx  = 255;
 

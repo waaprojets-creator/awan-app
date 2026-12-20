@@ -3,7 +3,7 @@ import { View, Text, StyleSheet } from 'react-native';
 import Animated, { FadeInLeft, FadeIn } from 'react-native-reanimated';
 import { FontSans, FontMono } from '../../constants/typography';
 import { useTheme } from '../../hooks/useTheme';
-import { Fs, Fw, Ls, Lh } from '../../theme/tokens';
+import { Fs, Fw, Ls, Lh, Sp } from '../../theme/tokens';
 
 interface HeadingProps {
   children: React.ReactNode;
@@ -15,9 +15,9 @@ interface HeadingProps {
 }
 
 const SIZES: Record<number, { fontSize: number; lineHeight: number; fontWeight: string }> = {
-  1: { fontSize: 24, lineHeight: 32, fontWeight: Fw.value },
-  2: { fontSize: 20, lineHeight: 28, fontWeight: Fw.value },
-  3: { fontSize: 18, lineHeight: 26, fontWeight: Fw.label },
+  1: { fontSize: Fs.t24, lineHeight: 32, fontWeight: Fw.value },
+  2: { fontSize: Fs.t20, lineHeight: 28, fontWeight: Fw.value },
+  3: { fontSize: Fs.t18, lineHeight: 26, fontWeight: Fw.label },
   4: { fontSize: Fs.sm, lineHeight: Lh.sm, fontWeight: Fw.value },
 };
 
@@ -66,7 +66,7 @@ export function Heading({
 
 const s = StyleSheet.create({
   wrapper: {
-    marginBottom: 16,
+    marginBottom: Sp[4],
     flexDirection: 'column',
   },
   subtitle: {
@@ -75,7 +75,7 @@ const s = StyleSheet.create({
     fontWeight: Fw.value,
     textTransform: 'uppercase',
     letterSpacing: Ls.md_03,
-    marginBottom: 4,
+    marginBottom: Sp[1],
   },
   heading: {
     position: 'relative',

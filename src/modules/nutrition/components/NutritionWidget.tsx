@@ -1,4 +1,5 @@
 // @ts-nocheck — legacy, rewritten per sprint
+import { Sp, Fs, Ls, Fw } from '../../../theme/tokens';
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import { useTheme } from '../../../hooks/useTheme';
@@ -55,16 +56,16 @@ const makeStyles = (theme: any) => StyleSheet.create({
     borderWidth: 1,
     borderColor: theme.text,
     borderRadius: 14,
-    padding: 16,
-    marginBottom: 12,
+    padding: Sp[4],
+    marginBottom: Sp[3],
   },
-  header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 12 },
-  title: { fontSize: 12, color: theme.title, letterSpacing: 2, fontWeight: '700' },
-  subtitle: { fontSize: 10, color: theme.text },
-  gaugeBg: { height: 6, backgroundColor: theme.surface, borderRadius: 3, marginBottom: 12, overflow: 'hidden' },
+  header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: Sp[3] },
+  title: { fontSize: Fs.t12, color: theme.title, letterSpacing: Ls.md_02, fontWeight: Fw.value },
+  subtitle: { fontSize: Fs.md, color: theme.text },
+  gaugeBg: { height: 6, backgroundColor: theme.surface, borderRadius: 3, marginBottom: Sp[3], overflow: 'hidden' },
   gaugeFill: { height: '100%', backgroundColor: theme.selected, borderRadius: 3 },
   macrosRow: { flexDirection: 'row', justifyContent: 'space-between' },
-  token: { flexDirection: 'row', alignItems: 'center', gap: 6 },
-  tokenLabel: { fontSize: 10, color: theme.text, letterSpacing: 1 },
-  tokenValue: { fontSize: 12, color: theme.title, fontWeight: '500' },
+  token: { flexDirection: 'row', alignItems: 'center', gap: Sp[1.5] },
+  tokenLabel: { fontSize: Fs.md, color: theme.text, letterSpacing: Ls.t1 },
+  tokenValue: { fontSize: Fs.t12, color: theme.title, fontWeight: Fw.medium },
 });
