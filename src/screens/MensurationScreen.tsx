@@ -1,6 +1,6 @@
-import React, { useState, useEffect, useMemo } from 'react';
-import { View, Text, ScrollView, TextInput as RNTextInput, Modal, Alert, StyleSheet } from 'react-native';
-import Svg, { Polyline, Circle } from 'react-native-svg';
+import { useState, useEffect, useMemo } from 'react';
+import { View, Text, ScrollView, Alert } from 'react-native';
+import Svg from 'react-native-svg';
 import { useTheme } from '../hooks/useTheme';
 import { useAppState } from '../context/AppStateContext';
 import { useDaily } from '../context/DailyContext';
@@ -14,7 +14,6 @@ import { useWeightStore } from '../hooks/useWeightStore';
 import { useMeasurementStore } from '../hooks/useMeasurementStore';
 import { useAnthropoProfileStore } from '../hooks/useAnthropoProfileStore';
 import { computeAge } from '../data/schemas/anthropo/userProfile';
-import type { AnthropoProfileLatest } from '../data/schemas/anthropo/userProfile';
 import { BodyMeasureSvg, BODY_MEASURES } from '../components/BodyMeasureSvg';
 import { BodySvg } from '../components/BodySvg';
 import type { MuscleId } from '../components/BodySvg';
@@ -27,206 +26,11 @@ import { ScreenHeader } from '../components/ui/ScreenHeader';
 import { Touch } from '../components/ui/Touch';
 import { FontMono } from '../constants/typography';
 import { Fs, Fw, Ls, Clr, Sp } from '../theme/tokens';
-
-const TextInput = RNTextInput as React.ComponentType<any>;
-
-function median([a, b, c]: [number, number, number]): number {
-  return [a, b, c].sort((x, y) => x - y)[1]!;
-}
-const SvgPolyline = Polyline as any;
-const SvgCircle = Circle as any;
-
-// 13-site personal protocol (Haute Densité — prise systématiquement à droite)
-const SKINFOLD_SITES = [
-  { key: 'pectoral',          label: 'Pectoral',          note: 'Diagonal aisselle–mamelon' },
-  { key: 'axillaire',         label: 'Axillaire',         note: 'Vertical ligne axillaire' },
-  { key: 'triceps',           label: 'Triceps',            note: 'Vertical mi-triceps' },
-  { key: 'subscapular',       label: 'Sous-scapulaire',   note: 'Diagonal sous omoplate' },
-  { key: 'abdominal',         label: 'Abdominal',         note: '2 cm droite du nombril' },
-  { key: 'suprailiac',        label: 'Supra-iliaque',     note: 'Diagonal crête iliaque' },
-  { key: 'thigh_anterior',    label: 'Cuisse ant.',        note: 'Vertical mi-face ant.' },
-  { key: 'biceps',            label: 'Biceps',             note: 'Vertical mi-biceps' },
-  { key: 'calf_medial',       label: 'Mollet médial',     note: 'Partie la plus large' },
-  { key: 'supraspinal',       label: 'Supra-épineux',     note: 'Au-dessus épine iliaque' },
-  { key: 'abdominal_lateral', label: 'Abdominal lat.',    note: 'Ligne axillaire, nombril' },
-  { key: 'thigh_lateral',     label: 'Cuisse lat.',        note: 'Face externe cuisse' },
-  { key: 'forearm',           label: 'Avant-bras',        note: 'Longitudinal, partie large' },
-] as const;
-
-// JP7 sites within the 13-site protocol
-const JP7_SITES = ['pectoral', 'axillaire', 'triceps', 'subscapular', 'abdominal', 'suprailiac', 'thigh_anterior'] as const;
-// DW4 sites within the 13-site protocol
-const DW4_SITES = ['biceps', 'triceps', 'subscapular', 'suprailiac'] as const;
-// All 13 sites
-const ALL13_SITES = SKINFOLD_SITES.map(s => s.key);
-
-// Bilateral circumference pairs
-const BILATERAL_MEASURES = [
-  { base: 'arm',     label: 'BRAS',      leftKey: 'arm_left',     rightKey: 'arm_right' },
-  { base: 'forearm', label: 'AVANT-BRAS', leftKey: 'forearm_left', rightKey: 'forearm_right' },
-  { base: 'thigh',   label: 'CUISSE',    leftKey: 'thigh_left',   rightKey: 'thigh_right' },
-  { base: 'calf',    label: 'MOLLET',    leftKey: 'calf_left',    rightKey: 'calf_right' },
-] as const;
-
-// ─── ProfileEditorModal ───────────────────────────────────────────────────────
-
-interface ProfileEditorModalProps {
-  visible: boolean;
-  existing: AnthropoProfileLatest | null;
-  onClose: () => void;
-  onSave: (entry: AnthropoProfileLatest) => void;
-}
-
-function ProfileEditorModal({ visible, existing, onClose, onSave }: ProfileEditorModalProps) {
-  const theme = useTheme();
-  const [sex, setSex] = useState<'male' | 'female'>(existing?.sex ?? 'male');
-  const [birthDate, setBirthDate] = useState(existing?.birthDate ?? '1990-01-01');
-  const [heightCm, setHeightCm] = useState(existing?.heightCm ? String(existing.heightCm) : '');
-  const [boneStructure, setBoneStructure] = useState<'small' | 'medium' | 'large' | undefined>(existing?.boneStructure);
-  const [armLeft, setArmLeft] = useState(existing?.armLengthCm?.left ? String(existing.armLengthCm.left) : '');
-  const [armRight, setArmRight] = useState(existing?.armLengthCm?.right ? String(existing.armLengthCm.right) : '');
-  const [legLeft, setLegLeft] = useState(existing?.legLengthCm?.left ? String(existing.legLengthCm.left) : '');
-  const [legRight, setLegRight] = useState(existing?.legLengthCm?.right ? String(existing.legLengthCm.right) : '');
-
-  useEffect(() => {
-    if (visible) {
-      setSex(existing?.sex ?? 'male');
-      setBirthDate(existing?.birthDate ?? '1990-01-01');
-      setHeightCm(existing?.heightCm ? String(existing.heightCm) : '');
-      setBoneStructure(existing?.boneStructure);
-      setArmLeft(existing?.armLengthCm?.left ? String(existing.armLengthCm.left) : '');
-      setArmRight(existing?.armLengthCm?.right ? String(existing.armLengthCm.right) : '');
-      setLegLeft(existing?.legLengthCm?.left ? String(existing.legLengthCm.left) : '');
-      setLegRight(existing?.legLengthCm?.right ? String(existing.legLengthCm.right) : '');
-    }
-  }, [visible, existing]);
-
-  const handleSave = () => {
-    const h = parseFloat(heightCm.replace(',', '.'));
-    if (!birthDate || !/^\d{4}-\d{2}-\d{2}$/.test(birthDate) || isNaN(h) || h <= 0) {
-      Alert.alert('Erreur', 'Date de naissance (AAAA-MM-JJ) et taille requises');
-      return;
-    }
-    const today = ds();
-    const aL = parseFloat(armLeft.replace(',', '.'));
-    const aR = parseFloat(armRight.replace(',', '.'));
-    const lL = parseFloat(legLeft.replace(',', '.'));
-    const lR = parseFloat(legRight.replace(',', '.'));
-    const entry: AnthropoProfileLatest = {
-      v: 1 as const,
-      date: existing?.date ?? today,
-      timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
-      sex,
-      birthDate,
-      heightCm: h,
-      savedAt: Date.now(),
-      ...(boneStructure ? { boneStructure } : {}),
-      ...((!isNaN(aL) && aL > 0) || (!isNaN(aR) && aR > 0) ? {
-        armLengthCm: {
-          ...(!isNaN(aL) && aL > 0 ? { left: aL } : {}),
-          ...(!isNaN(aR) && aR > 0 ? { right: aR } : {}),
-        },
-      } : {}),
-      ...((!isNaN(lL) && lL > 0) || (!isNaN(lR) && lR > 0) ? {
-        legLengthCm: {
-          ...(!isNaN(lL) && lL > 0 ? { left: lL } : {}),
-          ...(!isNaN(lR) && lR > 0 ? { right: lR } : {}),
-        },
-      } : {}),
-    };
-    onSave(entry);
-  };
-
-  return (
-    <Modal visible={visible} transparent animationType="slide">
-      <View style={{ flex: 1, justifyContent: 'flex-end', backgroundColor: Clr.black60 }}>
-        <View style={{ backgroundColor: theme.surface, maxHeight: '88%' }}>
-          <View style={{ height: 4, width: 40, backgroundColor: Clr.white10, borderRadius: 2, alignSelf: 'center', marginTop: Sp[3], marginBottom: Sp[4] }} />
-          <View style={{ paddingHorizontal: Sp[6], paddingBottom: Sp[4], borderBottomWidth: 1, borderBottomColor: Clr.white5 }}>
-            <Text style={{ fontSize: Fs.xs, color: theme.selected, letterSpacing: Ls.t1_5, marginBottom: Sp[1] }}>ANTHROPOMÉTRIE</Text>
-            <Text style={{ fontSize: Fs.t20, fontWeight: Fw.value, color: theme.title, textTransform: 'uppercase', letterSpacing: Ls.tn0_4 }}>PROFIL PHYSIQUE</Text>
-          </View>
-          <ScrollView contentContainerStyle={{ padding: Sp[6], paddingBottom: Sp[8], gap: Sp[5] }}>
-            {/* Sexe */}
-            <View>
-              <Text style={{ fontSize: Fs.xs, color: theme.mute, letterSpacing: Ls.t1_5, marginBottom: Sp[2] }}>SEXE</Text>
-              <View style={{ flexDirection: 'row', gap: Sp[2] }}>
-                {([{ k: 'male', l: 'HOMME' }, { k: 'female', l: 'FEMME' }] as Array<{ k: 'male' | 'female'; l: string }>).map(opt => {
-                  const active = sex === opt.k;
-                  return (
-                    <Touch key={opt.k} onPress={() => setSex(opt.k)} style={{ flex: 1, height: 44, borderWidth: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: active ? Clr.gold12 : Clr.white5, borderColor: active ? `${theme.selected}66` : Clr.white5 }}>
-                      <Text style={{ fontSize: Fs.sm, fontWeight: Fw.value, color: active ? theme.selected : theme.mute }}>{opt.l}</Text>
-                    </Touch>
-                  );
-                })}
-              </View>
-            </View>
-            {/* Date de naissance */}
-            <View>
-              <Text style={{ fontSize: Fs.xs, color: theme.mute, letterSpacing: Ls.t1_5, marginBottom: Sp[2] }}>DATE DE NAISSANCE (AAAA-MM-JJ)</Text>
-              <TextInput style={{ height: 48, paddingHorizontal: Sp[4], backgroundColor: theme.bg, color: theme.title, fontSize: Fs.md, borderWidth: 1, borderColor: Clr.white10 }} value={birthDate} onChangeText={setBirthDate} placeholder="1990-01-01" placeholderTextColor={Clr.grey50} keyboardType="numeric" />
-            </View>
-            {/* Taille */}
-            <View>
-              <Text style={{ fontSize: Fs.xs, color: theme.mute, letterSpacing: Ls.t1_5, marginBottom: Sp[2] }}>TAILLE (CM)</Text>
-              <TextInput style={{ height: 48, paddingHorizontal: Sp[4], backgroundColor: theme.bg, color: theme.title, fontSize: Fs.md, borderWidth: 1, borderColor: Clr.white10 }} value={heightCm} onChangeText={setHeightCm} placeholder="175" placeholderTextColor={Clr.grey50} keyboardType="decimal-pad" />
-            </View>
-            {/* Ossature */}
-            <View>
-              <Text style={{ fontSize: Fs.xs, color: theme.mute, letterSpacing: Ls.t1_5, marginBottom: Sp[2] }}>OSSATURE</Text>
-              <View style={{ flexDirection: 'row', gap: Sp[2] }}>
-                {([{ k: 'small', l: 'FINE' }, { k: 'medium', l: 'MOYENNE' }, { k: 'large', l: 'LARGE' }] as Array<{ k: 'small' | 'medium' | 'large'; l: string }>).map(opt => {
-                  const active = boneStructure === opt.k;
-                  return (
-                    <Touch key={opt.k} onPress={() => setBoneStructure(active ? undefined : opt.k)} style={{ flex: 1, height: 40, borderWidth: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: active ? Clr.gold12 : Clr.white5, borderColor: active ? `${theme.selected}66` : Clr.white5 }}>
-                      <Text style={{ fontSize: Fs.xs, fontWeight: Fw.value, color: active ? theme.selected : theme.mute }}>{opt.l}</Text>
-                    </Touch>
-                  );
-                })}
-              </View>
-            </View>
-            {/* Longueur bras */}
-            <View>
-              <Text style={{ fontSize: Fs.xs, color: theme.mute, letterSpacing: Ls.t1_5, marginBottom: Sp[2] }}>LONGUEUR BRAS (CM)</Text>
-              <View style={{ flexDirection: 'row', gap: Sp[3] }}>
-                <View style={{ flex: 1 }}>
-                  <Text style={{ fontSize: Fs.xs, color: theme.mute, marginBottom: Sp[1.5] }}>GAUCHE</Text>
-                  <TextInput style={{ height: 44, paddingHorizontal: Sp[3], backgroundColor: theme.bg, color: theme.title, fontSize: Fs.md, borderWidth: 1, borderColor: Clr.white10 }} value={armLeft} onChangeText={setArmLeft} placeholder="--" placeholderTextColor={Clr.grey40} keyboardType="decimal-pad" />
-                </View>
-                <View style={{ flex: 1 }}>
-                  <Text style={{ fontSize: Fs.xs, color: theme.mute, marginBottom: Sp[1.5] }}>DROITE</Text>
-                  <TextInput style={{ height: 44, paddingHorizontal: Sp[3], backgroundColor: theme.bg, color: theme.title, fontSize: Fs.md, borderWidth: 1, borderColor: Clr.white10 }} value={armRight} onChangeText={setArmRight} placeholder="--" placeholderTextColor={Clr.grey40} keyboardType="decimal-pad" />
-                </View>
-              </View>
-            </View>
-            {/* Longueur jambe */}
-            <View>
-              <Text style={{ fontSize: Fs.xs, color: theme.mute, letterSpacing: Ls.t1_5, marginBottom: Sp[2] }}>LONGUEUR JAMBE (CM)</Text>
-              <View style={{ flexDirection: 'row', gap: Sp[3] }}>
-                <View style={{ flex: 1 }}>
-                  <Text style={{ fontSize: Fs.xs, color: theme.mute, marginBottom: Sp[1.5] }}>GAUCHE</Text>
-                  <TextInput style={{ height: 44, paddingHorizontal: Sp[3], backgroundColor: theme.bg, color: theme.title, fontSize: Fs.md, borderWidth: 1, borderColor: Clr.white10 }} value={legLeft} onChangeText={setLegLeft} placeholder="--" placeholderTextColor={Clr.grey40} keyboardType="decimal-pad" />
-                </View>
-                <View style={{ flex: 1 }}>
-                  <Text style={{ fontSize: Fs.xs, color: theme.mute, marginBottom: Sp[1.5] }}>DROITE</Text>
-                  <TextInput style={{ height: 44, paddingHorizontal: Sp[3], backgroundColor: theme.bg, color: theme.title, fontSize: Fs.md, borderWidth: 1, borderColor: Clr.white10 }} value={legRight} onChangeText={setLegRight} placeholder="--" placeholderTextColor={Clr.grey40} keyboardType="decimal-pad" />
-                </View>
-              </View>
-            </View>
-          </ScrollView>
-          <View style={{ paddingHorizontal: Sp[6], paddingVertical: Sp[4], borderTopWidth: 1, borderTopColor: Clr.white5, flexDirection: 'row', gap: Sp[3] }}>
-            <Touch onPress={onClose} style={{ flex: 1, height: 48, backgroundColor: Clr.white5, borderWidth: 1, borderColor: Clr.white10, alignItems: 'center', justifyContent: 'center' }}>
-              <Text style={{ fontSize: Fs.sm, fontWeight: Fw.value, color: theme.mute }}>ANNULER</Text>
-            </Touch>
-            <Touch onPress={handleSave} style={{ flex: 1, height: 48, backgroundColor: theme.selected, alignItems: 'center', justifyContent: 'center' }}>
-              <Text style={{ fontSize: Fs.sm, fontWeight: Fw.value, color: Clr.black }}>ENREGISTRER</Text>
-            </Touch>
-          </View>
-        </View>
-      </View>
-    </Modal>
-  );
-}
+import { TextInput } from './mensuration/inputs';
+import { median, SvgPolyline, SvgCircle } from './mensuration/helpers';
+import { SKINFOLD_SITES, JP7_SITES, DW4_SITES, ALL13_SITES, BILATERAL_MEASURES } from './mensuration/constants';
+import { ProfileEditorModal } from './mensuration/ProfileEditorModal';
+import { s } from './mensuration/styles';
 
 export default function MensurationScreen() {
   const theme = useTheme();
@@ -1206,33 +1010,3 @@ export default function MensurationScreen() {
   );
 }
 
-const s = StyleSheet.create({
-  row: { flexDirection: 'row', alignItems: 'center' },
-  rowBetween: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  baselineRow: { flexDirection: 'row', alignItems: 'baseline', gap: Sp[1] },
-  profileAlert: { flexDirection: 'row', alignItems: 'center', gap: Sp[3], marginTop: Sp[3], paddingHorizontal: Sp[4], paddingVertical: Sp[3], borderWidth: 1 },
-  statsRow: { flexDirection: 'row', justifyContent: 'space-between', padding: Sp[5], borderWidth: 1, borderColor: Clr.white5, marginHorizontal: Sp[6], marginBottom: Sp[6] },
-  statCol: { flex: 1, alignItems: 'center' },
-  statLabel: { fontFamily: FontMono, fontSize: Fs.sm, fontWeight: Fw.display, letterSpacing: Ls.sm_02, textTransform: 'uppercase', marginBottom: Sp[2] },
-  bigInput: { fontSize: Fs.t30, fontWeight: Fw.display, fontFamily: FontMono },
-  bigValue: { fontSize: Fs.t30, fontWeight: Fw.display, fontFamily: FontMono },
-  mediumInput: { fontSize: Fs.t24, fontWeight: Fw.display, fontFamily: FontMono },
-  mediumValue: { fontSize: Fs.t24, fontWeight: Fw.display, fontFamily: FontMono },
-  unit: { fontFamily: FontMono, fontSize: Fs.md, fontWeight: Fw.value },
-  xxsLabel: { fontFamily: FontMono, fontSize: Fs.xxs, fontWeight: Fw.display, letterSpacing: Ls.xxs_02, textTransform: 'uppercase' },
-  xsLabel: { fontFamily: FontMono, fontSize: Fs.xs, fontWeight: Fw.display, letterSpacing: Ls.xs_02, textTransform: 'uppercase' },
-  smLabel: { fontFamily: FontMono, fontSize: Fs.sm, fontWeight: Fw.display, letterSpacing: Ls.sm_02, textTransform: 'uppercase' },
-  mdLabel: { fontFamily: FontMono, fontSize: Fs.md, fontWeight: Fw.display, letterSpacing: Ls.md_02, textTransform: 'uppercase' },
-  monoSm: { fontFamily: FontMono, fontSize: Fs.sm, fontWeight: Fw.value },
-  monoBold: { fontFamily: FontMono, fontSize: Fs.body, fontWeight: Fw.display },
-  matrixVal: { fontFamily: FontMono, fontSize: Fs.base, fontWeight: Fw.display, flex: 1, textAlign: 'center' },
-  badge: { fontFamily: FontMono, fontSize: Fs.sm, fontWeight: Fw.display, paddingHorizontal: Sp[1], paddingVertical: Sp[0.5] },
-  cardFlat: { backgroundColor: Clr.white3, borderWidth: 1, borderColor: Clr.white5 },
-  cardWhite5: { backgroundColor: Clr.white5, borderWidth: 1, borderColor: Clr.white5 },
-  filterBox: { flexDirection: 'row', gap: Sp[1], padding: Sp[1], borderWidth: 1 },
-  filterBtn: { paddingHorizontal: Sp[3], paddingVertical: Sp[1.5] },
-  grid2: { flexDirection: 'row', flexWrap: 'wrap', gap: Sp[3] },
-  grid2Item: { width: '47%' },
-  grid3: { flexDirection: 'row', flexWrap: 'wrap', gap: Sp[2] },
-  grid3Item: { width: '31%' },
-});
