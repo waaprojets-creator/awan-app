@@ -247,9 +247,9 @@ Passer du score grossier (durée seule) à la qualité glymphatique réelle.
 
 ### Critères de sortie
 
-- [ ] Migration V1→V2 sans perte de données
-- [ ] Score de récupération affiché dans le résumé journalier
-- [ ] Corrélation sommeil/performance visible dans l'écran Analyse
+- [x] Migration V1→V2 sans perte de données — réalisée en V2→V3 (une V2 existait déjà) ; V1 et V2 relues sans perte (`sleep-deep.test.ts`), nuit de démo migrée sur émulateur le 20.12.2026
+- [x] Score de récupération affiché dans le résumé journalier — ligne « Objectifs jour » du tableau de bord (repli sur la durée pour une nuit sans score, vu sur émulateur ; score lui-même couvert par les tests)
+- [x] Corrélation sommeil/performance visible dans l'écran Analyse — Analyse > Corrélations, « Sommeil → lendemain » (tonnage, C_et) ; non vue sur émulateur
 
 ---
 
@@ -400,7 +400,7 @@ expo-sqlite WAL (< 0.5ms)
 | J2 | 4 sem | Temporelle | ✅ critères atteints (émulateur) | Bilans hebdo persistés (`time.week`), C_et = cochées/planifiées, part hors friction, coches d'occurrences RRULE, anneau 4 catégories, 4 semaines glissantes, alertes friction/C_et (Budget + Coach), `week.summarized` | Seed de démo sans tâches datées (bilan 0/0) ; T_somatique = sommeil + tâches somatiques (pas de durée réelle de séance/prière) | Après J1 |
 | J3 | 5 sem | Planning complet | ⚠️ 3/4 critères (émulateur) | Timeline unifiée (tâches, repas, eau, prières faites et à venir, sport), blocs sanctuarisés verrouillés, swipe fait/reporter avec vibration, rappels de tâches avec actions sans ouverture, réaction planning → Coach | Action de notification non testée sur appareil ; app tuée = action appliquée au lancement suivant (limite expo-notifications) ; report refusé pour une occurrence récurrente | Après J2 |
 | J4 | 5 sem | Coach systémique | ✅ critères atteints (émulateur) | Moteur : conditions combinées (`all`), `requireData`, sources dérivées (`system.week`, `islam.prayer.missed`) ; 5 règles système sourcées ; diagnostic synthétique en tête du Coach (cause + propositions) | Adhérence nutrition non mesurée (remplacée par le sommeil) ; intégration VHN reportée à J6 ; perf sport = tonnage (charge réalisée, pas force) | Après J2 + J3 |
-| J5 | 2 sem | Sommeil profond | ❌ ≈ 5 % | `SleepEntryV2` : durée, qualité 1-5, coucher, lever, `sleepScore` | Latence, réveils, profondeur, score de récupération sommeil, corrélation J+1, formulaire étendu | Après J0 |
+| J5 | 2 sem | Sommeil profond | ✅ critères atteints (partiellement vus sur émulateur) | SleepEntry V3 (latence, réveils, profondeur, recoveryScore sourcé NSF 2017), saisie étendue, récupération dans le résumé du jour, corrélation nuit → lendemain (tonnage, C_et) | Corrélation non vue à l'écran ; le Coach ne lit pas encore recoveryScore ; seuils NSF repris du communiqué (texte intégral non relu) | Après J0 |
 | J6 | 3 sem | Économétrique | ❌ 0 % | Rien | VHN, runway, coût de délégation, badge « À déléguer », écran dédié | Après J2 |
 | J7 | 3 sem | Cognitive | ❌ 0 % | Rien | Type Deep Work verrouillé, ratio réel / nominal, N-Back optionnel | Après J3 |
 | J8 | 4 sem | Conative + Photos | ❌ ≈ 2 % | Événement `photo.captured` déclaré seulement | C_et par domaine, latence à l'effort, questionnaire ego depletion, `expo-camera`, stockage chiffré, timeline photos | Après J2 |

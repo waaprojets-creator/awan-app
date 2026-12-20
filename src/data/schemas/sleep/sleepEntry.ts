@@ -26,15 +26,31 @@ export const SleepEntryV2Schema = SleepEntryV1Schema.extend({
 });
 
 export type SleepEntryV2 = z.infer<typeof SleepEntryV2Schema>;
-export type SleepEntryLatest = SleepEntryV2;
+
+// ─── V3 (J5) : sommeil profond ───────────────────────────────────────────────
+// Latence, réveils et profondeur auto-estimée ; recoveryScore calculé par
+// computeRecoveryScore (src/modules/sleep/recovery.ts, formule sourcée).
+// null = non saisi (nuits antérieures à V3 : aucune donnée inventée).
+
+export const SleepEntryV3Schema = SleepEntryV2Schema.extend({
+  v: z.literal(3),
+  latencyMin: z.number().int().min(0).max(240).nullable(),
+  wakeCount: z.number().int().min(0).max(20).nullable(),
+  depthScore: z.number().int().min(0).max(10).nullable(),
+  recoveryScore: z.number().int().min(0).max(100).nullable(),
+});
+
+export type SleepEntryV3 = z.infer<typeof SleepEntryV3Schema>;
+export type SleepEntryLatest = SleepEntryV3;
 
 export const SleepEntrySchema = z.discriminatedUnion('v', [
   SleepEntryV1Schema,
   SleepEntryV2Schema,
+  SleepEntryV3Schema,
 ]);
 export type SleepEntry = z.infer<typeof SleepEntrySchema>;
 
-export const SLEEP_ENTRY_LATEST_VERSION = 2;
+export const SLEEP_ENTRY_LATEST_VERSION = 3;
 
 export function computeSleepScore(quality: number, durationH: number): number {
   const qualityScore = (quality / 5) * 50;
@@ -47,6 +63,14 @@ const sleepMigrations = {
     ...data,
     v: 2,
     sleepScore: computeSleepScore(data.quality, data.durationH),
+  }),
+  2: (data: SleepEntryV2): SleepEntryV3 => ({
+    ...data,
+    v: 3,
+    latencyMin: null,
+    wakeCount: null,
+    depthScore: null,
+    recoveryScore: null,
   }),
 };
 

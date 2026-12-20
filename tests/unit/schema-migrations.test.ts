@@ -205,7 +205,7 @@ describe('SleepEntry V1 → V2 migration', () => {
 
   it('sleepScore calculé depuis quality + durationH', () => {
     const migrated = migrateSleepEntry(makeV1(5, 8));
-    expect(migrated.v).toBe(2);
+    expect(migrated.v).toBe(3); // V1 → V2 → V3 (J5)
     expect(migrated.sleepScore).toBeDefined();
     expect(migrated.sleepScore!).toBeGreaterThan(0);
   });

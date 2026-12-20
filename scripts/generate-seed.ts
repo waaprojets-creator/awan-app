@@ -18,6 +18,7 @@ import { migrateMealEntry } from '../src/data/schemas/nutrition/mealEntry';
 import { migratePrayerLog, PRAYER_NAMES, type PrayerName } from '../src/data/schemas/islam/prayerLog';
 import { migrateJournalEntry } from '../src/data/schemas/journal/journalEntry';
 import { migrateSleepEntry } from '../src/data/schemas/sleep/sleepEntry';
+import { computeRecoveryScore } from '../src/modules/sleep/recovery';
 import { migrateWaterIntake } from '../src/data/schemas/nutrition/waterIntake';
 import { migrateScheduleTask } from '../src/data/schemas/planning/scheduleTask';
 import { migrateDaySchedule } from '../src/data/schemas/planning/daySchedule';
@@ -527,15 +528,24 @@ for (const date of pastDays) {
   const pad = (n: number) => String(n).padStart(2, '0');
   const dH = r(durationH);
   const sleepScore = Math.round((quality / 5 * 50) + (Math.max(0, Math.min(dH, 9) - 6) / 3 * 50));
+  // Sommeil profond (J5) : dérivé de la qualité, sans tirage aléatoire
+  // supplémentaire (la suite du générateur garde la même séquence).
+  const latencyMin = 45 - quality * 7;   // 3 → 24, 4 → 17, 5 → 10 min
+  const wakeCount = 5 - quality;         // 3 → 2, 4 → 1, 5 → 0
+  const depthScore = quality * 2;        // 3 → 6, 4 → 8, 5 → 10
   // id = dateId "{date}.{ms}" — la clé sleep.entry.{id} encode la date (lecture par préfixe)
   out.sleepEntries.push({
-    v: 2 as const, id: `${date}.${tsAtLocal(date, '07:30')}`, date,
+    v: 3 as const, id: `${date}.${tsAtLocal(date, '07:30')}`, date,
     timestamp: tsAtLocal(date, '07:30'),
     durationH: dH,
     quality,
     bedtime: `${pad(bedH)}:${pad(bedM)}`,
     wakeTime: `${pad(wakeH)}:${pad(wakeM)}`,
     sleepScore,
+    latencyMin,
+    wakeCount,
+    depthScore,
+    recoveryScore: computeRecoveryScore({ durationH: dH, latencyMin, wakeCount, depthScore }),
   });
 }
 
