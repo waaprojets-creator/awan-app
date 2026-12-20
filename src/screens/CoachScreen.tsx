@@ -1,10 +1,13 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { View, Text, ScrollView, StyleSheet } from 'react-native';
 import { useTheme, type AwanTheme } from '../hooks/useTheme';
 import { AlertOctagon, AlertTriangle, CalendarClock, CheckCircle2, Info, Zap, type LucideIcon } from 'lucide-react-native';
 import { ScreenHeader } from '../components/ui/ScreenHeader';
 import { Touch } from '../components/ui/Touch';
 import { useCoach } from '../hooks/useCoach';
+import { WeeklyTimeService } from '../services/weeklyTimeService';
+import type { WeekTimeSummaryLatest } from '../data/schemas/time/weekTime';
+import { eventBus } from '../data/events/bus';
 import { ds } from '../utils/storage';
 import { getAdviceText } from '../constants/coachAdvice';
 import type { AssessmentLatest, Advice, RuleResult } from '../data/schemas/coach/assessment';
@@ -114,6 +117,20 @@ export default function CoachScreen(_props: NavProps): React.ReactElement {
   const today = ds(new Date());
   const { assessments, loading, error, runAll } = useCoach(today, { runDirty: true });
   const [activeTab, setActiveTab] = useState<TabKey>('sport');
+  const [week, setWeek] = useState<WeekTimeSummaryLatest | null>(null);
+
+  // Alerte système (J2) : bilan temporel persisté de la semaine courante.
+  useEffect(() => {
+    let active = true;
+    const load = () => {
+      WeeklyTimeService.getWeek(today)
+        .then((w) => { if (active) setWeek(w); })
+        .catch((err) => console.error('[CoachScreen] week summary failed:', err));
+    };
+    load();
+    const offs = [eventBus.on('week.summarized', load), eventBus.on('week.invalidated', load)];
+    return () => { active = false; for (const off of offs) off(); };
+  }, [today]);
 
   const filtered: AssessmentLatest[] = useMemo(
     () => assessments.filter((a) => a.domain === activeTab),
@@ -140,6 +157,23 @@ export default function CoachScreen(_props: NavProps): React.ReactElement {
         <View style={[s.errorBanner, { borderColor: `${Clr.alert}33`, backgroundColor: `${Clr.alert}0D`, marginBottom: Sp[6] }]}>
           <AlertOctagon size={14} color={Clr.alert} />
           <Text style={[s.mono, { color: Clr.alert, flex: 1 }]} numberOfLines={2}>{error}</Text>
+        </View>
+      )}
+
+      {week?.alertFriction && (
+        <View style={[s.errorBanner, { borderColor: `${theme.danger}33`, backgroundColor: `${theme.danger}0D`, marginBottom: Sp[4] }]}>
+          <AlertOctagon size={14} color={theme.danger} />
+          <Text style={[s.mono, { color: theme.danger, flex: 1 }]}>
+            SYSTÈME · FRICTION {week.T_friction.toFixed(1)}H CETTE SEMAINE · CIBLE &lt; 15H
+          </Text>
+        </View>
+      )}
+      {week?.alertCet && week.Cet !== null && (
+        <View style={[s.errorBanner, { borderColor: `${theme.statusWarn}33`, backgroundColor: `${theme.statusWarn}0D`, marginBottom: Sp[4] }]}>
+          <AlertTriangle size={14} color={theme.statusWarn} />
+          <Text style={[s.mono, { color: theme.statusWarn, flex: 1 }]}>
+            SYSTÈME · C_ET {Math.round(week.Cet * 100)}% · {week.completed}/{week.planned} INTENTIONS TENUES · ALERTE &lt; 70%
+          </Text>
         </View>
       )}
 

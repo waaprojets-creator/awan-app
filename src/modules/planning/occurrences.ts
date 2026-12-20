@@ -29,3 +29,19 @@ export function tasksForDate(tasks: ScheduleTaskLatest[], date: string): Schedul
   }
   return out;
 }
+
+/**
+ * Occurrences planifiées le jour `date`, faites ou non (annulées exclues) :
+ * base du compteur « planifiées » de C_et (J2).
+ */
+export function plannedOn(tasks: ScheduleTaskLatest[], date: string): ScheduleTaskLatest[] {
+  return tasks.filter(t => t.status !== 'cancelled' && isTaskOnDate(t, date));
+}
+
+/**
+ * Occurrence cochée ? Ponctuelle : `status === 'done'`. Récurrente : présente
+ * dans les coches du jour (`planning.done.{date}`), le statut restant celui de la série.
+ */
+export function isOccurrenceDone(task: ScheduleTaskLatest, doneIds: ReadonlySet<string> | undefined): boolean {
+  return task.rrule ? doneIds?.has(task.id) === true : task.status === 'done';
+}

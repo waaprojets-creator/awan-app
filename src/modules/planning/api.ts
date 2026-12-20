@@ -36,13 +36,8 @@ export class Planner {
 
   /** Toutes les tâches (tous statuts) — inventaire du gestionnaire de tâches. */
   async getAllTasks(): Promise<ScheduleTaskLatest[]> {
-    const keys = await this.storage.list(TASKS_PREFIX);
-    const tasks: ScheduleTaskLatest[] = [];
-    for (const k of keys) {
-      const t = await this.storage.get(k, migrateScheduleTask);
-      if (t) tasks.push(t);
-    }
-    return tasks;
+    // Une requête groupée au lieu d'un get() par tâche (aller-retour SQLite chacun).
+    return this.storage.getAll(`${TASKS_PREFIX}.`, migrateScheduleTask);
   }
 
   async getTasksByDate(date: string): Promise<ScheduleTaskLatest[]> {

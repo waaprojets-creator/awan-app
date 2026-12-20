@@ -9,6 +9,8 @@ import { migrateRule } from '../schemas/coach/rule';
 import { migrateAssessment } from '../schemas/coach/assessment';
 import { migrateScheduleTask } from '../schemas/planning/scheduleTask';
 import { migrateCoachDirty } from '../schemas/coach/dirty';
+import { migrateTaskDoneDay } from '../schemas/planning/taskDone';
+import { migrateWeekTimeSummary } from '../schemas/time/weekTime';
 import { migrateDaySchedule } from '../schemas/planning/daySchedule';
 import { migrateDayState } from '../schemas/planning/dayState';
 import { migrateActivityRecord } from '../schemas/activity/activityRecord';
@@ -41,6 +43,8 @@ export const migrators = {
   'planning.task': migrateScheduleTask,
   'planning.schedule': migrateDaySchedule,
   'planning.state': migrateDayState,
+  'planning.done': migrateTaskDoneDay,
+  'time.week': migrateWeekTimeSummary,
   'activity.record': migrateActivityRecord,
   'activity.summary': migrateDailySummary,
   'sleep.entry': migrateSleepEntry,

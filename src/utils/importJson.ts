@@ -28,6 +28,7 @@ import type { HabitDefinitionLatest } from '../data/schemas/habits/habitDefiniti
 import type { HabitOccurrenceLatest } from '../data/schemas/habits/habitOccurrence';
 import type { QuranSessionLatest } from '../data/schemas/islam/quranSession';
 import type { QuranProgressLatest } from '../data/schemas/islam/quranProgress';
+import { WeeklyTimeService } from '../services/weeklyTimeService';
 
 export interface SeedData {
   routines?: unknown[];
@@ -154,6 +155,10 @@ export async function importFromJson(raw: string | object): Promise<{ success: b
           () => 'islam.quran.progress');
       }
     });
+
+    // Les bilans hebdomadaires persistés décrivent les anciennes données : un
+    // import écrit sans événement, ils seraient servis périmés (J2).
+    await WeeklyTimeService.invalidateAll();
 
     const parts = Object.entries(counts).map(([name, c]) =>
       c.fail > 0 ? `${name} ${c.ok} (${c.fail} rejetés)` : `${name} ${c.ok}`);

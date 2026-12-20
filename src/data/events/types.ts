@@ -5,6 +5,9 @@ export type EventMap = {
   'measurement.recorded':    { measurementId: string; date: string };
   'photo.captured':          { photoId: string; date: string };
   'day.ended':               { date: string };
+  'week.summarized':         { weekStart: string };
+  /** Bilans effacés après un changement de données ; null = toutes les semaines. */
+  'week.invalidated':        { weekStart: string | null };
   'coach.assessment.ready':  { domain: string; date: string };
   'planning.optimized':      { date: string };
   'task.modified':           { taskId: string };

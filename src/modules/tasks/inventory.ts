@@ -28,7 +28,11 @@ export interface TaskListItem {
   daysOfWeek: number[] | null;
 }
 
-export function taskToItem(t: ScheduleTaskLatest): TaskListItem {
+/**
+ * `doneToday` : coche de l'occurrence du jour pour une tâche récurrente
+ * (ignoré pour une tâche ponctuelle, dont la complétion est son statut).
+ */
+export function taskToItem(t: ScheduleTaskLatest, doneToday = false): TaskListItem {
   return {
     id: `task.${t.id}`,
     source: 'task',
@@ -38,7 +42,7 @@ export function taskToItem(t: ScheduleTaskLatest): TaskListItem {
     priority: t.priority,
     domain: t.domain || null,
     tags: t.tags ?? [],
-    done: t.status === 'done',
+    done: t.rrule ? doneToday : t.status === 'done',
     timeHHMM: t.timeHHMM ?? null,
     durationMin: t.durationMin ?? null,
     daysOfWeek: null,
@@ -81,11 +85,12 @@ export function assembleInventory(
   tasks: ScheduleTaskLatest[],
   habits: HabitDefinitionLatest[],
   doneHabitIds: Set<string>,
+  doneTaskIdsToday: ReadonlySet<string> = new Set(),
 ): TaskListItem[] {
   const items: TaskListItem[] = [];
   for (const t of tasks) {
     if (t.status === 'cancelled') continue;
-    items.push(taskToItem(t));
+    items.push(taskToItem(t, doneTaskIdsToday.has(t.id)));
   }
   for (const h of habits) items.push(habitToItem(h, doneHabitIds.has(h.id)));
   return sortItems(items);
