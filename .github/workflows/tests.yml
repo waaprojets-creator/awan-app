@@ -1,0 +1,35 @@
+name: Tests
+
+# Rend obligatoires les règles du CLAUDE.md qui ont un test : types stricts + tests unitaires.
+# Lancé à chaque push et pull request. Fuseau Europe/Zurich : les serveurs GitHub sont en UTC,
+# ce qui masquait les bugs de date locale (ex. computeWeeklyTonnage, corrigé le 20.12.2026).
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  verifier:
+    runs-on: ubuntu-latest
+    env:
+      TZ: Europe/Zurich
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      # npm install (pas npm ci) : package-lock.json n'est pas synchronisé, comme pour build-apk.yml
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Types (tsc --noEmit)
+        run: npm run lint
+
+      - name: Tests unitaires (vitest)
+        run: npm test
