@@ -1,10 +1,19 @@
 name: UI Screenshots
 
+# ÉTAT (20.12.2026) : NON FONCTIONNEL depuis le passage Capacitor -> Expo bare (14.06.2026).
+# Ne tourne plus à chaque push : lancement manuel uniquement (workflow_dispatch).
+# Raisons, toutes héritées de l'ancienne app web Vite + React Router :
+#   - le script `npm run build` et la commande `vite preview` (playwright*.config.ts) n'existent plus ;
+#   - `@playwright/test` n'est pas dans package.json ;
+#   - les specs naviguent par URL (/sante, /sport...) alors que l'app utilise React Navigation
+#     sans configuration `linking` : ces routes n'existent pas ;
+#   - un export web Expo (`npx expo export --platform web`) demanderait au minimum
+#     `@expo/metro-runtime` et une réécriture des specs e2e.
+# Réparer = chantier à part, à décider par Walid. En attendant, la règle 7 du CLAUDE.md
+# (capture d'écran avant merge) se fait manuellement sur téléphone.
+# La première étape échoue volontairement avec ce message pour qu'un lancement manuel ne trompe personne.
+
 on:
-  push:
-    branches:
-      - claude/account-access-questions-dV31p
-      - main
   workflow_dispatch:
 
 jobs:
@@ -14,6 +23,11 @@ jobs:
     timeout-minutes: 15
 
     steps:
+      - name: Garde, workflow non fonctionnel sous Expo
+        run: |
+          echo "::error::UI Screenshots n'est pas fonctionnel sous Expo bare (voir l'en-tête de .github/workflows/ui-screenshots.yml)."
+          exit 1
+
       - uses: actions/checkout@v4
 
       - uses: actions/setup-node@v4
