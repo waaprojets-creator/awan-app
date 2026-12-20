@@ -48,14 +48,18 @@ export const SpiritualService = {
     return { lat: 45.7640, lon: 4.8357 }; // Lyon (fallback si GPS absent)
   },
 
-  getPrayerTimes(lat?: number, lon?: number): PrayerTimesResult {
+  getPrayerTimes(lat?: number, lon?: number, now: Date = new Date()): PrayerTimesResult {
     try {
       const loc = lat != null && lon != null ? { lat, lon } : this.getCachedLocation();
       const coords = new Coordinates(loc.lat, loc.lon);
       const params = CalculationMethod.MuslimWorldLeague();
-      const t = new PrayerTimes(coords, new Date(), params);
-      const next = t.nextPrayer() ?? 'none';
-      const nextDate = t.timeForPrayer(next as any) ?? t.fajr;
+      const t = new PrayerTimes(coords, now, params);
+      const next = t.nextPrayer(now);
+      // Après Ichaa, adhan renvoie 'none' : la prochaine prière est le Fajr de DEMAIN.
+      // (Se rabattre sur t.fajr, celui d'aujourd'hui, donnait un compte à rebours négatif.)
+      const nextDate = next !== 'none'
+        ? (t.timeForPrayer(next) ?? t.fajr)
+        : new PrayerTimes(coords, new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 12), params).fajr;
       return {
         next: next === 'none' ? 'fajr' : next,
         timeForNext: nextDate,

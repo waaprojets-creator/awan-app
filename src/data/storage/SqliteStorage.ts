@@ -64,7 +64,13 @@ export class SqliteStorage implements IStorage {
       }
       throw err;
     }
-    this.invalidateSizeCache();
+    // Majoration au lieu d'invalidation : invalider forçait deux PRAGMA (page_count,
+    // page_size) avant chaque écriture suivante (3 allers-retours au lieu d'un).
+    // Gain mesuré faible sur émulateur (~0,4 ms) : l'essentiel du coût est l'INSERT
+    // asynchrone lui-même (critère J0 < 2 ms non atteint, voir PR).
+    // La majoration surestime la taille (un REPLACE n'agrandit pas toujours la base) :
+    // sûr pour la limite MAX_DB_BYTES, et la valeur réelle est relue après le TTL.
+    this.bumpSizeCache(json.length);
   }
 
   async getAll<T>(prefix: string, parse: ParseFn<T>): Promise<T[]> {
@@ -88,6 +94,10 @@ export class SqliteStorage implements IStorage {
 
   private invalidateSizeCache(): void {
     this.cachedSize = null;
+  }
+
+  private bumpSizeCache(bytes: number): void {
+    if (this.cachedSize !== null) this.cachedSize += bytes;
   }
 
   async getSizeBytes(): Promise<number> {

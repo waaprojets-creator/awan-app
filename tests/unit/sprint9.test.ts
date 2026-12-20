@@ -237,4 +237,15 @@ describe('MealService.totals', () => {
     const t = MealService.totals([meal('m1', 500, 40, 50, 18)]);
     expect(t.kcal).toBe(500);
   });
+
+  it('somme de décimales arrondie au dixième (plus de « 269.09999999999997 »)', () => {
+    const t = MealService.totals([meal('m1', 300, 0, 0.1), meal('m2', 300, 0, 0.2), meal('m3', 300, 0, 268.8)]);
+    expect(t.c).toBe(269.1);
+    expect(String(t.c)).toBe('269.1');
+  });
+
+  it('valeurs entières inchangées par l\'arrondi', () => {
+    const t = MealService.totals([meal('m1', 333, 21, 47, 9)]);
+    expect(t).toMatchObject({ kcal: 333, p: 21, c: 47, f: 9 });
+  });
 });
