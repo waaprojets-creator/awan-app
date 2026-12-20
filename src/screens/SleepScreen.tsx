@@ -10,6 +10,7 @@ import { useSleepAlarmStore } from '../hooks/useSleepAlarmStore';
 import { ds, dateId } from '../utils/storage';
 import type { NavProps } from '../types/nav';
 import type { SleepEntryLatest } from '../data/schemas/sleep/sleepEntry';
+import { computeRecoveryScore } from '../modules/sleep/recovery';
 import type { SleepAlarmLatest } from '../data/schemas/sleep/sleepAlarm';
 import { useTheme, type AwanTheme } from '../hooks/useTheme';
 import { FontMono, FontSans } from '../constants/typography';
@@ -77,6 +78,43 @@ function tomorrowDate(): string {
   return ds(d);
 }
 
+// Choix proposés (J5). Réveils : la dernière valeur vaut « 4 ou plus » (score nul dès 4).
+const LATENCY_OPTIONS = [5, 15, 30, 45, 60] as const;
+const WAKE_OPTIONS = [0, 1, 2, 3, 4] as const;
+const DEPTH_OPTIONS = [0, 2, 4, 6, 8, 10] as const;
+
+function recoveryColor(score: number, theme: AwanTheme): string {
+  return score >= 70 ? theme.statusOk : score >= 50 ? theme.statusWarn : theme.danger;
+}
+
+/** Rangée de choix exclusifs ; toucher la valeur active la désélectionne (non renseigné). */
+function ChipRow({ label, options, value, onChange, format }: {
+  label: string;
+  options: readonly number[];
+  value: number | null;
+  onChange: (v: number | null) => void;
+  format: (v: number) => string;
+}) {
+  const theme = useTheme();
+  return (
+    <View style={{ marginBottom: Sp[4] }}>
+      <Text style={[T.label, { color: theme.mute, marginBottom: Sp[2] }]}>{label}</Text>
+      <View style={{ flexDirection: 'row', gap: Sp[1] }}>
+        {options.map((o) => {
+          const active = value === o;
+          return (
+            <Touch key={o} onPress={() => onChange(active ? null : o)} style={{ flex: 1 }}>
+              <View style={[s.chip, { borderColor: active ? theme.selected : Clr.white10, backgroundColor: active ? `${theme.selected}1A` : Clr.white5 }]}>
+                <Text style={{ fontFamily: FontMono, fontSize: Fs.sm, fontWeight: Fw.value, color: active ? theme.selected : theme.mute }}>{format(o)}</Text>
+              </View>
+            </Touch>
+          );
+        })}
+      </View>
+    </View>
+  );
+}
+
 export default function SleepScreen(_props: NavProps): React.ReactElement {
   const theme = useTheme();
   const today = ds(new Date());
@@ -95,6 +133,10 @@ export default function SleepScreen(_props: NavProps): React.ReactElement {
   const [bedtime, setBedtime]   = useState<string>(todayEntry?.bedtime ?? '');
   const [wakeTime, setWakeTime] = useState<string>(todayEntry?.wakeTime ?? '');
   const [saving, setSaving]     = useState(false);
+  // Sommeil profond (J5) : null = non renseigné.
+  const [latencyMin, setLatencyMin] = useState<number | null>(todayEntry?.latencyMin ?? null);
+  const [wakeCount, setWakeCount]   = useState<number | null>(todayEntry?.wakeCount ?? null);
+  const [depthScore, setDepthScore] = useState<number | null>(todayEntry?.depthScore ?? null);
 
   // Alarm state
   const [alarmTime, setAlarmTime] = useState('06:30');
@@ -123,6 +165,7 @@ export default function SleepScreen(_props: NavProps): React.ReactElement {
   };
 
   const durationH = hours + mins / 60;
+  const recoveryScore = computeRecoveryScore({ durationH, latencyMin, wakeCount, depthScore });
 
   const last7 = useMemo(
     () => store.entries.filter(e => {
@@ -137,7 +180,7 @@ export default function SleepScreen(_props: NavProps): React.ReactElement {
     if (durationH <= 0) return;
     setSaving(true);
     const entry: SleepEntryLatest = {
-      v: 2,
+      v: 3,
       id: todayEntry?.id ?? dateId(today),
       date: today,
       timestamp: Date.now(),
@@ -146,6 +189,10 @@ export default function SleepScreen(_props: NavProps): React.ReactElement {
       sleepScore: Math.round((quality / 5) * 50 + (Math.min(9, Math.max(6, durationH)) - 6) / 3 * 50),
       bedtime:  bedtime || undefined,
       wakeTime: wakeTime || undefined,
+      latencyMin,
+      wakeCount,
+      depthScore,
+      recoveryScore,
     };
     if (todayEntry) {
       await store.update(entry);
@@ -224,6 +271,17 @@ export default function SleepScreen(_props: NavProps): React.ReactElement {
           </View>
           <Text style={{ fontFamily: FontSans, fontSize: Fs.sm, marginTop: Sp[1], color: qualityColor(quality, theme) }}>
             {QUALITY_LABELS[quality]}
+          </Text>
+        </View>
+
+        {/* Sommeil profond (J5) : latence, réveils, profondeur → score de récupération */}
+        <ChipRow label="ENDORMISSEMENT (MIN)" options={LATENCY_OPTIONS} value={latencyMin} onChange={setLatencyMin} format={(v) => `${v}`} />
+        <ChipRow label="RÉVEILS NOCTURNES" options={WAKE_OPTIONS} value={wakeCount} onChange={setWakeCount} format={(v) => (v === WAKE_OPTIONS[WAKE_OPTIONS.length - 1] ? `${v}+` : `${v}`)} />
+        <ChipRow label="PROFONDEUR RESSENTIE (0–10)" options={DEPTH_OPTIONS} value={depthScore} onChange={setDepthScore} format={(v) => `${v}`} />
+        <View style={{ marginBottom: Sp[4] }}>
+          <Text style={[T.label, { color: theme.mute, marginBottom: Sp[1] }]}>SCORE DE RÉCUPÉRATION</Text>
+          <Text style={{ fontFamily: FontMono, fontSize: Fs.lg, fontWeight: Fw.display, color: recoveryScore === null ? theme.mute : recoveryColor(recoveryScore, theme) }}>
+            {recoveryScore === null ? '— (compléter les 3 champs)' : `${recoveryScore} / 100`}
           </Text>
         </View>
 
@@ -375,6 +433,7 @@ export default function SleepScreen(_props: NavProps): React.ReactElement {
 const s = StyleSheet.create({
   section: { padding: Sp[4], borderWidth: 1 },
   picker: { width: 32, height: 36, alignItems: 'center', justifyContent: 'center', borderWidth: 1 },
+  chip: { flex: 1, height: 36, alignItems: 'center', justifyContent: 'center', borderWidth: 1 },
   qualityBtn: { height: 48, alignItems: 'center', justifyContent: 'center', borderWidth: 1 },
   timeInput: { fontFamily: FontMono, fontSize: Fs.body, borderWidth: 1, paddingHorizontal: Sp[3], paddingVertical: Sp[2] },
   saveBtn: { height: 48, alignItems: 'center', justifyContent: 'center' },

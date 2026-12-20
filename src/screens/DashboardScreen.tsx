@@ -19,6 +19,7 @@ import { useMeasurementStore } from '../hooks/useMeasurementStore';
 import { useWeightStore } from '../hooks/useWeightStore';
 import { useWorkoutStore } from '../hooks/useWorkoutStore';
 import { usePrayerStore } from '../hooks/usePrayerStore';
+import { useSleepStore } from '../hooks/useSleepStore';
 import { useAwanScore, sessionsThisWeek } from '../hooks/useAwanScore';
 import { WorkoutService } from '../services/workoutService';
 import { useHealthScore } from '../hooks/useHealthScore';
@@ -56,6 +57,14 @@ export default function DashboardScreen({ navigate }: NavProps) {
   const weightStore  = useWeightStore();
   const workoutStore = useWorkoutStore();
   const prayerStore  = usePrayerStore(today);
+  // Nuit dernière (datée du jour du réveil) : score de récupération J5.
+  const sleepStore   = useSleepStore();
+  const lastNight    = sleepStore.entries.find(e => e.date === today) ?? null;
+  const nightLabel   = lastNight === null
+    ? 'nuit non saisie'
+    : lastNight.recoveryScore !== null
+      ? `récupération ${lastNight.recoveryScore}/100`
+      : `nuit ${lastNight.durationH.toFixed(1).replace('.', ',')} h`;
   const temporal     = useTemporalMode();
 
   // Timeline trajet débranchée (DailyContext mort) — widget neutre tant que la source n'est pas recâblée.
@@ -285,7 +294,7 @@ export default function DashboardScreen({ navigate }: NavProps) {
         <View style={{ marginTop: Sp[3], paddingTop: Sp[3], borderTopWidth: 1, flexDirection: 'row', gap: Sp[4], borderColor: theme.borderSoft }}>
           <Text style={{ fontFamily: FontSans, fontSize: Fs.xxs, color: theme.mute, letterSpacing: Ls.t2_1, textTransform: 'uppercase', marginRight: Sp[1] }}>OBJECTIFS JOUR ·</Text>
           <Text style={{ fontFamily: FontSans, fontSize: Fs.xs, color: theme.text }}>
-            {prayerStore.doneCount}/{prayerStore.total} prières · {kcalTarget} kcal · séance {sessionsCount < 4 ? 'conseillée' : 'facultative'}
+            {prayerStore.doneCount}/{prayerStore.total} prières · {kcalTarget} kcal · séance {sessionsCount < 4 ? 'conseillée' : 'facultative'} · {nightLabel}
           </Text>
         </View>
       </View>

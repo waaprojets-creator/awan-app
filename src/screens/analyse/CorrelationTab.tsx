@@ -9,6 +9,51 @@ import type { WeightEntryLatest } from '../../data/schemas/body/weightEntry';
 import { Card } from '../../components/ui/Card';
 import { FontMono } from '../../constants/typography';
 import { Fs, Fw, Ls, Sp, Clr } from '../../theme/tokens';
+import { SleepPerformanceService, type SleepPerformance } from '../../services/sleepPerformanceService';
+import type { Correlation } from '../../modules/sleep/recovery';
+
+/** Lecture d'un r de Pearson (|r| ≥ 0,5 forte, ≥ 0,3 modérée, sinon faible). */
+function strength(r: number): string {
+  const a = Math.abs(r);
+  const dir = r >= 0 ? 'positive' : 'négative';
+  return a >= 0.5 ? `forte, ${dir}` : a >= 0.3 ? `modérée, ${dir}` : 'faible';
+}
+
+function CorrelationLine({ label, c }: { label: string; c: Correlation }) {
+  const theme = useTheme();
+  const text = c.r === null
+    ? `${label} · pas assez de données (${c.n} nuit${c.n > 1 ? 's' : ''}, 3 minimum)`
+    : `${label} · r = ${c.r.toFixed(2).replace('.', ',')} (${strength(c.r)}) · ${c.n} nuits`;
+  return <Text style={[s.bodyText, { color: c.r === null ? theme.mute : theme.text }]}>{text}</Text>;
+}
+
+/** Nuit N (score de récupération) → journée qui suit (J5), 60 derniers jours. */
+function SleepNextDayCard() {
+  const theme = useTheme();
+  const [data, setData] = React.useState<SleepPerformance | null>(null);
+  React.useEffect(() => {
+    let active = true;
+    SleepPerformanceService.compute(60)
+      .then((d) => { if (active) setData(d); })
+      .catch((err) => console.error('[CorrelationTab] sleep performance failed:', err));
+    return () => { active = false; };
+  }, []);
+  return (
+    <Card variant="flat">
+      <Text style={[s.sectionLabel, { color: theme.selected, marginBottom: Sp[4] }]}>SOMMEIL → LENDEMAIN · 60 JOURS</Text>
+      {data === null ? (
+        <Text style={[s.bodyText, { color: theme.mute }]}>Calcul…</Text>
+      ) : (
+        <View style={{ gap: Sp[2] }}>
+          <Text style={[s.bodyText, { color: theme.mute }]}>{`Score de récupération de la nuit contre la journée qui suit · ${data.rows.length} nuits notées`}</Text>
+          <CorrelationLine label="Charge de séance (tonnage)" c={data.tonnage} />
+          <CorrelationLine label="Intentions tenues (C_et)" c={data.cet} />
+          <Text style={[s.bodyText, { color: theme.mute }]}>Une corrélation n'établit pas une cause.</Text>
+        </View>
+      )}
+    </Card>
+  );
+}
 
 interface CorrelationTabProps {
   sessions: WorkoutSessionLatest[];
@@ -131,6 +176,8 @@ export function CorrelationTab({ sessions, history, weightEntries, todayKcal }: 
           )}
         </View>
       </Card>
+
+      <SleepNextDayCard />
     </View>
   );
 }
