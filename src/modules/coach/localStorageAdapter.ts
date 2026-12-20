@@ -1,4 +1,5 @@
 import { ds } from '@/utils/date';
+import { isLocalOnlyKey } from '@/data/storage/localOnly';
 import type { IStorage, ITransaction, ParseFn } from '@/data/storage';
 
 /**
@@ -144,7 +145,7 @@ export class LocalStorageAdapter implements IStorage {
     const data: Record<string, unknown> = {};
     for (let i = 0; i < this.storage.length; i++) {
       const k = this.storage.key(i);
-      if (!k) continue;
+      if (!k || isLocalOnlyKey(k)) continue;
       const raw = this.storage.getItem(k);
       if (raw === null) continue;
       try { data[k] = JSON.parse(raw); } catch { data[k] = raw; }
@@ -154,6 +155,7 @@ export class LocalStorageAdapter implements IStorage {
 
   async importAll(data: Record<string, unknown>): Promise<void> {
     for (const [key, value] of Object.entries(data)) {
+      if (isLocalOnlyKey(key)) continue;
       this.storage.setItem(key, JSON.stringify(value));
     }
   }

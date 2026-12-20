@@ -67,6 +67,8 @@ export default function PlanningScreen() {
   const [aiDuration, setAiDuration] = useState('30');
   const [aiPriority, setAiPriority] = useState<1 | 2 | 3>(3);
   const [aiTimeCategory, setAiTimeCategory] = useState<'production' | 'friction' | 'slack' | 'somatique' | null>(null);
+  // J6 : coût horaire de délégation, saisi pour une tâche de friction.
+  const [aiDelegationCost, setAiDelegationCost] = useState('');
 
   const [dayCounts, setDayCounts] = useState<Record<string, number>>({});
   const [todayCount, setTodayCount] = useState(0);
@@ -435,10 +437,14 @@ export default function PlanningScreen() {
         status: 'active',
         timeCategory: aiTimeCategory,
         rrule: null,
+        delegationCostPerHour: aiTimeCategory === 'friction' && Number(aiDelegationCost.replace(',', '.')) > 0
+          ? Number(aiDelegationCost.replace(',', '.'))
+          : null,
       });
       setAiTitle('');
       setAiDuration('30');
       setAiTimeCategory(null);
+      setAiDelegationCost('');
     };
 
     return (
@@ -499,6 +505,19 @@ export default function PlanningScreen() {
                   })}
                 </View>
               </View>
+              {aiTimeCategory === 'friction' && (
+                <View>
+                  <Text style={[sp.label, { color: theme.mute, marginBottom: Sp[2] }]}>COÛT POUR DÉLÉGUER (PAR HEURE, FACULTATIF)</Text>
+                  <TextInput
+                    style={[sp.field, { backgroundColor: theme.bg, color: theme.title, fontFamily: FontMono }]}
+                    placeholder="ex. 25"
+                    placeholderTextColor={theme.mute}
+                    keyboardType="decimal-pad"
+                    value={aiDelegationCost}
+                    onChangeText={setAiDelegationCost}
+                  />
+                </View>
+              )}
               <Touch onPress={addAiTask} style={{ height: 56, backgroundColor: Clr.white5, borderWidth: 1, borderColor: Clr.white10, alignItems: 'center', justifyContent: 'center' }}>
                 <View style={[sp.row, { gap: Sp[3] }]}>
                   <Plus size={18} color={theme.selected} />

@@ -84,6 +84,11 @@ export const ScheduleTaskV4Schema = z.object({
 export const ScheduleTaskV5Schema = ScheduleTaskV4Schema.extend({
   v: z.literal(5),
   rrule: z.string().refine(isValidRRule, 'RRULE invalide (RFC 5545, une ligne, sans DTSTART)').nullable(),
+  /**
+   * Coût horaire pour déléguer la tâche (J6), devise du profil financier.
+   * Optionnel : rétrocompatible sans migration (absent = non renseigné).
+   */
+  delegationCostPerHour: z.number().positive().nullable().optional(),
 });
 
 export type ScheduleTaskV1 = z.infer<typeof ScheduleTaskV1Schema>;

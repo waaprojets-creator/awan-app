@@ -1,4 +1,5 @@
 import { ds } from '@/utils/date';
+import { isLocalOnlyKey } from './localOnly';
 import { openDatabaseAsync, type SQLiteDatabase } from 'expo-sqlite';
 import { DbFullError, MAX_DB_BYTES, type IStorage, type ITransaction, type ParseFn } from './IStorage';
 
@@ -224,6 +225,7 @@ export class SqliteStorage implements IStorage {
     const rows = await this.handle.getAllAsync<{ key: string; value: string }>('SELECT key, value FROM kv');
     const data: Record<string, unknown> = {};
     for (const row of rows) {
+      if (isLocalOnlyKey(row.key)) continue;
       try { data[row.key] = JSON.parse(row.value); } catch { data[row.key] = row.value; }
     }
     return JSON.stringify({ type: 'awan.backup', version: 1, exported: ds(), data });
@@ -231,6 +233,7 @@ export class SqliteStorage implements IStorage {
 
   async importAll(data: Record<string, unknown>): Promise<void> {
     for (const [key, value] of Object.entries(data)) {
+      if (isLocalOnlyKey(key)) continue;
       await this.set(key, value);
     }
   }

@@ -15,6 +15,8 @@ import { SpiritualService } from '@/utils/spiritualService';
 import { prayerTimesFor } from '@/utils/prayerSchedule';
 import type { WaterIntakeLatest } from '@/data/schemas/nutrition/waterIntake';
 import { isSanctuarized } from './sanctuary';
+import { shouldDelegate } from '@/modules/finance/econometrics';
+import { FinanceService } from '@/services/financeService';
 
 import type { WorkoutSessionLatest } from '@/data/schemas/sport/routine';
 import type { MealEntryLatest } from '@/data/schemas/nutrition/mealEntry';
@@ -59,6 +61,8 @@ export interface TimelineItem {
   sourceKey: string;
   /** Bloc sanctuarisé (sport, prière, Deep Work) : couleur distincte, jamais déplacé (J3). */
   locked?: boolean;
+  /** Tâche de friction moins chère déléguée que la VHN : badge « À déléguer » (J6). */
+  delegate?: boolean;
 }
 
 /** Données brutes d'une journée, déjà récupérées via les `getByDate` des domaines. */
@@ -84,6 +88,8 @@ export interface TimelineSources {
   prayerTimes?: Record<PrayerName, string> | null;
   /** Coches des occurrences de tâches récurrentes du jour (J2). */
   doneTaskIds?: ReadonlySet<string>;
+  /** Valeur horaire nette (J6) ; null/absent = pas de badge de délégation. */
+  vhn?: number | null;
 }
 
 // ── Helpers temps ──────────────────────────────────────────────────────────────
@@ -302,7 +308,7 @@ export function mapHabit(h: HabitOccurrenceLatest): TimelineItem {
 }
 
 /** `doneToday` : coche de l'occurrence du jour, pour une tâche récurrente. */
-export function mapTask(t: ScheduleTaskLatest, slot: ScheduledSlot | null, doneToday = false): TimelineItem {
+export function mapTask(t: ScheduleTaskLatest, slot: ScheduledSlot | null, doneToday = false, vhn: number | null = null): TimelineItem {
   const startMin = slot ? slot.startMin : (t.timeHHMM ? hhmmToMin(t.timeHHMM) : null);
   const endMin = slot ? slot.endMin : (startMin != null ? startMin + t.durationMin : null);
   return {
@@ -318,6 +324,7 @@ export function mapTask(t: ScheduleTaskLatest, slot: ScheduledSlot | null, doneT
     timeCategory: t.timeCategory ?? null,
     sourceKey: 'planning.task',
     locked: slot?.locked ?? isSanctuarized(t),
+    delegate: shouldDelegate(t, vhn),
   };
 }
 
@@ -350,7 +357,7 @@ export function assembleTimeline(sources: TimelineSources): TimelineItem[] {
   for (const h of sources.habits) items.push(mapHabit(h));
   for (const t of sources.tasks) {
     const slot = sources.schedule?.slots.find(sl => sl.taskId === t.id) ?? null;
-    items.push(mapTask(t, slot, sources.doneTaskIds?.has(t.id) ?? false));
+    items.push(mapTask(t, slot, sources.doneTaskIds?.has(t.id) ?? false, sources.vhn ?? null));
   }
 
   return sortTimeline(items);
@@ -382,13 +389,15 @@ export const TimelineService = {
       WaterService.getByDate(date),
       TaskDoneService.getByDate(date),
     ]);
+    // VHN : tolérée absente (profil non saisi ou calcul en échec → pas de badge).
+    const vhn = await FinanceService.econometrics(date).then((e) => e.vhn).catch(() => null);
 
     const tasks = tasksForDate(activeTasks, date);
     const prayerTimes = prayerTimesFor(date, SpiritualService.getCachedLocation());
     return assembleTimeline({
       sessions, meals, prayerLog, quran, sleep,
       measurement, weight, journal, habits, tasks, schedule,
-      date, water, prayerTimes, doneTaskIds,
+      date, water, prayerTimes, doneTaskIds, vhn,
     });
   },
 };

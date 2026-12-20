@@ -1,4 +1,5 @@
 import { ds } from '@/utils/date';
+import { isLocalOnlyKey } from './localOnly';
 import { DbFullError, MAX_DB_BYTES, type IStorage, type ITransaction, type ParseFn } from './IStorage';
 
 export class MemoryStorage implements IStorage {
@@ -108,6 +109,7 @@ export class MemoryStorage implements IStorage {
   async exportAll(): Promise<string> {
     const data: Record<string, unknown> = {};
     for (const [key, value] of this.store.entries()) {
+      if (isLocalOnlyKey(key)) continue;
       data[key] = value;
     }
     return JSON.stringify({ type: 'awan.backup', version: 1, exported: ds(), data });
@@ -115,6 +117,7 @@ export class MemoryStorage implements IStorage {
 
   async importAll(data: Record<string, unknown>): Promise<void> {
     for (const [key, value] of Object.entries(data)) {
+      if (isLocalOnlyKey(key)) continue;
       this.store.set(key, value);
     }
   }

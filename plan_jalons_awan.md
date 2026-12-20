@@ -278,9 +278,9 @@ Chaque heure a un prix. Ignorer ce prix est la plus grande source de friction.
 
 ### Critères de sortie
 
-- [ ] VHN calculée et affichée depuis données réelles
-- [ ] Badge "À déléguer" visible sur les tâches éligibles dans la timeline
-- [ ] Zéro donnée financière quitte l'appareil (audit local-only vérifié)
+- [x] VHN calculée et affichée depuis données réelles — revenu saisi / heures de production cochées des 30 derniers jours, ramenées au mois ; écran Économie (menu, sous Analyse), vu sur émulateur le 20.12.2026 (vide faute de profil)
+- [x] Badge "À déléguer" visible sur les tâches éligibles dans la timeline — tâche friction active, coût horaire saisi < VHN ; testé, non vu sur émulateur
+- [x] Zéro donnée financière quitte l'appareil (audit local-only vérifié) — `finance.*` exclu de la sauvegarde et de la restauration (4 stockages), aucun appel réseau, audit en CI (`econometrics.test.ts`)
 
 ---
 
@@ -401,7 +401,7 @@ expo-sqlite WAL (< 0.5ms)
 | J3 | 5 sem | Planning complet | ⚠️ 3/4 critères (émulateur) | Timeline unifiée (tâches, repas, eau, prières faites et à venir, sport), blocs sanctuarisés verrouillés, swipe fait/reporter avec vibration, rappels de tâches avec actions sans ouverture, réaction planning → Coach | Action de notification non testée sur appareil ; app tuée = action appliquée au lancement suivant (limite expo-notifications) ; report refusé pour une occurrence récurrente | Après J2 |
 | J4 | 5 sem | Coach systémique | ✅ critères atteints (émulateur) | Moteur : conditions combinées (`all`), `requireData`, sources dérivées (`system.week`, `islam.prayer.missed`) ; 5 règles système sourcées ; diagnostic synthétique en tête du Coach (cause + propositions) | Adhérence nutrition non mesurée (remplacée par le sommeil) ; intégration VHN reportée à J6 ; perf sport = tonnage (charge réalisée, pas force) | Après J2 + J3 |
 | J5 | 2 sem | Sommeil profond | ✅ critères atteints (partiellement vus sur émulateur) | SleepEntry V3 (latence, réveils, profondeur, recoveryScore sourcé NSF 2017), saisie étendue, récupération dans le résumé du jour, corrélation nuit → lendemain (tonnage, C_et) | Corrélation non vue à l'écran ; le Coach ne lit pas encore recoveryScore ; seuils NSF repris du communiqué (texte intégral non relu) | Après J0 |
-| J6 | 3 sem | Économétrique | ❌ 0 % | Rien | VHN, runway, coût de délégation, badge « À déléguer », écran dédié | Après J2 |
+| J6 | 3 sem | Économétrique | ✅ critères atteints (partiellement vus sur émulateur) | Profil financier local, VHN (production cochée), runway, coût de délégation par tâche, badge « À déléguer », écran Économie, exclusion de la sauvegarde + audit CI | Badge et calcul avec profil non vus à l'écran ; profil financier perdu à la restauration d'une sauvegarde (voulu) ; coût saisissable à la création seulement | Après J2 |
 | J7 | 3 sem | Cognitive | ❌ 0 % | Rien | Type Deep Work verrouillé, ratio réel / nominal, N-Back optionnel | Après J3 |
 | J8 | 4 sem | Conative + Photos | ❌ ≈ 2 % | Événement `photo.captured` déclaré seulement | C_et par domaine, latence à l'effort, questionnaire ego depletion, `expo-camera`, stockage chiffré, timeline photos | Après J2 |
 | J9 | 3-4 mois | Core natif | N/A | N/A | N/A | Si profiler l'exige |

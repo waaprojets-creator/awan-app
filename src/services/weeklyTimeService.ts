@@ -113,7 +113,7 @@ export const WeeklyTimeService = {
 export function summaryToFrame(s: WeekTimeSummaryLatest): TimeFrame {
   return {
     from: s.weekStart, to: s.weekEnd, days: 7, periodHours: 168,
-    sommeilH: s.sommeilH, T_production: s.T_production, T_friction: s.T_friction,
+    sommeilH: s.sommeilH, T_production: s.T_production, productionDoneH: null, T_friction: s.T_friction,
     T_slack: s.T_slack, T_somatique: s.T_somatique, T_eveil: s.T_eveil, nonClasseH: s.nonClasseH,
     planned: s.planned, completed: s.completed, Cet: s.Cet, partHorsFriction: s.partHorsFriction,
     frictionLimitH: FRICTION_MAX_H_PER_WEEK, alertFriction: s.alertFriction, alertCet: s.alertCet,

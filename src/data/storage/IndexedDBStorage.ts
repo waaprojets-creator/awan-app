@@ -1,4 +1,5 @@
 import { ds } from '@/utils/date';
+import { isLocalOnlyKey } from './localOnly';
 import { DbFullError, MAX_DB_BYTES, type IStorage, type ITransaction, type ParseFn } from './IStorage';
 
 const STORE_NAME = 'kv';
@@ -204,6 +205,7 @@ export class IndexedDBStorage implements IStorage {
     const keys = await idbRequest(s.getAllKeys()) as string[];
     const data: Record<string, unknown> = {};
     for (const key of keys) {
+      if (isLocalOnlyKey(key)) continue;
       data[key] = await idbRequest(s.get(key));
     }
     return JSON.stringify({ type: 'awan.backup', version: 1, exported: ds(), data });
@@ -212,6 +214,7 @@ export class IndexedDBStorage implements IStorage {
   async importAll(data: Record<string, unknown>): Promise<void> {
     const s = await this.store('readwrite');
     for (const [key, value] of Object.entries(data)) {
+      if (isLocalOnlyKey(key)) continue;
       await idbRequest(s.put(value, key));
     }
   }
