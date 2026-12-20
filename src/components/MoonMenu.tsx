@@ -7,7 +7,7 @@ import { safeStorage } from '../utils/safeStorage';
 import { moonMenuEvents } from '../utils/moonMenuEvents';
 import { useTheme } from '../hooks/useTheme';
 import { FontSans } from '../constants/typography';
-import { Fw, Ls } from '../theme/tokens';
+import { Fw, Ls, Sp, Fs, Clr } from '../theme/tokens';
 
 const nav = (L as any).nav as Record<string, string | undefined>;
 const n = (k: string): string => nav[k] ?? k;
@@ -202,7 +202,7 @@ export function MoonMenu({ onNavigate, currentRoute }: MoonMenuProps) {
             native séparée — sans elle, Gesture.Pan ne reçoit aucun événement. */}
         <GestureHandlerRootView style={{ flex: 1 }}>
         <View
-          style={[s.overlay, { backgroundColor: editMode ? theme.overlayDeep : 'rgba(0,0,0,0.88)' }]}
+          style={[s.overlay, { backgroundColor: editMode ? theme.overlayDeep : Clr.black88 }]}
           {...webDragHandlers}
         >
           {/* Fond cliquable — ferme le menu (sous le SVG + les cibles tactiles) */}
@@ -222,9 +222,9 @@ export function MoonMenu({ onNavigate, currentRoute }: MoonMenuProps) {
             {!editMode && (
               <>
                 <Circle cx={orbitCX} cy={orbitCY} r={ring1R}
-                  stroke="rgba(212,175,55,0.09)" strokeWidth={0.7} strokeDasharray="3 11" fill="none" />
+                  stroke={Clr.gold9} strokeWidth={0.7} strokeDasharray="3 11" fill="none" />
                 <Circle cx={orbitCX} cy={orbitCY} r={ring2R}
-                  stroke="rgba(212,175,55,0.055)" strokeWidth={0.5} strokeDasharray="2 16" fill="none" />
+                  stroke={Clr.gold5_5} strokeWidth={0.5} strokeDasharray="2 16" fill="none" />
               </>
             )}
 
@@ -237,7 +237,7 @@ export function MoonMenu({ onNavigate, currentRoute }: MoonMenuProps) {
                 <Line key={`${fromId}-${toId}`}
                   x1={(from.x/100)*W} y1={(from.y/100)*CH}
                   x2={(to.x/100)*W}   y2={(to.y/100)*CH}
-                  stroke={editMode ? 'rgba(212,175,55,0.15)' : 'rgba(212,175,55,0.22)'}
+                  stroke={editMode ? Clr.gold15 : Clr.gold22}
                   strokeWidth={isPrimary ? 1.8 : 1.2}
                   strokeDasharray={isPrimary ? '4 5' : '2 6'}
                 />
@@ -253,7 +253,7 @@ export function MoonMenu({ onNavigate, currentRoute }: MoonMenuProps) {
               const isTier0   = node.tier === 0;
               const r = isTier0 ? 5 : node.tier === 1 ? 3.5 : 2.5;
               const { textX, textY, anchor } = labelPos(node);
-              const lColor = isActive ? theme.selected : node.tier <= 1 ? 'rgba(255,255,255,0.92)' : 'rgba(255,255,255,0.42)';
+              const lColor = isActive ? theme.selected : node.tier <= 1 ? Clr.white92 : Clr.white42;
               const fSize  = isTier0 ? 15 : node.tier === 1 ? 13 : 11;
               const fWeight = node.tier <= 1 ? '800' : '600';
 
@@ -268,17 +268,17 @@ export function MoonMenu({ onNavigate, currentRoute }: MoonMenuProps) {
                   <Circle cx={cx} cy={cy} r={editMode ? 28 : 24} fill="transparent" />
                   {editMode && (
                     <Circle cx={cx} cy={cy} r={r + 10}
-                      fill="rgba(212,175,55,0.08)" stroke="rgba(212,175,55,0.25)"
+                      fill={Clr.gold8} stroke={Clr.gold25}
                       strokeWidth={0.8} strokeDasharray="4 3" />
                   )}
                   {!editMode && (isTier0 || isActive) && (
                     <Circle cx={cx} cy={cy} r={r+7}
-                      fill="rgba(212,175,55,0.06)" stroke="rgba(212,175,55,0.18)" strokeWidth={0.6} />
+                      fill={Clr.gold6} stroke={Clr.gold18} strokeWidth={0.6} />
                   )}
                   <Circle cx={cx} cy={cy} r={isDragging ? r * 1.4 : r}
                     fill={isDragging ? theme.selected : isActive ? theme.selected
-                      : isTier0 ? 'rgba(212,175,55,0.9)'
-                      : node.tier === 1 ? 'rgba(255,255,255,0.6)' : 'rgba(255,255,255,0.3)'}
+                      : isTier0 ? Clr.gold90
+                      : node.tier === 1 ? Clr.white60 : Clr.white30}
                   />
                   <SvgText
                     x={textX} y={textY}
@@ -287,7 +287,7 @@ export function MoonMenu({ onNavigate, currentRoute }: MoonMenuProps) {
                     fontSize={fSize}
                     fontFamily={FontSans}
                     fontWeight={fWeight}
-                    letterSpacing="0.12"
+                    letterSpacing={Ls.t0_12}
                   >
                     {node.label}
                   </SvgText>
@@ -357,11 +357,11 @@ export function MoonMenu({ onNavigate, currentRoute }: MoonMenuProps) {
                 onPress={saveLayout}
                 style={[s.editBtn, { backgroundColor: theme.selected }]}
               >
-                <Text style={[s.editBtnText, { color: '#000' }]}>SAUVEGARDER</Text>
+                <Text style={[s.editBtnText, { color: Clr.black }]}>SAUVEGARDER</Text>
               </Pressable>
               <Pressable
                 onPress={cancelEdit}
-                style={[s.editBtn, s.editBtnOutline, { borderColor: 'rgba(255,255,255,0.15)' }]}
+                style={[s.editBtn, s.editBtnOutline, { borderColor: Clr.white15 }]}
               >
                 <Text style={[s.editBtnText, { color: theme.text }]}>ANNULER</Text>
               </Pressable>
@@ -416,17 +416,17 @@ const s = StyleSheet.create({
     zIndex: 10,
     flexDirection: 'row',
     justifyContent: 'center',
-    gap: 12,
+    gap: Sp[3],
   },
   editBtn: {
-    paddingHorizontal: 20,
-    paddingVertical: 8,
+    paddingHorizontal: Sp[5],
+    paddingVertical: Sp[2],
   },
   editBtnOutline: { backgroundColor: 'transparent', borderWidth: 1 },
   editBtnText: {
     fontFamily: FontSans,
-    fontSize: 10,
-    letterSpacing: 2,
+    fontSize: Fs.md,
+    letterSpacing: Ls.md_02,
     fontWeight: Fw.value,
   },
   editHint: {
@@ -439,8 +439,8 @@ const s = StyleSheet.create({
   },
   editHintText: {
     fontFamily: FontSans,
-    fontSize: 12,
-    letterSpacing: 2.5,
+    fontSize: Fs.t12,
+    letterSpacing: Ls.t2_5,
     textTransform: 'uppercase',
   },
   trigger: {

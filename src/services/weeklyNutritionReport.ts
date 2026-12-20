@@ -1,3 +1,4 @@
+import { ds } from '@/utils/date';
 import { getStorage } from '@/data/storage/storageService';
 
 // Silently generated — stored in DB, not notified. Consulted freely.
@@ -35,7 +36,7 @@ function last7Days(): string[] {
   return Array.from({ length: 7 }, (_, i) => {
     const d = new Date();
     d.setDate(d.getDate() - i);
-    return d.toISOString().slice(0, 10);
+    return ds(d);
   }).reverse();
 }
 

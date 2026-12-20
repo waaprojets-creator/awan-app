@@ -1,3 +1,4 @@
+import { Sp, Fs, Ls, Fw } from '../../theme/tokens';
 import React, { useEffect, useState, useCallback } from 'react';
 import { View, Text, Dimensions } from 'react-native';
 import Svg, { Rect, G, Line, Path, Circle, Text as SvgText } from 'react-native-svg';
@@ -291,7 +292,7 @@ function ClockPie({ slots, date }: ClockPieProps) {
   const tickOuter = outerR + 2;
 
   return (
-    <View style={{ alignItems: 'center', marginVertical: 12 }}>
+    <View style={{ alignItems: 'center', marginVertical: Sp[3] }}>
       <View style={{ position: 'relative', width: size, height: size }}>
         <Svg width={size} height={size}>
           {/* Background circle */}
@@ -345,7 +346,7 @@ function ClockPie({ slots, date }: ClockPieProps) {
                 x={lx}
                 y={ly + 4}
                 textAnchor="middle"
-                fontSize={9}
+                fontSize={Fs.sm}
                 fontFamily={FontMono}
                 fill={theme.text}
               >
@@ -381,9 +382,9 @@ function ClockPie({ slots, date }: ClockPieProps) {
           <Text
             style={{
               fontFamily: FontMono,
-              fontSize: 11,
+              fontSize: Fs.lg,
               color: theme.mute,
-              letterSpacing: 1.65,
+              letterSpacing: Ls.t1_65,
               textTransform: 'uppercase',
             }}
           >
@@ -392,11 +393,11 @@ function ClockPie({ slots, date }: ClockPieProps) {
           <Text
             style={{
               fontFamily: FontMono,
-              fontSize: 16,
-              fontWeight: 'bold',
+              fontSize: Fs.base,
+              fontWeight: Fw.bold,
               color: theme.title,
-              letterSpacing: 1.6,
-              marginTop: 2,
+              letterSpacing: Ls.xs_02,
+              marginTop: Sp[0.5],
             }}
           >
             {currentTimeStr}
@@ -452,7 +453,7 @@ function StackedBars({ days, dayLayersList, activeBar, onBarPress, view }: Stack
               x={padLeft - 4}
               y={y + 4}
               textAnchor="end"
-              fontSize={8}
+              fontSize={Fs.xs}
               fontFamily={FontMono}
               fill={theme.mute}
             >
@@ -527,7 +528,7 @@ function StackedBars({ days, dayLayersList, activeBar, onBarPress, view }: Stack
               x={x}
               y={height - 4}
               textAnchor="middle"
-              fontSize={8}
+              fontSize={Fs.xs}
               fontFamily={FontMono}
               fill={theme.mute}
             >
@@ -677,7 +678,7 @@ function StackedArea({ days, dayLayersList }: StackedAreaProps) {
             x={padLeft - 4}
             y={y + 4}
             textAnchor="end"
-            fontSize={8}
+            fontSize={Fs.xs}
             fontFamily={FontMono}
             fill={theme.mute}
           >
@@ -714,7 +715,7 @@ function StackedArea({ days, dayLayersList }: StackedAreaProps) {
           x={ml.x}
           y={height - 4}
           textAnchor="middle"
-          fontSize={8}
+          fontSize={Fs.xs}
           fontFamily={FontMono}
           fill={theme.mute}
         >
@@ -747,7 +748,7 @@ function Legend({ dayLayersList, activeBar, view }: LegendProps) {
   }
 
   return (
-    <View style={{ marginTop: 16 }}>
+    <View style={{ marginTop: Sp[4] }}>
       {LAYERS.map(layer => {
         const val = getValue(layer.key);
         const label = layer.label;
@@ -758,13 +759,13 @@ function Legend({ dayLayersList, activeBar, view }: LegendProps) {
               flexDirection: 'row',
               alignItems: 'center',
               justifyContent: 'space-between',
-              paddingTop: 6,
-              paddingBottom: 6,
+              paddingTop: Sp[1.5],
+              paddingBottom: Sp[1.5],
               borderBottomWidth: 1,
               borderBottomColor: theme.borderSoft,
             }}
           >
-            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: Sp[2] }}>
               <View
                 style={{
                   width: 10,
@@ -775,9 +776,9 @@ function Legend({ dayLayersList, activeBar, view }: LegendProps) {
               <Text
                 style={{
                   fontFamily: FontMono,
-                  fontSize: 10,
+                  fontSize: Fs.md,
                   color: theme.text,
-                  letterSpacing: 1.5,
+                  letterSpacing: Ls.t1_5,
                   textTransform: 'uppercase',
                 }}
               >
@@ -787,10 +788,10 @@ function Legend({ dayLayersList, activeBar, view }: LegendProps) {
             <Text
               style={{
                 fontFamily: FontMono,
-                fontSize: 12,
-                fontWeight: 'bold',
+                fontSize: Fs.t12,
+                fontWeight: Fw.bold,
                 color: theme.title,
-                letterSpacing: 0.6,
+                letterSpacing: Ls.t0_6,
               }}
             >
               {val.toFixed(1)}H
@@ -931,10 +932,10 @@ export default function TempsTab() {
       <View
         style={{
           flexDirection: 'row',
-          gap: 8,
-          marginBottom: 16,
-          paddingLeft: 24,
-          paddingRight: 24,
+          gap: Sp[2],
+          marginBottom: Sp[4],
+          paddingLeft: Sp[6],
+          paddingRight: Sp[6],
         }}
       >
         {(Object.keys(VIEW_LABELS) as TimeView[]).map(v => {
@@ -945,8 +946,8 @@ export default function TempsTab() {
               onPress={() => handleViewChange(v)}
               style={{
                 flex: 1,
-                paddingTop: 8,
-                paddingBottom: 8,
+                paddingTop: Sp[2],
+                paddingBottom: Sp[2],
                 alignItems: 'center',
                 justifyContent: 'center',
                 borderWidth: 1,
@@ -956,9 +957,9 @@ export default function TempsTab() {
               <Text
                 style={{
                   fontFamily: FontMono,
-                  fontSize: 9,
-                  fontWeight: 'bold',
-                  letterSpacing: 0.9,
+                  fontSize: Fs.sm,
+                  fontWeight: Fw.bold,
+                  letterSpacing: Ls.t0_9,
                   color: isActive ? theme.selected : theme.mute,
                 }}
               >
@@ -975,21 +976,21 @@ export default function TempsTab() {
           flexDirection: 'row',
           alignItems: 'center',
           justifyContent: 'space-between',
-          paddingLeft: 24,
-          paddingRight: 24,
-          marginBottom: 16,
+          paddingLeft: Sp[6],
+          paddingRight: Sp[6],
+          marginBottom: Sp[4],
         }}
       >
-        <Touch onPress={handlePrev} style={{ padding: 8 }}>
+        <Touch onPress={handlePrev} style={{ padding: Sp[2] }}>
           <ChevronLeft size={18} color={theme.text} />
         </Touch>
         <Text
           style={{
             fontFamily: FontMono,
-            fontSize: 12,
-            fontWeight: 'bold',
+            fontSize: Fs.t12,
+            fontWeight: Fw.bold,
             color: theme.title,
-            letterSpacing: 1.2,
+            letterSpacing: Ls.t1_2,
             textTransform: 'uppercase',
             flex: 1,
             textAlign: 'center',
@@ -1000,14 +1001,14 @@ export default function TempsTab() {
         <Touch
           onPress={handleNext}
           disabled={!canGoForward}
-          style={{ padding: 8, opacity: canGoForward ? 1 : 0.3 }}
+          style={{ padding: Sp[2], opacity: canGoForward ? 1 : 0.3 }}
         >
           <ChevronRight size={18} color={theme.text} />
         </Touch>
       </View>
 
       {/* Chart card */}
-      <View style={{ paddingLeft: 24, paddingRight: 24 }}>
+      <View style={{ paddingLeft: Sp[6], paddingRight: Sp[6] }}>
         <Card variant="flat">
           <Touch onPress={handleResetActiveBar} style={{ width: '100%' }}>
             <Heading level={4} mono subtitle="Répartition du temps">
@@ -1026,9 +1027,9 @@ export default function TempsTab() {
               <Text
                 style={{
                   fontFamily: FontMono,
-                  fontSize: 11,
+                  fontSize: Fs.lg,
                   color: theme.mute,
-                  letterSpacing: 2.2,
+                  letterSpacing: Ls.lg_02,
                   textTransform: 'uppercase',
                 }}
               >

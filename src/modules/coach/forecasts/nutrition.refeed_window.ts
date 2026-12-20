@@ -1,3 +1,4 @@
+import { utcDateString } from '@/utils/date';
 import type { CoachContext } from '../types';
 import type { ForecastGenerator } from './types';
 import type { ForecastLatest } from '@/data/schemas/coach/forecast';
@@ -107,7 +108,7 @@ export const nutritionRefeedWindow: ForecastGenerator = {
 function addDays(date: string, n: number): string {
   const d = new Date(date + 'T00:00:00Z');
   d.setUTCDate(d.getUTCDate() + n);
-  return d.toISOString().slice(0, 10);
+  return utcDateString(d);
 }
 
 function round(n: number, digits: number): number {

@@ -90,7 +90,7 @@ export function TimelineView() {
       <DayStateControl segments={segments} setSegment={setSegment} reset={reset} />
 
       <ScrollView
-        contentContainerStyle={{ paddingBottom: 120, paddingHorizontal: Sp[6], paddingTop: Sp[3] }}
+        contentContainerStyle={{ paddingBottom: Sp[30], paddingHorizontal: Sp[6], paddingTop: Sp[3] }}
         showsVerticalScrollIndicator={false}
       >
         {!loading && items.length === 0 && (
@@ -176,9 +176,9 @@ const s = StyleSheet.create({
     fontSize: Fs.xs,
     fontWeight: Fw.value,
     letterSpacing: Ls.xs_02,
-    marginTop: 2,
+    marginTop: Sp[0.5],
   },
-  empty: { paddingVertical: 80, alignItems: 'center', gap: Sp[3] },
+  empty: { paddingVertical: Sp[20], alignItems: 'center', gap: Sp[3] },
   emptyText: {
     fontFamily: FontMono,
     fontSize: Fs.md,
@@ -199,7 +199,7 @@ const s = StyleSheet.create({
     fontSize: Fs.lg,
     fontWeight: Fw.value,
     letterSpacing: Ls.neg,
-    paddingTop: 1,
+    paddingTop: Sp[0.25],
   },
   bar: { width: 3, alignSelf: 'stretch' },
   metaRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
@@ -221,18 +221,18 @@ const s = StyleSheet.create({
     fontSize: Fs.body,
     fontWeight: Fw.value,
     letterSpacing: Ls.body_005,
-    marginTop: 2,
+    marginTop: Sp[0.5],
   },
   sub: {
     fontFamily: FontMono,
     fontSize: Fs.xs,
     letterSpacing: Ls.xs_02,
-    marginTop: 2,
+    marginTop: Sp[0.5],
   },
   end: {
     fontFamily: FontMono,
     fontSize: Fs.sm,
     fontWeight: Fw.value,
-    paddingTop: 1,
+    paddingTop: Sp[0.25],
   },
 });

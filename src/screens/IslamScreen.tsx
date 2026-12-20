@@ -1,3 +1,4 @@
+import { Sp, Fs, Ls, Clr } from '../theme/tokens';
 import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import { View, Text, ScrollView, TextInput as RNTextInput, StyleSheet } from 'react-native';
 import { Compass, BookOpen, RefreshCcw, Clock, CheckCircle2, Plus, TrendingUp, ChevronLeft, ChevronRight } from 'lucide-react-native';
@@ -102,15 +103,15 @@ function HijriCalendar({ hijriYear, hijriMonth, onSelect, selectedDate, todayStr
   }
 
   return (
-    <View style={{ gap: 4 }}>
-      <View style={{ flexDirection: 'row', gap: 4, marginBottom: 4 }}>
+    <View style={{ gap: Sp[1] }}>
+      <View style={{ flexDirection: 'row', gap: Sp[1], marginBottom: Sp[1] }}>
         {WEEKDAYS_FR.map((d, i) => (
           <View key={i} style={{ width: '14.28%', alignItems: 'center' }}>
-            <Text style={{ fontFamily: FontMono, fontSize: 8, color: theme.mute, letterSpacing: 1.0 }}>{d}</Text>
+            <Text style={{ fontFamily: FontMono, fontSize: Fs.xs, color: theme.mute, letterSpacing: Ls.t1 }}>{d}</Text>
           </View>
         ))}
       </View>
-      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 4 }}>
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: Sp[1] }}>
         {Array.from({ length: cells[0]?.dow ?? 0 }).map((_, i) => (
           <View key={`e${i}`} style={{ width: '14.28%' }} />
         ))}
@@ -122,18 +123,18 @@ function HijriCalendar({ hijriYear, hijriMonth, onSelect, selectedDate, todayStr
           return (
             <Touch key={hd} onPress={() => onSelect(gStr)} style={{ width: '14.28%' }}>
               <View style={[s.calCell, {
-                backgroundColor: isSelected ? theme.selected : isToday ? 'rgba(212,175,55,0.12)' : 'transparent',
-                borderColor: isToday ? theme.selected : holiday ? 'rgba(212,175,55,0.3)' : theme.borderSoft,
+                backgroundColor: isSelected ? theme.selected : isToday ? Clr.gold12 : 'transparent',
+                borderColor: isToday ? theme.selected : holiday ? Clr.gold30 : theme.borderSoft,
                 minHeight: 38,
               }]}>
-                <Text style={{ fontFamily: FontMono, fontSize: 12, fontWeight: FwValue, color: isSelected ? theme.bg : isToday ? theme.selected : theme.title, lineHeight: 14 }}>
+                <Text style={{ fontFamily: FontMono, fontSize: Fs.t12, fontWeight: FwValue, color: isSelected ? theme.bg : isToday ? theme.selected : theme.title, lineHeight: 14 }}>
                   {hd}
                 </Text>
-                <Text style={{ fontFamily: FontMono, fontSize: 8, color: isSelected ? theme.bg : theme.mute, lineHeight: 9 }}>
+                <Text style={{ fontFamily: FontMono, fontSize: Fs.xs, color: isSelected ? theme.bg : theme.mute, lineHeight: 9 }}>
                   {gd}
                 </Text>
                 {holiday && (
-                  <View style={{ width: 4, height: 4, backgroundColor: isSelected ? theme.bg : theme.selected, marginTop: 1 }} />
+                  <View style={{ width: 4, height: 4, backgroundColor: isSelected ? theme.bg : theme.selected, marginTop: Sp[0.25] }} />
                 )}
               </View>
             </Touch>
@@ -141,9 +142,9 @@ function HijriCalendar({ hijriYear, hijriMonth, onSelect, selectedDate, todayStr
         })}
       </View>
       {ISLAMIC_HOLIDAYS.filter(([m]) => m === hijriMonth).map(([, hd, name]) => (
-        <View key={`${hijriMonth}-${hd}`} style={{ flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 4 }}>
+        <View key={`${hijriMonth}-${hd}`} style={{ flexDirection: 'row', alignItems: 'center', gap: Sp[2], marginTop: Sp[1] }}>
           <View style={{ width: 4, height: 4, backgroundColor: theme.selected }} />
-          <Text style={{ fontFamily: FontMono, fontSize: 8, color: theme.selected, letterSpacing: 1.5 }}>
+          <Text style={{ fontFamily: FontMono, fontSize: Fs.xs, color: theme.selected, letterSpacing: Ls.t1_5 }}>
             {hd} — {name}
           </Text>
         </View>
@@ -370,14 +371,14 @@ export default function IslamScreen() {
   return (
     <View style={{ flex: 1 }}>
       <ScrollView
-        contentContainerStyle={{ paddingHorizontal: 24, paddingTop: 16, paddingBottom: 120 }}
+        contentContainerStyle={{ paddingHorizontal: Sp[6], paddingTop: Sp[4], paddingBottom: Sp[30] }}
         style={{ flex: 1, backgroundColor: theme.bg }}
         showsVerticalScrollIndicator={false}
       >
         <ScreenHeader title="ISLAM" />
 
         {/* Instruments */}
-        <View style={{ flexDirection: 'row', gap: 12, marginBottom: 16 }}>
+        <View style={{ flexDirection: 'row', gap: Sp[3], marginBottom: Sp[4] }}>
           <View style={{ flex: 1 }}>
             <InstrumentCard
               label="PRIÈRES"
@@ -407,16 +408,16 @@ export default function IslamScreen() {
           if (next) void schedulePrayerNotifications(prayerTimesForDate as Record<string, unknown>);
           else void cancelPrayerNotifications();
         }}>
-          <View style={[s.row, { justifyContent: 'space-between', marginBottom: 12, paddingHorizontal: 16, paddingVertical: 12, borderWidth: 1, borderColor: theme.border, backgroundColor: theme.surface }]}>
-            <Text style={{ fontFamily: FontSans, fontSize: 10, fontWeight: FwValue, color: theme.title, letterSpacing: 2.0 }}>RAPPELS PRIÈRES</Text>
-            <View style={{ width: 36, height: 20, borderRadius: 10, backgroundColor: notifEnabled ? theme.selected : 'rgba(255,255,255,0.12)' }}>
+          <View style={[s.row, { justifyContent: 'space-between', marginBottom: Sp[3], paddingHorizontal: Sp[4], paddingVertical: Sp[3], borderWidth: 1, borderColor: theme.border, backgroundColor: theme.surface }]}>
+            <Text style={{ fontFamily: FontSans, fontSize: Fs.md, fontWeight: FwValue, color: theme.title, letterSpacing: Ls.md_02 }}>RAPPELS PRIÈRES</Text>
+            <View style={{ width: 36, height: 20, borderRadius: 10, backgroundColor: notifEnabled ? theme.selected : Clr.white12 }}>
               <View style={{ position: 'absolute', top: 2, left: notifEnabled ? 18 : 2, width: 16, height: 16, borderRadius: 8, backgroundColor: theme.bg }} />
             </View>
           </View>
         </Touch>
 
         {/* Sélecteur de date */}
-        <View style={[s.row, { justifyContent: 'space-between', marginBottom: 12, padding: 12, borderWidth: 1, borderColor: theme.border, backgroundColor: theme.surface }]}>
+        <View style={[s.row, { justifyContent: 'space-between', marginBottom: Sp[3], padding: Sp[3], borderWidth: 1, borderColor: theme.border, backgroundColor: theme.surface }]}>
           <Touch onPress={() => {
             const d = new Date(selectedDate);
             d.setDate(d.getDate() - 1);
@@ -425,13 +426,13 @@ export default function IslamScreen() {
             <ChevronLeft size={18} color={theme.selected} />
           </Touch>
           <View style={{ alignItems: 'center' }}>
-            <Text style={{ fontFamily: FontMono, fontSize: 8, color: theme.mute, letterSpacing: 3.0 }}>
+            <Text style={{ fontFamily: FontMono, fontSize: Fs.xs, color: theme.mute, letterSpacing: Ls.md_03 }}>
               {isToday ? 'AUJOURD\'HUI' : selectedDate}
             </Text>
             {(() => {
               const [hy, hm, hd] = gToH(...(selectedDate.split('-').map(Number) as [number, number, number]));
               return (
-                <Text style={{ fontFamily: FontSans, fontSize: 13, fontWeight: FwValue, color: theme.title, letterSpacing: 0.7 }}>
+                <Text style={{ fontFamily: FontSans, fontSize: Fs.t13, fontWeight: FwValue, color: theme.title, letterSpacing: Ls.body_005 }}>
                   {hd} {HIJRI_MONTHS[hm - 1]} {hy}
                 </Text>
               );
@@ -447,11 +448,11 @@ export default function IslamScreen() {
         </View>
 
         {/* Chrono prières */}
-        <View style={[s.section, { borderColor: theme.border, marginBottom: 16 }]}>
-          <View style={[s.row, { justifyContent: 'space-between', paddingHorizontal: 16, paddingVertical: 12, borderBottomWidth: 1, borderBottomColor: theme.border }]}>
-            <Text style={{ fontFamily: FontSans, fontSize: 10, fontWeight: FwValue, color: theme.title, letterSpacing: 2.0 }}>CHRONO PRIÈRES</Text>
+        <View style={[s.section, { borderColor: theme.border, marginBottom: Sp[4] }]}>
+          <View style={[s.row, { justifyContent: 'space-between', paddingHorizontal: Sp[4], paddingVertical: Sp[3], borderBottomWidth: 1, borderBottomColor: theme.border }]}>
+            <Text style={{ fontFamily: FontSans, fontSize: Fs.md, fontWeight: FwValue, color: theme.title, letterSpacing: Ls.md_02 }}>CHRONO PRIÈRES</Text>
             {isPast && (
-              <Text style={{ fontFamily: FontSans, fontSize: 8, color: theme.mute }}>tap pour modifier</Text>
+              <Text style={{ fontFamily: FontSans, fontSize: Fs.xs, color: theme.mute }}>tap pour modifier</Text>
             )}
           </View>
           {PRAYER_ROWS.map(({ key, timeSource, type }) => {
@@ -471,36 +472,36 @@ export default function IslamScreen() {
             return (
               <View
                 key={key}
-                style={[s.row, { justifyContent: 'space-between', paddingHorizontal: 16, paddingVertical: 16, borderBottomWidth: 1, borderBottomColor: theme.borderSoft,
-                  backgroundColor: isNext ? 'rgba(212,175,55,0.06)' : done ? 'rgba(78,205,196,0.04)' : 'transparent',
+                style={[s.row, { justifyContent: 'space-between', paddingHorizontal: Sp[4], paddingVertical: Sp[4], borderBottomWidth: 1, borderBottomColor: theme.borderSoft,
+                  backgroundColor: isNext ? Clr.gold6 : done ? Clr.ok4 : 'transparent',
                 }]}
               >
-                <View style={[s.row, { flex: 1, gap: 12 }]}>
-                  <View style={{ width: 3, height: 32, backgroundColor: done ? theme.statusOk : isNext ? theme.selected : 'rgba(237,232,226,0.12)' }} />
-                  <View style={{ gap: 2 }}>
-                    <Text style={{ fontFamily: FontSans, fontSize: 11, fontWeight: FwValue, letterSpacing: 1.65, textTransform: 'uppercase',
+                <View style={[s.row, { flex: 1, gap: Sp[3] }]}>
+                  <View style={{ width: 3, height: 32, backgroundColor: done ? theme.statusOk : isNext ? theme.selected : Clr.cream12 }} />
+                  <View style={{ gap: Sp[0.5] }}>
+                    <Text style={{ fontFamily: FontSans, fontSize: Fs.lg, fontWeight: FwValue, letterSpacing: Ls.t1_65, textTransform: 'uppercase',
                       color: done ? theme.statusOk : isNext ? theme.selected : theme.title }}>
                       {SpiritualService.translatePrayer(key)}
                     </Text>
-                    <View style={[s.row, { gap: 8 }]}>
+                    <View style={[s.row, { gap: Sp[2] }]}>
                       {badge && (
-                        <View style={{ borderWidth: 1, borderColor: badgeColor, paddingHorizontal: 4, paddingVertical: 1 }}>
-                          <Text style={{ fontFamily: FontMono, fontSize: 7, fontWeight: FwValue, letterSpacing: 2.0, color: badgeColor }}>{badge}</Text>
+                        <View style={{ borderWidth: 1, borderColor: badgeColor, paddingHorizontal: Sp[1], paddingVertical: Sp[0.25] }}>
+                          <Text style={{ fontFamily: FontMono, fontSize: Fs.xxs, fontWeight: FwValue, letterSpacing: Ls.md_02, color: badgeColor }}>{badge}</Text>
                         </View>
                       )}
-                      <Text style={{ fontFamily: FontMono, fontSize: 9, color: theme.mute, letterSpacing: 1.0 }}>
+                      <Text style={{ fontFamily: FontMono, fontSize: Fs.sm, color: theme.mute, letterSpacing: Ls.t1 }}>
                         THÉO {theoLabel}
                       </Text>
                     </View>
                   </View>
                 </View>
 
-                <View style={[s.row, { gap: 12 }]}>
+                <View style={[s.row, { gap: Sp[3] }]}>
                   {isInfo ? (
-                    <Text style={{ fontFamily: FontMono, fontSize: 18, fontWeight: FwValue, color: theme.mute }}>{theoLabel}</Text>
+                    <Text style={{ fontFamily: FontMono, fontSize: Fs.t18, fontWeight: FwValue, color: theme.mute }}>{theoLabel}</Text>
                   ) : done ? (
                     <>
-                      <Text style={{ fontFamily: FontMono, fontSize: 16, fontWeight: FwValue, color: theme.statusOk }}>{realTime ?? '--:--'}</Text>
+                      <Text style={{ fontFamily: FontMono, fontSize: Fs.base, fontWeight: FwValue, color: theme.statusOk }}>{realTime ?? '--:--'}</Text>
                       <Touch onPress={() => { void prayerStore.toggle(key as PrayerName); setDraftTime(key, ''); }} disabled={!canToggle}>
                         <CheckCircle2 size={20} color={theme.statusOk} />
                       </Touch>
@@ -514,7 +515,7 @@ export default function IslamScreen() {
                         keyboardType="numbers-and-punctuation"
                         placeholder="HH:MM"
                         placeholderTextColor={theme.mute}
-                        style={{ fontFamily: FontMono, fontSize: 14, fontWeight: FwValue, color: theme.title, backgroundColor: 'transparent', borderWidth: 1, borderColor: theme.borderSoft, paddingHorizontal: 6, paddingVertical: 4, width: 72, textAlign: 'center' }}
+                        style={{ fontFamily: FontMono, fontSize: Fs.body, fontWeight: FwValue, color: theme.title, backgroundColor: 'transparent', borderWidth: 1, borderColor: theme.borderSoft, paddingHorizontal: Sp[1.5], paddingVertical: Sp[1], width: 72, textAlign: 'center' }}
                       />
                       <Touch onPress={() => { if (canToggle) void prayerStore.toggle(key as PrayerName, draftValue); }} disabled={!canToggle}>
                         {isNext ? (
@@ -532,54 +533,54 @@ export default function IslamScreen() {
         </View>
 
         {/* Qibla — prompt d'activation masqué quand la boussole est ouverte */}
-        {!showQibla && <Touch onPress={() => void activateQibla()} style={{ marginBottom: 16 }}>
-          <View style={[s.row, { gap: 16, padding: 16, borderWidth: 1, borderColor: 'rgba(212,175,55,0.25)', backgroundColor: 'rgba(212,175,55,0.04)' }]}>
-            <View style={{ padding: 12, borderWidth: 1, borderColor: theme.selected, backgroundColor: 'rgba(212,175,55,0.1)' }}>
+        {!showQibla && <Touch onPress={() => void activateQibla()} style={{ marginBottom: Sp[4] }}>
+          <View style={[s.row, { gap: Sp[4], padding: Sp[4], borderWidth: 1, borderColor: Clr.gold25, backgroundColor: Clr.gold4 }]}>
+            <View style={{ padding: Sp[3], borderWidth: 1, borderColor: theme.selected, backgroundColor: Clr.gold10 }}>
               <Compass size={22} color={theme.selected} />
             </View>
-            <Text style={{ fontFamily: FontSans, fontSize: 11, fontWeight: FwValue, color: theme.selected, letterSpacing: 2.2 }}>INSTRUMENT DE QIBLA</Text>
+            <Text style={{ fontFamily: FontSans, fontSize: Fs.lg, fontWeight: FwValue, color: theme.selected, letterSpacing: Ls.lg_02 }}>INSTRUMENT DE QIBLA</Text>
           </View>
         </Touch>}
 
         {showQibla && (
-          <View style={[s.section, { borderColor: theme.border, backgroundColor: theme.surface, alignItems: 'center', padding: 32, marginBottom: 16, overflow: 'hidden' }]}>
+          <View style={[s.section, { borderColor: theme.border, backgroundColor: theme.surface, alignItems: 'center', padding: Sp[8], marginBottom: Sp[4], overflow: 'hidden' }]}>
             {locationStatus === 'loading' ? (
-              <View style={{ alignItems: 'center', gap: 16, paddingVertical: 32 }}>
+              <View style={{ alignItems: 'center', gap: Sp[4], paddingVertical: Sp[8] }}>
                 <Compass size={32} color={theme.selected} />
-                <Text style={{ fontFamily: FontMono, fontSize: 10, color: theme.mute, letterSpacing: 3.0 }}>ACQUISITION GPS...</Text>
+                <Text style={{ fontFamily: FontMono, fontSize: Fs.md, color: theme.mute, letterSpacing: Ls.md_03 }}>ACQUISITION GPS...</Text>
               </View>
             ) : (
               <>
-                <View style={{ width: 208, height: 208, borderRadius: 104, borderWidth: 1, borderColor: 'rgba(255,255,255,0.10)', backgroundColor: 'rgba(255,255,255,0.02)', alignItems: 'center', justifyContent: 'center' }}>
-                  <Text style={{ position: 'absolute', top: 8, fontFamily: FontMono, fontSize: 8, fontWeight: FwValue, color: theme.title }}>N</Text>
-                  <Text style={{ position: 'absolute', bottom: 8, fontFamily: FontMono, fontSize: 8, fontWeight: FwValue, color: 'rgba(255,255,255,0.2)' }}>S</Text>
-                  <Text style={{ position: 'absolute', right: 8, fontFamily: FontMono, fontSize: 8, fontWeight: FwValue, color: 'rgba(255,255,255,0.2)' }}>E</Text>
-                  <Text style={{ position: 'absolute', left: 8, fontFamily: FontMono, fontSize: 8, fontWeight: FwValue, color: 'rgba(255,255,255,0.2)' }}>O</Text>
+                <View style={{ width: 208, height: 208, borderRadius: 104, borderWidth: 1, borderColor: Clr.white10, backgroundColor: Clr.white2, alignItems: 'center', justifyContent: 'center' }}>
+                  <Text style={{ position: 'absolute', top: 8, fontFamily: FontMono, fontSize: Fs.xs, fontWeight: FwValue, color: theme.title }}>N</Text>
+                  <Text style={{ position: 'absolute', bottom: 8, fontFamily: FontMono, fontSize: Fs.xs, fontWeight: FwValue, color: Clr.white20 }}>S</Text>
+                  <Text style={{ position: 'absolute', right: 8, fontFamily: FontMono, fontSize: Fs.xs, fontWeight: FwValue, color: Clr.white20 }}>E</Text>
+                  <Text style={{ position: 'absolute', left: 8, fontFamily: FontMono, fontSize: Fs.xs, fontWeight: FwValue, color: Clr.white20 }}>O</Text>
                   <View style={{ position: 'absolute', width: 4, height: 140, alignItems: 'center', transform: [{ rotate: `${northRot}deg` }] }}>
                     <View style={{ width: 4, height: 70, backgroundColor: theme.title, opacity: 0.7 }} />
-                    <View style={{ width: 4, height: 70, backgroundColor: 'rgba(255,255,255,0.15)' }} />
+                    <View style={{ width: 4, height: 70, backgroundColor: Clr.white15 }} />
                   </View>
                   <View style={{ position: 'absolute', width: 3, height: 140, alignItems: 'center', transform: [{ rotate: `${qiblaRot}deg` }] }}>
                     <View style={{ width: 3, height: 70, backgroundColor: theme.selected }} />
-                    <View style={{ width: 3, height: 70, backgroundColor: 'rgba(212,175,55,0.2)' }} />
+                    <View style={{ width: 3, height: 70, backgroundColor: Clr.gold20 }} />
                   </View>
                   <View style={{ width: 52, height: 52, borderRadius: 26, backgroundColor: theme.bg, borderWidth: 2, borderColor: theme.selected, alignItems: 'center', justifyContent: 'center', zIndex: 20 }}>
-                    <Text style={{ fontFamily: FontMono, fontSize: 11, fontWeight: FwValue, color: theme.selected }}>{Math.round(qiblaAngle)}°</Text>
+                    <Text style={{ fontFamily: FontMono, fontSize: Fs.lg, fontWeight: FwValue, color: theme.selected }}>{Math.round(qiblaAngle)}°</Text>
                   </View>
                 </View>
-                <View style={[s.row, { gap: 16, marginTop: 24 }]}>
-                  <View style={[s.row, { gap: 8 }]}>
+                <View style={[s.row, { gap: Sp[4], marginTop: Sp[6] }]}>
+                  <View style={[s.row, { gap: Sp[2] }]}>
                     <View style={{ width: 12, height: 3, backgroundColor: theme.title, opacity: 0.7 }} />
-                    <Text style={{ fontFamily: FontMono, fontSize: 8, color: theme.mute, letterSpacing: 2.0 }}>NORD</Text>
+                    <Text style={{ fontFamily: FontMono, fontSize: Fs.xs, color: theme.mute, letterSpacing: Ls.md_02 }}>NORD</Text>
                   </View>
-                  <View style={[s.row, { gap: 8 }]}>
+                  <View style={[s.row, { gap: Sp[2] }]}>
                     <View style={{ width: 12, height: 3, backgroundColor: theme.selected }} />
-                    <Text style={{ fontFamily: FontMono, fontSize: 8, color: theme.selected, letterSpacing: 2.0 }}>QIBLA</Text>
+                    <Text style={{ fontFamily: FontMono, fontSize: Fs.xs, color: theme.selected, letterSpacing: Ls.md_02 }}>QIBLA</Text>
                   </View>
                 </View>
-                <View style={[s.row, { gap: 8, marginTop: 12 }]}>
+                <View style={[s.row, { gap: Sp[2], marginTop: Sp[3] }]}>
                   <View style={{ width: 6, height: 6, backgroundColor: locationStatus === 'ok' ? theme.statusOk : locationStatus === 'cached' ? theme.selected : theme.statusWarn }} />
-                  <Text style={{ fontFamily: FontMono, fontSize: 9, color: theme.mute, letterSpacing: 2.0 }}>
+                  <Text style={{ fontFamily: FontMono, fontSize: Fs.sm, color: theme.mute, letterSpacing: Ls.md_02 }}>
                     {locationStatus === 'ok' ? 'GPS ACTIF · MAGNÉTOMÈTRE ACTIF' : locationStatus === 'cached' ? 'POSITION MÉMORISÉE · MAGNÉTOMÈTRE ACTIF' : 'POSITION PAR DÉFAUT · MAGNÉTOMÈTRE ACTIF'}
                   </Text>
                 </View>
@@ -589,27 +590,27 @@ export default function IslamScreen() {
         )}
 
         {/* Calendrier hégirien */}
-        <View style={[s.section, { borderColor: theme.border, marginBottom: 16, overflow: 'hidden' }]}>
+        <View style={[s.section, { borderColor: theme.border, marginBottom: Sp[4], overflow: 'hidden' }]}>
           <View style={[s.row, { borderBottomWidth: 1, borderBottomColor: theme.border }]}>
             {(['month', 'year'] as const).map(v => (
               <Touch key={v} onPress={() => setCalView(v)} style={{ flex: 1 }}>
                 <View style={[s.calTab, { borderBottomWidth: 2, borderBottomColor: calView === v ? theme.selected : 'transparent', opacity: calView === v ? 1 : 0.4 }]}>
-                  <Text style={{ fontFamily: FontMono, fontSize: 9, fontWeight: FwValue, color: calView === v ? theme.title : theme.mute, letterSpacing: 2.5 }}>
+                  <Text style={{ fontFamily: FontMono, fontSize: Fs.sm, fontWeight: FwValue, color: calView === v ? theme.title : theme.mute, letterSpacing: Ls.t2_5 }}>
                     {v === 'month' ? 'MOIS' : 'ANNÉE'}
                   </Text>
                 </View>
               </Touch>
             ))}
           </View>
-          <View style={[s.row, { justifyContent: 'space-between', paddingHorizontal: 16, paddingVertical: 12, borderBottomWidth: 1, borderBottomColor: theme.border }]}>
+          <View style={[s.row, { justifyContent: 'space-between', paddingHorizontal: Sp[4], paddingVertical: Sp[3], borderBottomWidth: 1, borderBottomColor: theme.border }]}>
             <Touch onPress={prevMonth} style={[s.navBtn, { backgroundColor: theme.surfaceDim, borderColor: theme.border }]}>
               <ChevronLeft size={14} color={theme.mute} />
             </Touch>
             <View style={{ alignItems: 'center' }}>
-              <Text style={{ fontFamily: FontMono, fontSize: 10, fontWeight: FwValue, color: theme.title, letterSpacing: 2.5 }}>
+              <Text style={{ fontFamily: FontMono, fontSize: Fs.md, fontWeight: FwValue, color: theme.title, letterSpacing: Ls.t2_5 }}>
                 {(HIJRI_MONTHS[hijriMonth - 1] ?? '').toUpperCase()}
               </Text>
-              <Text style={{ fontFamily: FontMono, fontSize: 8, fontWeight: FwBody, color: theme.selected, letterSpacing: 3.0 }}>
+              <Text style={{ fontFamily: FontMono, fontSize: Fs.xs, fontWeight: FwBody, color: theme.selected, letterSpacing: Ls.md_03 }}>
                 {hijriYear}
               </Text>
             </View>
@@ -618,7 +619,7 @@ export default function IslamScreen() {
             </Touch>
           </View>
 
-          <View style={{ padding: 16 }}>
+          <View style={{ padding: Sp[4] }}>
             {calView === 'month' ? (
               <HijriCalendar
                 hijriYear={hijriYear}
@@ -628,7 +629,7 @@ export default function IslamScreen() {
                 todayStr={todayStr}
               />
             ) : (
-              <View style={{ gap: 8 }}>
+              <View style={{ gap: Sp[2] }}>
                 {Array.from({ length: 12 }, (_, i) => {
                   const hm = i + 1;
                   const monthName = HIJRI_MONTHS[i];
@@ -638,18 +639,18 @@ export default function IslamScreen() {
                   const holidays = ISLAMIC_HOLIDAYS.filter(([m]) => m === hm);
                   return (
                     <Touch key={hm} onPress={() => { setHijriMonth(hm); setCalView('month'); }}>
-                      <View style={[s.row, { justifyContent: 'space-between', alignItems: 'flex-start', padding: 12, borderWidth: 1,
+                      <View style={[s.row, { justifyContent: 'space-between', alignItems: 'flex-start', padding: Sp[3], borderWidth: 1,
                         borderColor: hm === hijriMonth ? theme.selected : theme.border,
-                        backgroundColor: hm === hijriMonth ? 'rgba(212,175,55,0.06)' : 'transparent',
+                        backgroundColor: hm === hijriMonth ? Clr.gold6 : 'transparent',
                       }]}>
                         <View>
-                          <Text style={{ fontFamily: FontSans, fontSize: 12, fontWeight: FwValue, color: hm === hijriMonth ? theme.selected : theme.title, letterSpacing: 1.2 }}>{monthName}</Text>
-                          <Text style={{ fontFamily: FontMono, fontSize: 8, color: theme.mute, marginTop: 2 }}>{gregLabel}</Text>
+                          <Text style={{ fontFamily: FontSans, fontSize: Fs.t12, fontWeight: FwValue, color: hm === hijriMonth ? theme.selected : theme.title, letterSpacing: Ls.t1_2 }}>{monthName}</Text>
+                          <Text style={{ fontFamily: FontMono, fontSize: Fs.xs, color: theme.mute, marginTop: Sp[0.5] }}>{gregLabel}</Text>
                         </View>
                         {holidays.length > 0 && (
-                          <View style={{ alignItems: 'flex-end', gap: 4 }}>
+                          <View style={{ alignItems: 'flex-end', gap: Sp[1] }}>
                             {holidays.map(([, hd, name]) => (
-                              <Text key={`${hm}-${hd}`} style={{ fontFamily: FontMono, fontSize: 8, color: theme.selected, letterSpacing: 1.0 }}>{hd} {name}</Text>
+                              <Text key={`${hm}-${hd}`} style={{ fontFamily: FontMono, fontSize: Fs.xs, color: theme.selected, letterSpacing: Ls.t1 }}>{hd} {name}</Text>
                             ))}
                           </View>
                         )}
@@ -663,11 +664,11 @@ export default function IslamScreen() {
         </View>
 
         {/* Wird coranique */}
-        <View style={[s.section, { borderColor: theme.border, marginBottom: 16, overflow: 'hidden' }]}>
-          <View style={[s.row, { justifyContent: 'space-between', paddingHorizontal: 16, paddingVertical: 12, borderBottomWidth: 1, borderBottomColor: theme.border }]}>
-            <Text style={{ fontFamily: FontSans, fontSize: 10, fontWeight: FwValue, color: theme.title, letterSpacing: 2.0 }}>WIRD CORANIQUE</Text>
-            <View style={[s.row, { gap: 12 }]}>
-              <Text style={{ fontFamily: FontMono, fontSize: 9, color: theme.selected, letterSpacing: 2.0 }}>
+        <View style={[s.section, { borderColor: theme.border, marginBottom: Sp[4], overflow: 'hidden' }]}>
+          <View style={[s.row, { justifyContent: 'space-between', paddingHorizontal: Sp[4], paddingVertical: Sp[3], borderBottomWidth: 1, borderBottomColor: theme.border }]}>
+            <Text style={{ fontFamily: FontSans, fontSize: Fs.md, fontWeight: FwValue, color: theme.title, letterSpacing: Ls.md_02 }}>WIRD CORANIQUE</Text>
+            <View style={[s.row, { gap: Sp[3] }]}>
+              <Text style={{ fontFamily: FontMono, fontSize: Fs.sm, color: theme.selected, letterSpacing: Ls.md_02 }}>
                 {quranSessionStore.totalAyahs} VERSETS
               </Text>
               <TrendingUp size={14} color={theme.selected} />
@@ -675,33 +676,33 @@ export default function IslamScreen() {
           </View>
 
           {quranStore.progress && (
-            <View style={[s.row, { justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: 16, paddingVertical: 12, borderBottomWidth: 1, borderBottomColor: theme.border }]}>
+            <View style={[s.row, { justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: Sp[4], paddingVertical: Sp[3], borderBottomWidth: 1, borderBottomColor: theme.border }]}>
               <View>
-                <Text style={{ fontFamily: FontMono, fontSize: 7, color: theme.mute, letterSpacing: 2.0, marginBottom: 2 }}>SOURATE · VERSET</Text>
-                <Text style={{ fontFamily: FontMono, fontSize: 16, fontWeight: FwValue, color: theme.title }}>
+                <Text style={{ fontFamily: FontMono, fontSize: Fs.xxs, color: theme.mute, letterSpacing: Ls.md_02, marginBottom: Sp[0.5] }}>SOURATE · VERSET</Text>
+                <Text style={{ fontFamily: FontMono, fontSize: Fs.base, fontWeight: FwValue, color: theme.title }}>
                   S{quranStore.progress.currentSurah} · V{quranStore.progress.currentAyah}
                 </Text>
               </View>
               <View style={{ alignItems: 'flex-end' }}>
-                <Text style={{ fontFamily: FontMono, fontSize: 7, color: theme.mute, letterSpacing: 2.0, marginBottom: 2 }}>TOTAL GLOBAL</Text>
-                <Text style={{ fontFamily: FontMono, fontSize: 16, fontWeight: FwValue, color: theme.selected }}>
+                <Text style={{ fontFamily: FontMono, fontSize: Fs.xxs, color: theme.mute, letterSpacing: Ls.md_02, marginBottom: Sp[0.5] }}>TOTAL GLOBAL</Text>
+                <Text style={{ fontFamily: FontMono, fontSize: Fs.base, fontWeight: FwValue, color: theme.selected }}>
                   {quranStore.progress.totalAyahsRead}
-                  <Text style={{ fontSize: 9, color: theme.mute, fontWeight: FwBody }}> versets</Text>
+                  <Text style={{ fontSize: Fs.sm, color: theme.mute, fontWeight: FwBody }}> versets</Text>
                 </Text>
               </View>
             </View>
           )}
 
           {canEdit && (
-            <View style={{ paddingHorizontal: 16, paddingVertical: 16, borderBottomWidth: 1, borderBottomColor: theme.border }}>
-              <View style={[s.row, { gap: 8, alignItems: 'center' }]}>
+            <View style={{ paddingHorizontal: Sp[4], paddingVertical: Sp[4], borderBottomWidth: 1, borderBottomColor: theme.border }}>
+              <View style={[s.row, { gap: Sp[2], alignItems: 'center' }]}>
                 <RNTextInput
                   keyboardType="numeric"
                   placeholder="versets"
                   value={wirdAyahs}
                   onChangeText={v => { setWirdAyahs(v); if (wirdError) setWirdError(null); }}
                   placeholderTextColor={theme.mute}
-                  style={{ flex: 1, fontFamily: FontMono, fontSize: 14, fontWeight: FwValue, color: theme.title, backgroundColor: 'transparent', borderWidth: 1, borderColor: theme.borderSoft, paddingHorizontal: 10, paddingVertical: 8, textAlign: 'center' }}
+                  style={{ flex: 1, fontFamily: FontMono, fontSize: Fs.body, fontWeight: FwValue, color: theme.title, backgroundColor: 'transparent', borderWidth: 1, borderColor: theme.borderSoft, paddingHorizontal: Sp[2.5], paddingVertical: Sp[2], textAlign: 'center' }}
                 />
                 <RNTextInput
                   keyboardType="numbers-and-punctuation"
@@ -709,7 +710,7 @@ export default function IslamScreen() {
                   onChangeText={v => { setWirdTime(v); if (wirdError) setWirdError(null); }}
                   placeholder="HH:MM"
                   placeholderTextColor={theme.mute}
-                  style={{ fontFamily: FontMono, fontSize: 14, fontWeight: FwValue, color: theme.title, backgroundColor: 'transparent', borderWidth: 1, borderColor: theme.borderSoft, paddingHorizontal: 8, paddingVertical: 8, width: 84 }}
+                  style={{ fontFamily: FontMono, fontSize: Fs.body, fontWeight: FwValue, color: theme.title, backgroundColor: 'transparent', borderWidth: 1, borderColor: theme.borderSoft, paddingHorizontal: Sp[2], paddingVertical: Sp[2], width: 84 }}
                 />
                 <Touch
                   onPress={async () => {
@@ -722,13 +723,13 @@ export default function IslamScreen() {
                     const now = new Date();
                     setWirdTime(`${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`);
                   }}
-                  style={{ padding: 12, backgroundColor: theme.selected, flexShrink: 0 }}
+                  style={{ padding: Sp[3], backgroundColor: theme.selected, flexShrink: 0 }}
                 >
                   <Plus size={18} color={theme.bg} />
                 </Touch>
               </View>
               {wirdError && (
-                <Text style={{ fontFamily: FontMono, fontSize: 9, color: theme.danger, letterSpacing: 1.0, marginTop: 6 }}>
+                <Text style={{ fontFamily: FontMono, fontSize: Fs.sm, color: theme.danger, letterSpacing: Ls.t1, marginTop: Sp[1.5] }}>
                   {wirdError}
                 </Text>
               )}
@@ -737,28 +738,28 @@ export default function IslamScreen() {
 
           <View>
             {quranSessionStore.loading ? (
-              <View style={{ paddingVertical: 24, alignItems: 'center', justifyContent: 'center' }}>
-                <Text style={{ fontFamily: FontMono, fontSize: 9, color: theme.mute, letterSpacing: 2.0 }}>CHARGEMENT...</Text>
+              <View style={{ paddingVertical: Sp[6], alignItems: 'center', justifyContent: 'center' }}>
+                <Text style={{ fontFamily: FontMono, fontSize: Fs.sm, color: theme.mute, letterSpacing: Ls.md_02 }}>CHARGEMENT...</Text>
               </View>
             ) : quranSessionStore.sessions.length === 0 ? (
-              <View style={{ paddingVertical: 24, alignItems: 'center', gap: 8 }}>
-                <Text style={{ fontFamily: FontMono, fontSize: 9, color: theme.mute, letterSpacing: 2.0 }}>AUCUNE SESSION CE JOUR</Text>
+              <View style={{ paddingVertical: Sp[6], alignItems: 'center', gap: Sp[2] }}>
+                <Text style={{ fontFamily: FontMono, fontSize: Fs.sm, color: theme.mute, letterSpacing: Ls.md_02 }}>AUCUNE SESSION CE JOUR</Text>
               </View>
             ) : (
               quranSessionStore.sessions.map((session, i) => (
                 <View
                   key={`${session.timeHHMM}-${i}`}
-                  style={[s.row, { justifyContent: 'space-between', paddingHorizontal: 16, paddingVertical: 12, borderBottomWidth: 1, borderBottomColor: theme.borderSoft }]}
+                  style={[s.row, { justifyContent: 'space-between', paddingHorizontal: Sp[4], paddingVertical: Sp[3], borderBottomWidth: 1, borderBottomColor: theme.borderSoft }]}
                 >
-                  <View style={[s.row, { gap: 12 }]}>
+                  <View style={[s.row, { gap: Sp[3] }]}>
                     <View style={{ width: 3, height: 24, backgroundColor: theme.selected }} />
-                    <Text style={{ fontFamily: FontMono, fontSize: 12, fontWeight: FwValue, color: theme.mute, letterSpacing: 1.5 }}>
+                    <Text style={{ fontFamily: FontMono, fontSize: Fs.t12, fontWeight: FwValue, color: theme.mute, letterSpacing: Ls.t1_5 }}>
                       {session.timeHHMM}
                     </Text>
                   </View>
-                  <Text style={{ fontFamily: FontMono, fontSize: 14, fontWeight: FwValue, color: theme.title }}>
+                  <Text style={{ fontFamily: FontMono, fontSize: Fs.body, fontWeight: FwValue, color: theme.title }}>
                     {session.ayahsRead}
-                    <Text style={{ fontSize: 9, color: theme.mute, fontWeight: FwBody }}> versets</Text>
+                    <Text style={{ fontSize: Fs.sm, color: theme.mute, fontWeight: FwBody }}> versets</Text>
                   </Text>
                 </View>
               ))
@@ -767,41 +768,41 @@ export default function IslamScreen() {
         </View>
 
         {/* Vocabulaire */}
-        <View style={[s.section, { borderColor: theme.border, marginBottom: 32, overflow: 'hidden' }]}>
-          <View style={[s.row, { justifyContent: 'space-between', paddingHorizontal: 16, paddingVertical: 12, borderBottomWidth: 1, borderBottomColor: theme.border }]}>
-            <Text style={{ fontFamily: FontSans, fontSize: 10, fontWeight: FwValue, color: theme.title, letterSpacing: 2.0 }}>VOCABULAIRE</Text>
-            <View style={[s.row, { gap: 8 }]}>
+        <View style={[s.section, { borderColor: theme.border, marginBottom: Sp[8], overflow: 'hidden' }]}>
+          <View style={[s.row, { justifyContent: 'space-between', paddingHorizontal: Sp[4], paddingVertical: Sp[3], borderBottomWidth: 1, borderBottomColor: theme.border }]}>
+            <Text style={{ fontFamily: FontSans, fontSize: Fs.md, fontWeight: FwValue, color: theme.title, letterSpacing: Ls.md_02 }}>VOCABULAIRE</Text>
+            <View style={[s.row, { gap: Sp[2] }]}>
               <BookOpen size={13} color={theme.mute} />
               <Touch onPress={pickNewWord}>
                 <RefreshCcw size={13} color={theme.mute} />
               </Touch>
             </View>
           </View>
-          <View style={{ padding: 24 }}>
+          <View style={{ padding: Sp[6] }}>
             {currentWord ? (
               <View style={{ alignItems: 'center' }}>
-                <Text style={{ fontFamily: FontMono, fontSize: 8, color: theme.selected, letterSpacing: 3.2, marginBottom: 16, opacity: 0.6 }}>
+                <Text style={{ fontFamily: FontMono, fontSize: Fs.xs, color: theme.selected, letterSpacing: Ls.t3_2, marginBottom: Sp[4], opacity: 0.6 }}>
                   {currentWord.category?.toUpperCase()}
                 </Text>
-                <Text style={{ fontFamily: FontSans, fontSize: 20, fontWeight: FwValue, color: theme.title, textAlign: 'center', marginBottom: 24, letterSpacing: 0.7 }}>
+                <Text style={{ fontFamily: FontSans, fontSize: Fs.t20, fontWeight: FwValue, color: theme.title, textAlign: 'center', marginBottom: Sp[6], letterSpacing: Ls.body_005 }}>
                   {currentWord.fr}
                 </Text>
                 {!showAnswer ? (
-                  <Touch onPress={() => setShowAnswer(true)} style={{ width: '100%', alignItems: 'center', justifyContent: 'center', paddingVertical: 12, backgroundColor: theme.selected }}>
-                    <Text style={{ fontFamily: FontMono, fontSize: 10, fontWeight: FwValue, color: theme.bg, letterSpacing: 3.0 }}>RÉVÉLER</Text>
+                  <Touch onPress={() => setShowAnswer(true)} style={{ width: '100%', alignItems: 'center', justifyContent: 'center', paddingVertical: Sp[3], backgroundColor: theme.selected }}>
+                    <Text style={{ fontFamily: FontMono, fontSize: Fs.md, fontWeight: FwValue, color: theme.bg, letterSpacing: Ls.md_03 }}>RÉVÉLER</Text>
                   </Touch>
                 ) : (
                   <View style={{ alignItems: 'center', width: '100%' }}>
-                    <Text style={{ fontFamily: FontSans, fontSize: 52, fontWeight: FwValue, color: theme.selected, marginBottom: 8 }}>{currentWord.ar}</Text>
-                    <Text style={{ fontFamily: FontMono, fontSize: 10, color: theme.mute, letterSpacing: 3.0 }}>
+                    <Text style={{ fontFamily: FontSans, fontSize: Fs.t52, fontWeight: FwValue, color: theme.selected, marginBottom: Sp[2] }}>{currentWord.ar}</Text>
+                    <Text style={{ fontFamily: FontMono, fontSize: Fs.md, color: theme.mute, letterSpacing: Ls.md_03 }}>
                       [{currentWord.phonetic?.toUpperCase()}]
                     </Text>
                   </View>
                 )}
               </View>
             ) : (
-              <View style={{ paddingVertical: 48, alignItems: 'center', justifyContent: 'center' }}>
-                <Text style={{ fontFamily: FontMono, fontSize: 10, color: theme.mute, letterSpacing: 2.0 }}>CHARGEMENT...</Text>
+              <View style={{ paddingVertical: Sp[12], alignItems: 'center', justifyContent: 'center' }}>
+                <Text style={{ fontFamily: FontMono, fontSize: Fs.md, color: theme.mute, letterSpacing: Ls.md_02 }}>CHARGEMENT...</Text>
               </View>
             )}
           </View>
@@ -814,7 +815,7 @@ export default function IslamScreen() {
 const s = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center' },
   section: { borderWidth: 1 },
-  calCell: { alignItems: 'center', paddingVertical: 4, borderWidth: 1 },
-  calTab: { paddingVertical: 12, alignItems: 'center', justifyContent: 'center' },
+  calCell: { alignItems: 'center', paddingVertical: Sp[1], borderWidth: 1 },
+  calTab: { paddingVertical: Sp[3], alignItems: 'center', justifyContent: 'center' },
   navBtn: { width: 32, height: 32, alignItems: 'center', justifyContent: 'center', borderWidth: 1 },
 });

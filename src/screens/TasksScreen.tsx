@@ -60,7 +60,7 @@ export default function TasksScreen() {
   return (
     <View style={{ flex: 1, backgroundColor: theme.bg }}>
       <ScrollView
-        contentContainerStyle={{ paddingBottom: 150, paddingTop: insets.top + Sp[2] }}
+        contentContainerStyle={{ paddingBottom: Sp[37.5], paddingTop: insets.top + Sp[2] }}
         style={{ flex: 1, backgroundColor: theme.bg }}
         showsVerticalScrollIndicator={false}
       >
@@ -260,7 +260,7 @@ const s = StyleSheet.create({
   searchInput: { flex: 1, fontFamily: FontMono, fontSize: Fs.lg, fontWeight: Fw.value, letterSpacing: Ls.lg_02, textTransform: 'uppercase' },
 
   filterLabel: { fontFamily: FontMono, fontSize: Fs.xxs, fontWeight: Fw.display, letterSpacing: Ls.xxs_02, textTransform: 'uppercase', paddingHorizontal: Sp[6], marginBottom: Sp[2] },
-  chip: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: Sp[4], paddingVertical: Sp[2], borderWidth: 1 },
+  chip: { flexDirection: 'row', alignItems: 'center', gap: Sp[1.5], paddingHorizontal: Sp[4], paddingVertical: Sp[2], borderWidth: 1 },
   chipDot: { width: 6, height: 6 },
   chipText: { fontFamily: FontMono, fontSize: Fs.sm, fontWeight: Fw.value, letterSpacing: Ls.sm_015, textTransform: 'uppercase' },
 
@@ -269,13 +269,13 @@ const s = StyleSheet.create({
   check: { paddingLeft: Sp[3], justifyContent: 'center' },
   rowTitle: { fontFamily: FontSans, fontSize: Fs.body, fontWeight: Fw.value, letterSpacing: Ls.body_005, textTransform: 'uppercase' },
   metaRow: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: Sp[3], marginTop: Sp[2] },
-  meta: { flexDirection: 'row', alignItems: 'center', gap: 5 },
+  meta: { flexDirection: 'row', alignItems: 'center', gap: Sp[1.25] },
   metaText: { fontFamily: FontMono, fontSize: Fs.xxs, fontWeight: Fw.value, letterSpacing: Ls.xxs_02, textTransform: 'uppercase' },
   tag: { fontFamily: FontMono, fontSize: Fs.xxs, fontWeight: Fw.value, letterSpacing: Ls.xxs_02 },
 
   del: { width: 38, alignItems: 'center', justifyContent: 'center', borderWidth: 1, alignSelf: 'center', height: 38 },
 
-  empty: { paddingVertical: 80, alignItems: 'center' },
+  empty: { paddingVertical: Sp[20], alignItems: 'center' },
   emptyText: { fontFamily: FontMono, fontSize: Fs.md, fontWeight: Fw.display, textTransform: 'uppercase', letterSpacing: Ls.md_02 },
 
   fab: { width: 56, height: 56, alignItems: 'center', justifyContent: 'center', borderWidth: 1 },

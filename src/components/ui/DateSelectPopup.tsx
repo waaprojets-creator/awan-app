@@ -153,11 +153,11 @@ export function DateSelectPopup({ value, onChange, max, min, label }: DateSelect
                   style={[
                     s.cell,
                     isSel && { backgroundColor: theme.selected },
-                    isToday && !isSel && { borderWidth: 1, borderColor: 'rgba(212,175,55,0.3)', backgroundColor: 'rgba(212,175,55,0.12)' },
+                    isToday && !isSel && { borderWidth: 1, borderColor: Clr.gold30, backgroundColor: Clr.gold12 },
                     { opacity: disabled ? 0.22 : 1 },
                   ]}
                 >
-                  <Text style={[s.cellText, { color: isSel ? '#000' : theme.title, fontWeight: isSel ? Fw.display : Fw.body }]}>
+                  <Text style={[s.cellText, { color: isSel ? Clr.black : theme.title, fontWeight: isSel ? Fw.display : Fw.body }]}>
                     {day}
                   </Text>
                 </Touch>
@@ -172,7 +172,7 @@ export function DateSelectPopup({ value, onChange, max, min, label }: DateSelect
 
 const CELL_SIZE = 36;
 const s = StyleSheet.create({
-  row: { flexDirection: 'row', alignItems: 'center', gap: 4 },
+  row: { flexDirection: 'row', alignItems: 'center', gap: Sp[1] },
   navBtn: { width: 36, height: 36, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
   dateBtn: {
     flex: 1, height: 36, borderWidth: 1,
@@ -181,25 +181,25 @@ const s = StyleSheet.create({
   labelSmall: { fontFamily: FontMono, fontSize: Fs.xs, fontWeight: Fw.value, letterSpacing: Ls.xs_02, textTransform: 'uppercase' },
   dateLabel: { fontFamily: FontMono, fontSize: Fs.lg, fontWeight: Fw.value, letterSpacing: Ls.sm_015, textTransform: 'uppercase' },
 
-  backdrop: { ...StyleSheet.absoluteFillObject, backgroundColor: 'rgba(0,0,0,0.5)' },
+  backdrop: { ...StyleSheet.absoluteFillObject, backgroundColor: Clr.black50 },
   calendar: {
     position: 'absolute',
     top: '50%',
     left: '50%',
-    marginLeft: -132,
-    marginTop: -160,
+    marginLeft: -Sp[33],
+    marginTop: -Sp[40],
     width: 264,
     borderWidth: 1,
-    padding: 12,
+    padding: Sp[3],
   },
-  monthHeader: { justifyContent: 'space-between', marginBottom: 8 },
+  monthHeader: { justifyContent: 'space-between', marginBottom: Sp[2] },
   monthBtn: { width: 28, height: 28, alignItems: 'center', justifyContent: 'center' },
-  monthLabel: { fontFamily: FontMono, fontSize: Fs.md, fontWeight: '800', letterSpacing: Ls.md_02, textTransform: 'uppercase' },
+  monthLabel: { fontFamily: FontMono, fontSize: Fs.md, fontWeight: Fw.heavy, letterSpacing: Ls.md_02, textTransform: 'uppercase' },
 
-  daysRow: { flexDirection: 'row', marginBottom: 4 },
+  daysRow: { flexDirection: 'row', marginBottom: Sp[1] },
   dayHeader: { width: CELL_SIZE, textAlign: 'center', fontFamily: FontMono, fontSize: Fs.sm, fontWeight: Fw.value, letterSpacing: Ls.sm_02 },
 
-  grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 2 },
+  grid: { flexDirection: 'row', flexWrap: 'wrap', gap: Sp[0.5] },
   cell: { width: CELL_SIZE, height: CELL_SIZE, alignItems: 'center', justifyContent: 'center' },
   cellEmpty: { width: CELL_SIZE, height: CELL_SIZE },
   cellText: { fontFamily: FontMono, fontSize: Fs.lg },

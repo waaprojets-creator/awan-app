@@ -1,3 +1,4 @@
+import { utcDateString } from '@/utils/date';
 import type { CoachContext } from '../types';
 import type { ForecastGenerator } from './types';
 import type { ForecastLatest } from '@/data/schemas/coach/forecast';
@@ -114,7 +115,7 @@ function nextMonday(date: string): string {
   const dow = d.getUTCDay(); // 0=Sun, 1=Mon
   const delta = dow === 0 ? 1 : ((8 - dow) % 7) || 7;
   d.setUTCDate(d.getUTCDate() + delta);
-  return d.toISOString().slice(0, 10);
+  return utcDateString(d);
 }
 
 function daysBetween(from: string, to: string): number {

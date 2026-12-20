@@ -2,7 +2,7 @@ import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import { useTheme } from '../../hooks/useTheme';
 import { FontSans } from '../../constants/typography';
-import { Fs, Fw, Ls } from '../../theme/tokens';
+import { Fs, Fw, Ls, Sp } from '../../theme/tokens';
 
 interface ScreenHeaderProps {
   tag?: string;
@@ -26,11 +26,11 @@ const s = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'baseline',
-    marginBottom: 24,
+    marginBottom: Sp[6],
   },
   title: {
     fontFamily: FontSans,
-    fontSize: 14,
+    fontSize: Fs.body,
     fontWeight: Fw.label,
     letterSpacing: Ls.body_005,
   },

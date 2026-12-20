@@ -2,7 +2,7 @@ import React, { useEffect, useState, useMemo } from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import { useTheme } from '../../hooks/useTheme';
 import { FontMono } from '../../constants/typography';
-import { Fs, Fw, Ls } from '../../theme/tokens';
+import { Fs, Fw, Ls, Sp } from '../../theme/tokens';
 import { Card } from '../../components/ui/Card';
 import { WidgetInfo } from '../../components/ui/WidgetInfo';
 import { InstrumentCard } from '../../components/ui/InstrumentCard';
@@ -54,7 +54,7 @@ export function PerfStabilityTab() {
   const liveErrors = perfMonitor.errorMessages;
 
   return (
-    <View style={{ gap: 24 }}>
+    <View style={{ gap: Sp[6] }}>
       <WidgetInfo
         id="Wx6"
         title="STABILITÉ"
@@ -84,7 +84,7 @@ export function PerfStabilityTab() {
           {liveErrors.length > 0 && (
             <Card variant="flat">
               <Text style={[s.sectionTitle, { color: theme.mute }]}>SESSION COURANTE</Text>
-              <View style={{ marginTop: 12, gap: 8 }}>
+              <View style={{ marginTop: Sp[3], gap: Sp[2] }}>
                 {liveErrors.map((msg, i) => (
                   <View key={i} style={s.errorRow}>
                     <Text style={[s.errorIdx, { color: theme.mute }]}>[{String(i + 1).padStart(2, '0')}]</Text>
@@ -104,7 +104,7 @@ export function PerfStabilityTab() {
           ) : (
             <Card variant="flat">
               <Text style={[s.sectionTitle, { color: theme.mute }]}>DERNIÈRES ERREURS</Text>
-              <View style={{ marginTop: 12, gap: 8 }}>
+              <View style={{ marginTop: Sp[3], gap: Sp[2] }}>
                 {recentErrors.map((msg, i) => (
                   <View key={i} style={s.errorRow}>
                     <Text style={[s.errorIdx, { color: theme.mute }]}>[{String(i + 1).padStart(2, '0')}]</Text>
@@ -121,10 +121,10 @@ export function PerfStabilityTab() {
 }
 
 const s = StyleSheet.create({
-  grid2: { flexDirection: 'row', gap: 12 },
+  grid2: { flexDirection: 'row', gap: Sp[3] },
   sectionTitle: { fontFamily: FontMono, fontSize: Fs.xs, fontWeight: Fw.display, textTransform: 'uppercase', letterSpacing: Ls.body_033 },
-  errorRow: { flexDirection: 'row', gap: 8, alignItems: 'flex-start' },
+  errorRow: { flexDirection: 'row', gap: Sp[2], alignItems: 'flex-start' },
   errorIdx: { fontFamily: FontMono, fontSize: Fs.xs, fontWeight: Fw.display, minWidth: 32 },
   errorMsg: { fontFamily: FontMono, fontSize: Fs.sm, flex: 1 },
-  noError: { fontFamily: FontMono, fontSize: Fs.sm, fontWeight: Fw.value, textAlign: 'center', paddingVertical: 12 },
+  noError: { fontFamily: FontMono, fontSize: Fs.sm, fontWeight: Fw.value, textAlign: 'center', paddingVertical: Sp[3] },
 });

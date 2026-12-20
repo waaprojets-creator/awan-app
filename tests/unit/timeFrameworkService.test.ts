@@ -1,6 +1,7 @@
 import { vi, describe, it, expect, beforeEach } from 'vitest';
 import type { SleepEntryLatest } from '../../src/data/schemas/sleep/sleepEntry';
 import type { ScheduleTaskLatest } from '../../src/data/schemas/planning/scheduleTask';
+import { ds } from '../../src/utils/date';
 
 // ─── Hoisted mocks (vi.hoisted runs before vi.mock hoisting) ─────────────────
 
@@ -55,7 +56,7 @@ function currentMonday(): string {
   const monday = new Date(now);
   monday.setDate(now.getDate() - (day - 1));
   monday.setHours(0, 0, 0, 0);
-  return monday.toISOString().slice(0, 10);
+  return ds(monday); // heure locale, comme le service (toISOString renvoyait le dimanche en Europe)
 }
 
 // ─── Tests ────────────────────────────────────────────────────────────────────
@@ -91,7 +92,7 @@ describe('buildWeekTimeFrame', () => {
   it('ignores sleep entries outside the current week', async () => {
     const old = new Date();
     old.setDate(old.getDate() - 10);
-    const oldStr = old.toISOString().slice(0, 10);
+    const oldStr = ds(old);
     mockGetAll.mockResolvedValue([makeSleep(oldStr, 8)]);
     const frame = await buildWeekTimeFrame(0);
     expect(frame.T_somatique).toBe(0);

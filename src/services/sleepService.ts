@@ -1,3 +1,4 @@
+import { ds } from '@/utils/date';
 import { getStorage } from '@/data/storage/storageService';
 import { migrateSleepEntry } from '@/data/schemas/sleep/sleepEntry';
 import type { SleepEntryLatest } from '@/data/schemas/sleep/sleepEntry';
@@ -32,7 +33,7 @@ export const SleepService = {
     const all = await SleepService.getAll();
     const cutoff = new Date();
     cutoff.setDate(cutoff.getDate() - 7);
-    const cutoffStr = cutoff.toISOString().slice(0, 10);
+    const cutoffStr = ds(cutoff);
     return all.filter(e => e.date >= cutoffStr);
   },
 

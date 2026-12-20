@@ -1,3 +1,4 @@
+import { Sp, Fs, Ls, Fw, Clr } from '../theme/tokens';
 import React, { Component, lazy, Suspense, useCallback, useEffect, useState } from 'react';
 import { ActivityIndicator, Alert, BackHandler, StyleSheet, Text, View } from 'react-native';
 import { NavigationContainer, useNavigationContainerRef } from '@react-navigation/native';
@@ -41,10 +42,10 @@ class ScreenErrorBoundary extends Component<{ children: React.ReactNode }, Error
   override render() {
     if (this.state.error) {
       return (
-        <View style={{ flex: 1, padding: 24 }}>
-          <View style={{ padding: 16, borderWidth: 1, borderColor: '#8A0C0C', backgroundColor: '#2A0A0A' }}>
-            <Text style={{ color: '#FF4B4B', fontWeight: '700', marginBottom: 8 }}>SYSTEM ERROR</Text>
-            <Text style={{ color: '#F8F5F2' }}>{this.state.error.message}</Text>
+        <View style={{ flex: 1, padding: Sp[6] }}>
+          <View style={{ padding: Sp[4], borderWidth: 1, borderColor: Clr.blood, backgroundColor: Clr.maroon }}>
+            <Text style={{ color: Clr.red, fontWeight: Fw.value, marginBottom: Sp[2] }}>SYSTEM ERROR</Text>
+            <Text style={{ color: Clr.paper }}>{this.state.error.message}</Text>
           </View>
         </View>
       );
@@ -151,8 +152,8 @@ export default function MainLayout() {
       >
         <View style={[s.root, { backgroundColor: theme.bg }]}>
           {showNetworkBanner && !isOnline && (
-            <View style={{ backgroundColor: theme.statusWarn, paddingVertical: 6, alignItems: 'center', zIndex: 9999 }}>
-              <Text style={{ fontSize: 11, fontWeight: '900', color: '#000', letterSpacing: 2, textTransform: 'uppercase' }}>
+            <View style={{ backgroundColor: theme.statusWarn, paddingVertical: Sp[1.5], alignItems: 'center', zIndex: 9999 }}>
+              <Text style={{ fontSize: Fs.lg, fontWeight: Fw.display, color: Clr.black, letterSpacing: Ls.md_02, textTransform: 'uppercase' }}>
                 HORS LIGNE
               </Text>
             </View>

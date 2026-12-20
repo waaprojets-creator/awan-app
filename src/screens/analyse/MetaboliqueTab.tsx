@@ -1,3 +1,4 @@
+import { ds } from '@/utils/date';
 import React, { useState, useEffect, useMemo } from 'react';
 import { useTheme } from '../../hooks/useTheme';
 import { View, Text, StyleSheet, Dimensions } from 'react-native';
@@ -10,7 +11,7 @@ import { WidgetInfo } from '../../components/ui/WidgetInfo';
 import { getStorage } from '../../data/storage/storageService';
 import { GuardCard, LoadingState, loadNutritionProfile } from './shared';
 import { FontMono } from '../../constants/typography';
-import { Fs, Fw, Ls } from '../../theme/tokens';
+import { Fs, Fw, Ls, Sp, Clr } from '../../theme/tokens';
 
 const SvgRect_ = Rect as any;
 const SvgLine_ = Line as any;
@@ -26,7 +27,7 @@ async function load31Days(targetKcal: number): Promise<DayMetabo[]> {
   return Promise.all(
     Array.from({ length: 31 }, async (_, i) => {
       const d = new Date(); d.setDate(d.getDate() - (30 - i));
-      const date = d.toISOString().slice(0, 10);
+      const date = ds(d);
       const kcal = await storage.aggregate('nutrition.meal', 'kcal', 'SUM', { date });
       const anabPct = targetKcal > 0 ? Math.min(1, kcal / targetKcal) : 0;
       const catabPct = targetKcal > 0 ? Math.max(0, (targetKcal - kcal) / targetKcal) : 0;
@@ -45,7 +46,7 @@ async function load12Weeks(targetKcal: number): Promise<WeekMetabo[]> {
     monday.setDate(now.getDate() - (day - 1) + w * 7);
     const dates = Array.from({ length: 7 }, (_, d) => {
       const dd = new Date(monday); dd.setDate(monday.getDate() + d);
-      return dd.toISOString().slice(0, 10);
+      return ds(dd);
     });
     const kcals = await Promise.all(dates.map(date => storage.aggregate('nutrition.meal', 'kcal', 'SUM', { date })));
     const logged = kcals.filter(k => k > 0);
@@ -91,7 +92,7 @@ export function MetaboliqueTab() {
   const barData = mode === '31j' ? barData31 : barData12;
 
   return (
-    <View style={{ gap: 32 }}>
+    <View style={{ gap: Sp[8] }}>
       <WidgetInfo
         id="Wn5"
         title="PILOTAGE MÉTABOLIQUE"
@@ -103,8 +104,8 @@ export function MetaboliqueTab() {
             key={m}
             onPress={() => setMode(m)}
             style={[s.toggleBtn, {
-              borderColor: mode === m ? theme.selected : 'rgba(255,255,255,0.1)',
-              backgroundColor: mode === m ? 'rgba(212,175,55,0.2)' : 'transparent',
+              borderColor: mode === m ? theme.selected : Clr.white10,
+              backgroundColor: mode === m ? Clr.gold20 : 'transparent',
             }]}
           >
             <Text style={[s.toggleLabel, { color: mode === m ? theme.selected : theme.mute }]}>
@@ -161,12 +162,12 @@ function MetaboliqueChart({ data, targetKcal }: { data: BarDatum[]; targetKcal: 
   });
 
   return (
-    <View style={{ marginTop: 16 }}>
+    <View style={{ marginTop: Sp[4] }}>
       <Svg width={W} height={H}>
         <SvgLine_
           x1={0} y1={pad.t}
           x2={W} y2={pad.t}
-          stroke="rgba(255,255,255,0.08)" strokeWidth="1"
+          stroke={Clr.white8} strokeWidth="1"
         />
         {data.map((d, i) => {
           const x = i * colW + (colW - barW) / 2;
@@ -194,7 +195,7 @@ function MetaboliqueChart({ data, targetKcal }: { data: BarDatum[]; targetKcal: 
         {cumulPoints.length > 1 && (
           <SvgPath_
             d={`M ${cumulPoints.join(' L ')}`}
-            fill="none" stroke="rgba(255,255,255,0.6)" strokeWidth="1.5"
+            fill="none" stroke={Clr.white60} strokeWidth="1.5"
           />
         )}
       </Svg>
@@ -203,11 +204,11 @@ function MetaboliqueChart({ data, targetKcal }: { data: BarDatum[]; targetKcal: 
 }
 
 const s = StyleSheet.create({
-  toggleRow: { flexDirection: 'row', gap: 12 },
-  toggleBtn: { paddingHorizontal: 20, paddingVertical: 6, borderWidth: 1 },
+  toggleRow: { flexDirection: 'row', gap: Sp[3] },
+  toggleBtn: { paddingHorizontal: Sp[5], paddingVertical: Sp[1.5], borderWidth: 1 },
   toggleLabel: { fontFamily: FontMono, fontSize: Fs.md, fontWeight: Fw.display, letterSpacing: Ls.sm_02 },
-  legendRow: { flexDirection: 'row', gap: 16, marginTop: 12 },
-  legendItem: { flexDirection: 'row', alignItems: 'center', gap: 6 },
+  legendRow: { flexDirection: 'row', gap: Sp[4], marginTop: Sp[3] },
+  legendItem: { flexDirection: 'row', alignItems: 'center', gap: Sp[1.5] },
   legendSwatch: { width: 12, height: 12, borderRadius: 2 },
   labelXs: { fontFamily: FontMono, fontSize: Fs.xs, fontWeight: Fw.display, textTransform: 'uppercase', letterSpacing: Ls.sm_02 },
 });

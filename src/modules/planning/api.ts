@@ -1,3 +1,4 @@
+import { ds } from '@/utils/date';
 import type { IStorage } from '@/data/storage';
 import { eventBus } from '@/data/events/bus';
 import type { ScheduleTaskLatest } from '@/data/schemas/planning/scheduleTask';
@@ -94,7 +95,7 @@ export class Planner {
     tags?: string[];
     dependsOn?: string[];
   }): Promise<ScheduleTaskLatest> {
-    const today = new Date().toISOString().slice(0, 10);
+    const today = ds();
     const task: ScheduleTaskLatest = {
       v: 4,
       id: dateId(today),

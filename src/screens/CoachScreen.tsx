@@ -12,7 +12,7 @@ import type { ForecastLatest } from '../data/schemas/coach/forecast';
 import type { Domain, Severity } from '../data/schemas/coach/rule';
 import type { NavProps } from '../types/nav';
 import { FontSans, FontMono } from '../constants/typography';
-import { Fs, Fw, T, Clr } from '../theme/tokens';
+import { Fs, Fw, T, Clr, Sp } from '../theme/tokens';
 
 type TabKey = 'sport' | 'nutrition' | 'anthropo' | 'cross';
 
@@ -46,13 +46,13 @@ function AdviceCard({ advice, ruleResult }: { advice: Advice; ruleResult: RuleRe
   const text = getAdviceText(advice.key);
   return (
     <View style={[s.card, { borderColor: `${sev.color}33`, backgroundColor: `${sev.color}0D` }]}>
-      <View style={{ paddingTop: 2 }}><Icon size={20} color={sev.color} /></View>
-      <View style={{ flex: 1, gap: 4 }}>
+      <View style={{ paddingTop: Sp[0.5] }}><Icon size={20} color={sev.color} /></View>
+      <View style={{ flex: 1, gap: Sp[1] }}>
         <Text style={[T.label, { color: sev.color }]}>{advice.severity.toUpperCase()}</Text>
         <Text style={{ fontFamily: FontSans, fontSize: Fs.body, fontWeight: Fw.value, color: theme.title, lineHeight: Math.round(Fs.body * 1.35) }}>{text.title}</Text>
         <Text style={{ fontFamily: FontSans, fontSize: Fs.sm, fontWeight: Fw.body, color: theme.text, lineHeight: Math.round(Fs.sm * 1.6) }}>{text.advice}</Text>
         {ruleResult !== undefined && Number.isFinite(ruleResult.signalValue) && ruleResult.signalValue !== 0 && (
-          <Text style={[s.mono, { color: theme.mute, marginTop: 4 }]}>
+          <Text style={[s.mono, { color: theme.mute, marginTop: Sp[1] }]}>
             {'VALEUR MESURÉE · '}{Number.isInteger(ruleResult.signalValue) ? ruleResult.signalValue : ruleResult.signalValue.toFixed(2)}
           </Text>
         )}
@@ -84,16 +84,16 @@ function ForecastCard({ forecast }: { forecast: ForecastLatest }) {
   const interpolated = interpolate(text.advice, { ...forecast.params, targetDate: forecast.targetDate });
   return (
     <View style={[s.card, { borderColor: `${sev.color}33`, backgroundColor: `${sev.color}0D` }]}>
-      <View style={{ paddingTop: 2 }}><CalendarClock size={20} color={sev.color} /></View>
-      <View style={{ flex: 1, gap: 4 }}>
-        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+      <View style={{ paddingTop: Sp[0.5] }}><CalendarClock size={20} color={sev.color} /></View>
+      <View style={{ flex: 1, gap: Sp[1] }}>
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: Sp[2] }}>
           <Text style={[T.label, { color: sev.color }]}>{horizonLabel(forecast.horizonDays)}</Text>
           <Text style={[T.label, { color: theme.mute }]}>·</Text>
           <Text style={[s.mono, { color: theme.mute }]}>{forecast.targetDate}</Text>
         </View>
         <Text style={{ fontFamily: FontSans, fontSize: Fs.body, fontWeight: Fw.value, color: theme.title, lineHeight: Math.round(Fs.body * 1.35) }}>{titleText.title}</Text>
         <Text style={{ fontFamily: FontSans, fontSize: Fs.sm, fontWeight: Fw.body, color: theme.text, lineHeight: Math.round(Fs.sm * 1.6) }}>{interpolated}</Text>
-        <Text style={[s.mono, { color: theme.mute, marginTop: 4 }]}>{'CONFIANCE · '}{Math.round(forecast.confidence * 100)}%</Text>
+        <Text style={[s.mono, { color: theme.mute, marginTop: Sp[1] }]}>{'CONFIANCE · '}{Math.round(forecast.confidence * 100)}%</Text>
       </View>
     </View>
   );
@@ -125,7 +125,7 @@ export default function CoachScreen(_props: NavProps): React.ReactElement {
   return (
     <ScrollView
       style={{ flex: 1, width: '100%', backgroundColor: theme.bg }}
-      contentContainerStyle={{ paddingHorizontal: 24, paddingTop: 16, paddingBottom: 100 }}
+      contentContainerStyle={{ paddingHorizontal: Sp[6], paddingTop: Sp[4], paddingBottom: Sp[25] }}
       showsVerticalScrollIndicator={false}
     >
       <ScreenHeader tag="SYSTÈME · COACH" title="CONSEILLER IA" />
@@ -137,13 +137,13 @@ export default function CoachScreen(_props: NavProps): React.ReactElement {
         </View>
       </Touch>
       {error !== null && (
-        <View style={[s.errorBanner, { borderColor: `${Clr.alert}33`, backgroundColor: `${Clr.alert}0D`, marginBottom: 24 }]}>
+        <View style={[s.errorBanner, { borderColor: `${Clr.alert}33`, backgroundColor: `${Clr.alert}0D`, marginBottom: Sp[6] }]}>
           <AlertOctagon size={14} color={Clr.alert} />
           <Text style={[s.mono, { color: Clr.alert, flex: 1 }]} numberOfLines={2}>{error}</Text>
         </View>
       )}
 
-      <View style={{ flexDirection: 'row', gap: 8, marginBottom: 16 }}>
+      <View style={{ flexDirection: 'row', gap: Sp[2], marginBottom: Sp[4] }}>
         {TABS.map(tab => {
           const active = tab.key === activeTab;
           return (
@@ -161,20 +161,20 @@ export default function CoachScreen(_props: NavProps): React.ReactElement {
         if (allForecasts.length === 0) return null;
         const sorted = allForecasts.slice().sort((a, b) => a.horizonDays - b.horizonDays);
         return (
-          <View style={{ marginBottom: 24 }}>
-            <Text style={[T.label, { color: theme.mute, marginBottom: 12 }]}>À VENIR — PROJECTIONS COACH</Text>
-            <View style={{ gap: 12 }}>
+          <View style={{ marginBottom: Sp[6] }}>
+            <Text style={[T.label, { color: theme.mute, marginBottom: Sp[3] }]}>À VENIR — PROJECTIONS COACH</Text>
+            <View style={{ gap: Sp[3] }}>
               {sorted.map(f => <ForecastCard key={f.id} forecast={f} />)}
             </View>
           </View>
         );
       })()}
 
-      <View style={{ gap: 12 }}>
+      <View style={{ gap: Sp[3] }}>
         {hasAny && filtered.length > 0 && (() => {
           const anyAdvice = filtered.some(a => a.advices.length > 0);
           return anyAdvice ? (
-            <Text style={[T.label, { color: theme.mute, marginBottom: 4 }]}>{"AUJOURD'HUI"}</Text>
+            <Text style={[T.label, { color: theme.mute, marginBottom: Sp[1] }]}>{"AUJOURD'HUI"}</Text>
           ) : null;
         })()}
         {!hasAny ? (
@@ -190,7 +190,7 @@ export default function CoachScreen(_props: NavProps): React.ReactElement {
                   <CheckCircle2 size={20} color={theme.statusOk} />
                   <View style={{ flex: 1 }}>
                     <Text style={[T.label, { color: theme.statusOk }]}>{'RAS · '}{assessment.domain.toUpperCase()}</Text>
-                    <Text style={{ fontFamily: FontSans, fontSize: Fs.body, color: theme.title, marginTop: 4 }}>Aucune anomalie détectée.</Text>
+                    <Text style={{ fontFamily: FontSans, fontSize: Fs.body, color: theme.title, marginTop: Sp[1] }}>Aucune anomalie détectée.</Text>
                   </View>
                 </View>
               );
@@ -213,10 +213,10 @@ export default function CoachScreen(_props: NavProps): React.ReactElement {
 }
 
 const s = StyleSheet.create({
-  card: { flexDirection: 'row', gap: 12, padding: 16, borderWidth: 1 },
-  analyzeBtn: { borderWidth: 1, padding: 16, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8 },
-  tab: { borderWidth: 1, padding: 8, alignItems: 'center' },
-  emptyState: { borderWidth: 1, padding: 24, alignItems: 'center', gap: 8 },
+  card: { flexDirection: 'row', gap: Sp[3], padding: Sp[4], borderWidth: 1 },
+  analyzeBtn: { borderWidth: 1, padding: Sp[4], flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: Sp[2] },
+  tab: { borderWidth: 1, padding: Sp[2], alignItems: 'center' },
+  emptyState: { borderWidth: 1, padding: Sp[6], alignItems: 'center', gap: Sp[2] },
   mono: { fontFamily: FontMono, fontSize: Fs.sm, fontWeight: Fw.display },
-  errorBanner: { flexDirection: 'row', alignItems: 'center', gap: 8, padding: 10, borderWidth: 1 },
+  errorBanner: { flexDirection: 'row', alignItems: 'center', gap: Sp[2], padding: Sp[2.5], borderWidth: 1 },
 });

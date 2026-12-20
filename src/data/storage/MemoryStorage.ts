@@ -1,3 +1,4 @@
+import { ds } from '@/utils/date';
 import { DbFullError, MAX_DB_BYTES, type IStorage, type ITransaction, type ParseFn } from './IStorage';
 
 export class MemoryStorage implements IStorage {
@@ -109,7 +110,7 @@ export class MemoryStorage implements IStorage {
     for (const [key, value] of this.store.entries()) {
       data[key] = value;
     }
-    return JSON.stringify({ type: 'awan.backup', version: 1, exported: new Date().toISOString().slice(0, 10), data });
+    return JSON.stringify({ type: 'awan.backup', version: 1, exported: ds(), data });
   }
 
   async importAll(data: Record<string, unknown>): Promise<void> {

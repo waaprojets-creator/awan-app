@@ -30,7 +30,7 @@ function SpinningSparkle({ loading }: { loading?: boolean }) {
   }));
   return (
     <Animated.View style={animStyle}>
-      <Sparkles size={14} color="rgba(255,255,255,0.4)" />
+      <Sparkles size={14} color={Clr.white40} />
     </Animated.View>
   );
 }
@@ -42,7 +42,7 @@ export function BilanZen({ summary, onRefresh, loading }: BilanZenProps) {
   return (
     <Card highlight style={s.card}>
       <View style={s.headerRow}>
-        <View style={[s.row, { gap: 12 }]}>
+        <View style={[s.row, { gap: Sp[3] }]}>
           <View style={[s.sparkleBox, { backgroundColor: Clr.gold10, borderColor: Clr.gold20 }]}>
             <Sparkles size={18} color={theme.selected} />
           </View>
@@ -69,10 +69,10 @@ export function BilanZen({ summary, onRefresh, loading }: BilanZenProps) {
       <View style={[s.footer, { borderTopColor: Clr.white5 }]}>
         <View style={s.dots}>
           <View style={[s.dot, { backgroundColor: Clr.gold30 }]} />
-          <View style={[s.dot, { backgroundColor: 'rgba(212,175,55,0.2)' }]} />
+          <View style={[s.dot, { backgroundColor: Clr.gold20 }]} />
           <View style={[s.dot, { backgroundColor: Clr.gold10 }]} />
         </View>
-        <Touch style={[s.row, { gap: 8, opacity: 0.6 }]}>
+        <Touch style={[s.row, { gap: Sp[2], opacity: 0.6 }]}>
           <Text style={[s.logsLabel, { color: theme.mute }]}>LOGS D'INFÉRENCE</Text>
           <ArrowRight size={10} color={theme.mute} />
         </Touch>
@@ -84,13 +84,13 @@ export function BilanZen({ summary, onRefresh, loading }: BilanZenProps) {
 const s = StyleSheet.create({
   card: { position: 'relative' },
   row: { flexDirection: 'row', alignItems: 'center' },
-  headerRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 16 },
+  headerRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: Sp[4] },
   sparkleBox: { width: 36, height: 36, borderRadius: 12, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
-  synthLabel: { fontFamily: FontMono, fontSize: Fs.xs, fontWeight: Fw.display, letterSpacing: Ls.xs_02 * 1.5, textTransform: 'uppercase', marginBottom: 2 },
+  synthLabel: { fontFamily: FontMono, fontSize: Fs.xs, fontWeight: Fw.display, letterSpacing: Ls.xs_02 * 1.5, textTransform: 'uppercase', marginBottom: Sp[0.5] },
   refreshBtn: { width: 32, height: 32, borderRadius: 9999, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
   summary: { fontFamily: FontSans, fontSize: Fs.body, lineHeight: 22, fontStyle: 'italic', opacity: 0.9 },
-  footer: { marginTop: 20, paddingTop: 12, borderTopWidth: 1, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-  dots: { flexDirection: 'row', gap: 6 },
+  footer: { marginTop: Sp[5], paddingTop: Sp[3], borderTopWidth: 1, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
+  dots: { flexDirection: 'row', gap: Sp[1.5] },
   dot: { width: 4, height: 4, borderRadius: 2 },
   logsLabel: { fontFamily: FontMono, fontSize: Fs.xs, fontWeight: Fw.value, textTransform: 'uppercase', letterSpacing: Ls.xs_02 },
 });

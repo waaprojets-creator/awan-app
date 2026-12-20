@@ -2,7 +2,7 @@ import React, { useEffect, useState, useMemo } from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import { useTheme } from '../../hooks/useTheme';
 import { FontMono } from '../../constants/typography';
-import { Fs, Fw, Ls } from '../../theme/tokens';
+import { Fs, Fw, Ls, Sp } from '../../theme/tokens';
 import { Card } from '../../components/ui/Card';
 import { WidgetInfo } from '../../components/ui/WidgetInfo';
 import { InstrumentCard } from '../../components/ui/InstrumentCard';
@@ -74,7 +74,7 @@ export function PerfIOTab() {
   };
 
   return (
-    <View style={{ gap: 24 }}>
+    <View style={{ gap: Sp[6] }}>
       <WidgetInfo
         id="Wx5"
         title="E/S SQLITE"
@@ -120,8 +120,8 @@ export function PerfIOTab() {
 }
 
 const s = StyleSheet.create({
-  rangeRow: { flexDirection: 'row', gap: 12 },
-  rangeBtn: { flex: 1, paddingVertical: 8, alignItems: 'center', borderWidth: 1 },
+  rangeRow: { flexDirection: 'row', gap: Sp[3] },
+  rangeBtn: { flex: 1, paddingVertical: Sp[2], alignItems: 'center', borderWidth: 1 },
   rangeLbl: { fontFamily: FontMono, fontSize: Fs.md, fontWeight: Fw.display, letterSpacing: Ls.sm_02 },
-  grid2: { flexDirection: 'row', flexWrap: 'wrap', gap: 12 },
+  grid2: { flexDirection: 'row', flexWrap: 'wrap', gap: Sp[3] },
 });

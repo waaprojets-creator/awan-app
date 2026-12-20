@@ -6,7 +6,7 @@ import { Card } from '../../components/ui/Card';
 import { Heading } from '../../components/ui/Heading';
 import { WidgetInfo } from '../../components/ui/WidgetInfo';
 import { FontMono } from '../../constants/typography';
-import { Fs, Fw, Ls, Clr } from '../../theme/tokens';
+import { Fs, Fw, Ls, Clr, Sp } from '../../theme/tokens';
 import type { MeasurementLatest } from '../../data/schemas/anthropo/measurement';
 import { analyzeSymmetry, asymmetryToHeatmapValue } from '../../services/symmetryService';
 import { BodySvg } from '../../components/BodySvg';
@@ -46,7 +46,7 @@ export function OrthometryTab({ history, loading }: OrthometryTabProps) {
   if (loading) {
     return (
       <View style={s.loadingWrap}>
-        <ActivityIndicator size="small" color="rgba(212,175,55,0.5)" style={{ marginBottom: 16 }} />
+        <ActivityIndicator size="small" color={Clr.gold50} style={{ marginBottom: Sp[4] }} />
         <Text style={[s.label, { color: theme.mute, opacity: 0.5 }]}>Chargement...</Text>
       </View>
     );
@@ -64,13 +64,13 @@ export function OrthometryTab({ history, loading }: OrthometryTabProps) {
   }
 
   return (
-    <View style={{ gap: 32 }}>
+    <View style={{ gap: Sp[8] }}>
       <WidgetInfo id="W7" title="ORTHOMÉTRIE" content="Analyse de la symétrie bilatérale à partir des circonférences gauche/droite — détection des asymétries musculaires (seuil > 5% = alert)." />
       <Card variant="flat">
         <Heading level={4} mono subtitle={`Dernière mesure · ${latest?.date ?? ''}`}>SYMÉTRIE CORPORELLE</Heading>
         <View style={s.bodyRow}>
           <BodySvg mode="heatmap" muscleValues={heatmapValues} />
-          <View style={{ flex: 1, gap: 8 }}>
+          <View style={{ flex: 1, gap: Sp[2] }}>
             {results.map(r => (
               <View key={r.muscleKey} style={[s.muscleRow, { borderBottomColor: Clr.white5 }]}>
                 <Text style={[s.label, { color: theme.title }]}>{r.muscleKey}</Text>
@@ -88,8 +88,8 @@ export function OrthometryTab({ history, loading }: OrthometryTabProps) {
 
       {results.some(r => r.asymmetric) && (
         <Card variant="flat" style={{ borderColor: `${theme.danger}33`, backgroundColor: `${theme.danger}0D` }}>
-          <Text style={[s.labelTitle, { color: theme.danger, marginBottom: 12 }]}>ASYMÉTRIES DÉTECTÉES</Text>
-          <View style={{ gap: 4 }}>
+          <Text style={[s.labelTitle, { color: theme.danger, marginBottom: Sp[3] }]}>ASYMÉTRIES DÉTECTÉES</Text>
+          <View style={{ gap: Sp[1] }}>
             {results.filter(r => r.asymmetric).map(r => (
               <Text key={r.muscleKey} style={[s.bodyText, { color: theme.title }]}>
                 · {r.muscleKey.charAt(0).toUpperCase() + r.muscleKey.slice(1)} — écart {r.diffPct.toFixed(1)}%
@@ -104,10 +104,10 @@ export function OrthometryTab({ history, loading }: OrthometryTabProps) {
 }
 
 const s = StyleSheet.create({
-  loadingWrap: { alignItems: 'center', paddingVertical: 80, opacity: 0.3 },
-  bodyRow: { flexDirection: 'row', gap: 24, marginTop: 16 },
-  muscleRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', borderBottomWidth: 1, paddingBottom: 8 },
-  row: { flexDirection: 'row', alignItems: 'center', gap: 12 },
+  loadingWrap: { alignItems: 'center', paddingVertical: Sp[20], opacity: 0.3 },
+  bodyRow: { flexDirection: 'row', gap: Sp[6], marginTop: Sp[4] },
+  muscleRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', borderBottomWidth: 1, paddingBottom: Sp[2] },
+  row: { flexDirection: 'row', alignItems: 'center', gap: Sp[3] },
   label: { fontFamily: FontMono, fontSize: Fs.sm, fontWeight: Fw.display, textTransform: 'uppercase', letterSpacing: Ls.sm_02 },
   labelTitle: { fontFamily: FontMono, fontSize: Fs.sm, fontWeight: Fw.value, textTransform: 'uppercase', letterSpacing: Ls.sm_02 },
   mono: { fontFamily: FontMono, fontSize: Fs.xs },

@@ -11,7 +11,7 @@ import { MealService } from '../../services/mealService';
 import { ds } from '../../utils/storage';
 import { EmptyState, GuardCard, LoadingState } from './shared';
 import { FontMono } from '../../constants/typography';
-import { Fs, Fw, Ls } from '../../theme/tokens';
+import { Fs, Fw, Ls, Sp, Clr } from '../../theme/tokens';
 
 const SvgRect_ = Rect as any;
 const SvgLine_ = Line as any;
@@ -70,7 +70,7 @@ export function SynoptiqueTab({ sessions }: SynoptiqueTabProps) {
   if (!hasAnyData) return <EmptyState Icon={BarChart2} label="Aucune donnée sur 30 jours" />;
 
   return (
-    <View style={{ gap: 32 }}>
+    <View style={{ gap: Sp[8] }}>
       {dayData && <SynoptiqueChart data={dayData} />}
       <Card variant="flat">
         <Heading level={4} mono subtitle="Modulation chimique">SUPPLÉMENTS</Heading>
@@ -112,7 +112,7 @@ function SynoptiqueChart({ data }: { data: DayData[] }) {
       />
     <Card variant="flat">
       <Heading level={4} mono subtitle="Tonnage × Macros · 30 jours">SYNOPTIQUE</Heading>
-      <View style={{ marginTop: 16 }}>
+      <View style={{ marginTop: Sp[4] }}>
         <View>
           <Svg width={W} height={H}>
             {data.map((d, i) => {
@@ -134,12 +134,12 @@ function SynoptiqueChart({ data }: { data: DayData[] }) {
                   {pH > 0 && <SvgRect_ x={xMacro} y={baseY - pH} width={macroW} height={pH} fill={theme.statusOk} opacity={0.9} />}
                   {cH > 0 && <SvgRect_ x={xMacro} y={baseY - pH - cH} width={macroW} height={cH} fill={theme.statusInfo} opacity={0.9} />}
                   {fH > 0 && <SvgRect_ x={xMacro} y={baseY - pH - cH - fH} width={macroW} height={fH} fill={theme.statusWarn} opacity={0.9} />}
-                  <SvgLine_ x1={pad.l + i * colW} y1={pad.t} x2={pad.l + i * colW} y2={pad.t + chartH} stroke="rgba(255,255,255,0.03)" strokeWidth="1" />
+                  <SvgLine_ x1={pad.l + i * colW} y1={pad.t} x2={pad.l + i * colW} y2={pad.t + chartH} stroke={Clr.white3} strokeWidth="1" />
                 </React.Fragment>
               );
             })}
             {rendementPoints.length > 1 && (
-              <SvgPath_ d={`M ${rendementPoints.join(' L ')}`} fill="none" stroke="rgba(255,255,255,0.5)" strokeWidth="1" />
+              <SvgPath_ d={`M ${rendementPoints.join(' L ')}`} fill="none" stroke={Clr.white50} strokeWidth="1" />
             )}
           </Svg>
         </View>
@@ -149,7 +149,7 @@ function SynoptiqueChart({ data }: { data: DayData[] }) {
             { color: theme.statusOk, label: 'Protéines', opacity: 1 },
             { color: theme.statusInfo, label: 'Glucides', opacity: 1 },
             { color: theme.statusWarn, label: 'Lipides', opacity: 1 },
-            { color: 'rgba(255,255,255,0.5)', label: 'Rendement', opacity: 1 },
+            { color: Clr.white50, label: 'Rendement', opacity: 1 },
           ].map(l => (
             <View key={l.label} style={s.legendItem}>
               <View style={[s.legendSwatch, { backgroundColor: l.color, opacity: l.opacity }]} />
@@ -164,8 +164,8 @@ function SynoptiqueChart({ data }: { data: DayData[] }) {
 }
 
 const s = StyleSheet.create({
-  legend: { flexDirection: 'row', flexWrap: 'wrap', gap: 12, marginTop: 12 },
-  legendItem: { flexDirection: 'row', alignItems: 'center', gap: 4 },
+  legend: { flexDirection: 'row', flexWrap: 'wrap', gap: Sp[3], marginTop: Sp[3] },
+  legendItem: { flexDirection: 'row', alignItems: 'center', gap: Sp[1] },
   legendSwatch: { width: 8, height: 8, borderRadius: 2 },
   labelXs: { fontFamily: FontMono, fontSize: Fs.xs, fontWeight: Fw.display, textTransform: 'uppercase' },
 });

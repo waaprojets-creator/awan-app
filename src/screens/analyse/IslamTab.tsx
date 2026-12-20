@@ -1,8 +1,9 @@
+import { ds } from '@/utils/date';
 import React, { useState, useEffect } from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import { useTheme } from '../../hooks/useTheme';
 import { FontMono } from '../../constants/typography';
-import { Fs, Fw, Ls } from '../../theme/tokens';
+import { Fs, Fw, Ls, Sp, Clr } from '../../theme/tokens';
 import { Moon } from 'lucide-react-native';
 import { WidgetInfo } from '../../components/ui/WidgetInfo';
 import { Card } from '../../components/ui/Card';
@@ -10,11 +11,11 @@ import { Heading } from '../../components/ui/Heading';
 import { IslamService } from '../../services/islamService';
 import { BarChart, GuardCard, LoadingState } from './shared';
 
-function todayIso(): string { return new Date().toISOString().slice(0, 10); }
+function todayIso(): string { return ds(); }
 function subDaysIso(days: number): string {
   const d = new Date();
   d.setDate(d.getDate() - days);
-  return d.toISOString().slice(0, 10);
+  return ds(d);
 }
 function isoWeek(date: string): string {
   const d = new Date(date);
@@ -76,14 +77,14 @@ export function IslamTab() {
     : 0;
 
   return (
-    <View style={{ gap: 24 }}>
+    <View style={{ gap: Sp[6] }}>
       <WidgetInfo id="Wt3" title="OBSERVANCE ISLAMIQUE" content="Adhérence aux prières fard (score 0-1 par jour), séquence de jours consécutifs complets, et volume de lecture Coran (versets/semaine sur 8 semaines)." />
       <Card>
         <View style={s.rowBetween}>
           <Heading level={4} mono style={{ marginBottom: 0 }}>ADHÉRENCE PRIÈRES 30J</Heading>
           <View style={[s.badge, {
-            backgroundColor: avgAdherence >= 80 ? 'rgba(78,205,196,0.15)' : 'rgba(255,255,255,0.05)',
-            borderColor: avgAdherence >= 80 ? theme.statusOk : 'rgba(255,255,255,0.1)',
+            backgroundColor: avgAdherence >= 80 ? Clr.ok15 : Clr.white5,
+            borderColor: avgAdherence >= 80 ? theme.statusOk : Clr.white10,
           }]}>
             <Text style={[s.badgeText, { color: avgAdherence >= 80 ? theme.statusOk : theme.mute }]}>
               {avgAdherence}%
@@ -98,7 +99,7 @@ export function IslamTab() {
       </Card>
 
       <Card>
-        <Heading level={4} mono style={{ marginBottom: 16 }}>SÉQUENCE FARD</Heading>
+        <Heading level={4} mono style={{ marginBottom: Sp[4] }}>SÉQUENCE FARD</Heading>
         {streak === 0 ? (
           <GuardCard message="Aucune séquence — compte à partir de ta prochaine prière complète" />
         ) : (
@@ -115,7 +116,7 @@ export function IslamTab() {
       </Card>
 
       <Card>
-        <Heading level={4} mono style={{ marginBottom: 16 }}>VERSETS / SEMAINE</Heading>
+        <Heading level={4} mono style={{ marginBottom: Sp[4] }}>VERSETS / SEMAINE</Heading>
         {weeklyAyahs.length === 0 ? (
           <GuardCard message="Aucune session Coran — saisie dans Islam → Wird" />
         ) : (
@@ -136,12 +137,12 @@ export function IslamTab() {
 }
 
 const s = StyleSheet.create({
-  rowBetween: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 16 },
-  badge: { paddingHorizontal: 12, paddingVertical: 4, borderWidth: 1 },
+  rowBetween: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: Sp[4] },
+  badge: { paddingHorizontal: Sp[3], paddingVertical: Sp[1], borderWidth: 1 },
   badgeText: { fontFamily: FontMono, fontSize: Fs.body, fontWeight: Fw.value, letterSpacing: Ls.body_005 },
-  streakRow: { flexDirection: 'row', alignItems: 'center', gap: 24, paddingVertical: 16 },
-  streakNum: { fontFamily: FontMono, fontSize: 48, fontWeight: Fw.value, lineHeight: 52 },
-  streakLabel: { fontFamily: FontMono, fontSize: Fs.lg, letterSpacing: Ls.md_02, marginTop: 4 },
-  weekLabels: { flexDirection: 'row', justifyContent: 'space-between', marginTop: 12 },
-  weekLabel: { fontFamily: FontMono, fontSize: 8, letterSpacing: Ls.body_005 },
+  streakRow: { flexDirection: 'row', alignItems: 'center', gap: Sp[6], paddingVertical: Sp[4] },
+  streakNum: { fontFamily: FontMono, fontSize: Fs.t48, fontWeight: Fw.value, lineHeight: 52 },
+  streakLabel: { fontFamily: FontMono, fontSize: Fs.lg, letterSpacing: Ls.md_02, marginTop: Sp[1] },
+  weekLabels: { flexDirection: 'row', justifyContent: 'space-between', marginTop: Sp[3] },
+  weekLabel: { fontFamily: FontMono, fontSize: Fs.xs, letterSpacing: Ls.body_005 },
 });

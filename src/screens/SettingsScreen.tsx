@@ -20,7 +20,7 @@ import { DbFillGauge } from '../components/DbFillGauge';
 import { L } from '../constants/labels';
 import { SYMBOLS } from '../constants/symbols';
 import { FontMono } from '../constants/typography';
-import { Fs, Fw, Ls, Clr } from '../theme/tokens';
+import { Fs, Fw, Ls, Clr, Sp } from '../theme/tokens';
 
 const TextInput = RNTextInput as React.ComponentType<any>;
 
@@ -201,7 +201,7 @@ export default function SettingsScreen() {
   return (
     <PageWrapper style={{ flex: 1, backgroundColor: theme.bg }}>
       <ScrollView
-        contentContainerStyle={{ paddingBottom: 150 }}
+        contentContainerStyle={{ paddingBottom: Sp[37.5] }}
         style={{ flex: 1, backgroundColor: theme.bg }}
         showsVerticalScrollIndicator={false}
       >
@@ -220,7 +220,7 @@ export default function SettingsScreen() {
                 moonMenuEvents.emitOpenEdit();
                 navigation.navigate('Dashboard' as never);
               }}
-              style={[s.row88, { backgroundColor: 'rgba(255,255,255,0.03)', borderColor: Clr.white5 }]}
+              style={[s.row88, { backgroundColor: Clr.white3, borderColor: Clr.white5 }]}
             >
               <View style={[s.iconBox, { backgroundColor: Clr.white5 }]}>
                 <Navigation size={18} color={theme.mute} />
@@ -235,7 +235,7 @@ export default function SettingsScreen() {
           {/* PROFIL COACH */}
           <View style={s.section}>
             <Heading level={4} mono subtitle={L.coach.profile.sub} style={s.sectionHeading}>{L.coach.profile.section}</Heading>
-            <View style={[s.card, { backgroundColor: 'rgba(255,255,255,0.03)', borderColor: Clr.white5 }]}>
+            <View style={[s.card, { backgroundColor: Clr.white3, borderColor: Clr.white5 }]}>
               {PROFILE_IDS.map((id, idx) => {
                 const active = coachProfiles.includes(id);
                 const meta = L.coach.profile[id];
@@ -243,7 +243,7 @@ export default function SettingsScreen() {
                   <Touch
                     key={id}
                     onPress={() => toggleCoachProfile(id)}
-                    style={[s.profileRow, idx > 0 && { borderTopWidth: 1, borderTopColor: 'rgba(255,255,255,0.04)' }]}
+                    style={[s.profileRow, idx > 0 && { borderTopWidth: 1, borderTopColor: Clr.white4 }]}
                   >
                     <View style={[s.iconBox, { backgroundColor: Clr.white5 }]}>
                       <Brain size={18} color={active ? theme.selected : theme.mute} />
@@ -252,7 +252,7 @@ export default function SettingsScreen() {
                       <Text style={[s.labelTitle, { color: active ? theme.selected : theme.title }]}>{meta.label}</Text>
                       <Text style={[s.labelDesc, { color: theme.mute }]}>{meta.desc}</Text>
                     </View>
-                    <Text style={[s.diamond, { color: active ? theme.selected : 'rgba(255,255,255,0.40)' }]}>
+                    <Text style={[s.diamond, { color: active ? theme.selected : Clr.white40 }]}>
                       {active ? SYMBOLS.diamondFilled : SYMBOLS.diamondOutline}
                     </Text>
                   </Touch>
@@ -265,7 +265,7 @@ export default function SettingsScreen() {
           {/* THÈME */}
           <View style={s.section}>
             <Heading level={4} mono subtitle="Apparence Visuelle" style={s.sectionHeading}>THÈME D'AFFICHAGE</Heading>
-            <Card variant="flat" style={{ backgroundColor: 'rgba(255,255,255,0.03)', borderColor: Clr.white5 }}>
+            <Card variant="flat" style={{ backgroundColor: Clr.white3, borderColor: Clr.white5 }}>
               <View style={s.themeModeRow}>
                 <View>
                   <Text style={[s.labelTitle, { color: theme.title }]}>MODE ACTIF</Text>
@@ -280,7 +280,7 @@ export default function SettingsScreen() {
                     onPress={() => setTheme(m)}
                     style={[s.themeBtn, { backgroundColor: themeMode === m ? theme.selected : 'transparent' }]}
                   >
-                    <Text style={[s.labelMd, { color: themeMode === m ? '#000' : theme.mute }]}>{m.toUpperCase()}</Text>
+                    <Text style={[s.labelMd, { color: themeMode === m ? Clr.black : theme.mute }]}>{m.toUpperCase()}</Text>
                   </Touch>
                 ))}
               </View>
@@ -290,7 +290,7 @@ export default function SettingsScreen() {
           {/* PALETTE */}
           <View style={s.section}>
             <Heading level={4} mono subtitle="Couleurs Utilisateur" style={s.sectionHeading}>PALETTE DISPONIBLE</Heading>
-            <Card variant="flat" style={{ backgroundColor: 'rgba(255,255,255,0.03)', borderColor: Clr.white5 }}>
+            <Card variant="flat" style={{ backgroundColor: Clr.white3, borderColor: Clr.white5 }}>
               <View style={s.palette}>
                 {theme.palette.map((color, idx) => (
                   <View key={idx} style={s.paletteItem}>
@@ -314,8 +314,8 @@ export default function SettingsScreen() {
                 <Switch
                   value={showNetworkBanner}
                   onValueChange={toggleNetworkBanner}
-                  trackColor={{ false: 'rgba(255,255,255,0.08)', true: theme.statusWarn }}
-                  thumbColor="#fff"
+                  trackColor={{ false: Clr.white8, true: theme.statusWarn }}
+                  thumbColor={Clr.white}
                 />
               </View>
             </View>
@@ -324,13 +324,13 @@ export default function SettingsScreen() {
           {/* ORS */}
           <View style={s.section}>
             <Heading level={4} mono subtitle="Intégrations Externes" style={s.sectionHeading}>PROTOCOLES ORS</Heading>
-            <View style={[s.card, { backgroundColor: theme.surface, borderColor: Clr.white5, marginBottom: 8 }]}>
+            <View style={[s.card, { backgroundColor: theme.surface, borderColor: Clr.white5, marginBottom: Sp[2] }]}>
               <View style={s.inputRow}>
-                <Key size={16} color={theme.selected} style={{ marginRight: 16 }} />
+                <Key size={16} color={theme.selected} style={{ marginRight: Sp[4] }} />
                 <TextInput
                   style={[s.textInput, { color: theme.title }]}
                   placeholder="API_KEY_ORS..."
-                  placeholderTextColor="rgba(255,255,255,0.1)"
+                  placeholderTextColor={Clr.white10}
                   value={config.corsApiKey}
                   onChangeText={(t: string) => updateCfg('corsApiKey', t)}
                   secureTextEntry
@@ -345,7 +345,7 @@ export default function SettingsScreen() {
           {/* JIT */}
           <View style={s.section}>
             <Heading level={4} mono subtitle="Optimisation Temporelle" style={s.sectionHeading}>PARAMÈTRES JIT</Heading>
-            <Card variant="flat" style={{ backgroundColor: 'rgba(255,255,255,0.03)', borderColor: Clr.white5 }}>
+            <Card variant="flat" style={{ backgroundColor: Clr.white3, borderColor: Clr.white5 }}>
               <View style={s.themeModeRow}>
                 <View>
                   <Text style={[s.labelTitle, { color: theme.title }]}>FACTEUR JIT</Text>
@@ -359,7 +359,7 @@ export default function SettingsScreen() {
                   return (
                     <Touch key={v} onPress={() => setJitFactor(v)}
                       style={[s.themeBtn, { backgroundColor: active ? theme.selected : 'transparent' }]}>
-                      <Text style={[s.labelMd, { color: active ? '#000' : 'rgba(255,255,255,0.20)' }]}>{v.toFixed(1)}</Text>
+                      <Text style={[s.labelMd, { color: active ? Clr.black : Clr.white20 }]}>{v.toFixed(1)}</Text>
                     </Touch>
                   );
                 })}
@@ -372,9 +372,9 @@ export default function SettingsScreen() {
             <Heading level={4} mono subtitle="Identité & Vision" style={s.sectionHeading}>MANIFESTE</Heading>
             <Touch
               onPress={() => navigation.navigate('Philosophie' as never)}
-              style={[s.row88, { backgroundColor: 'rgba(255,255,255,0.03)', borderColor: Clr.white5 }]}
+              style={[s.row88, { backgroundColor: Clr.white3, borderColor: Clr.white5 }]}
             >
-              <View style={[s.iconBox, { backgroundColor: 'rgba(212,175,55,0.10)' }]}>
+              <View style={[s.iconBox, { backgroundColor: Clr.gold10 }]}>
                 <BookOpen size={18} color={theme.selected} />
               </View>
               <View style={{ flex: 1 }}>
@@ -389,7 +389,7 @@ export default function SettingsScreen() {
             <Heading level={4} mono subtitle="Vérification Runtime" style={s.sectionHeading}>DIAGNOSTIC SYSTÈME</Heading>
             <Touch
               onPress={openDiagnostics}
-              style={[s.row88, { backgroundColor: 'rgba(255,255,255,0.03)', borderColor: Clr.white5 }]}
+              style={[s.row88, { backgroundColor: Clr.white3, borderColor: Clr.white5 }]}
             >
               <View style={[s.iconBox, { backgroundColor: Clr.white5 }]}>
                 <Activity size={18} color={theme.mute} />
@@ -402,17 +402,17 @@ export default function SettingsScreen() {
           </View>
 
           {/* PROTOCOLES CRITIQUES */}
-          <View style={{ marginBottom: 48 }}>
+          <View style={{ marginBottom: Sp[12] }}>
             <Heading level={4} mono subtitle="Maintenance & Sécurité" style={s.sectionHeading}>PROTOCOLES CRITIQUES</Heading>
-            <View style={{ gap: 16 }}>
+            <View style={{ gap: Sp[4] }}>
               <DbFillGauge />
 
               {/* OPTIMISATION CACHE */}
               <Touch
                 onPress={() => pendingAction === null && cacheState === 'idle' ? setPendingAction('cache') : undefined}
                 style={[s.criticalRow, {
-                  borderColor: pendingAction === 'cache' ? 'rgba(212,175,55,0.40)' : Clr.white5,
-                  backgroundColor: pendingAction === 'cache' ? 'rgba(212,175,55,0.08)' : 'rgba(255,255,255,0.03)',
+                  borderColor: pendingAction === 'cache' ? Clr.gold40 : Clr.white5,
+                  backgroundColor: pendingAction === 'cache' ? Clr.gold8 : Clr.white3,
                 }]}
               >
                 {pendingAction === 'cache' ? (
@@ -420,7 +420,7 @@ export default function SettingsScreen() {
                     <Text style={[s.labelTitle, { color: theme.selected }]}>CONFIRMER L'OPTIMISATION ?</Text>
                     <View style={s.confirmBtns}>
                       <Touch onPress={() => { setPendingAction(null); purgeCache(); }} style={s.confirmYes}>
-                        <Text style={[s.labelBtn, { color: '#000' }]}>OUI</Text>
+                        <Text style={[s.labelBtn, { color: Clr.black }]}>OUI</Text>
                       </Touch>
                       <Touch onPress={() => setPendingAction(null)} style={[s.confirmNo, { borderColor: Clr.white10 }]}>
                         <Text style={[s.labelBtn, { color: theme.mute }]}>NON</Text>
@@ -448,8 +448,8 @@ export default function SettingsScreen() {
               <Touch
                 onPress={() => pendingAction === null && exportState === 'idle' ? setPendingAction('export') : undefined}
                 style={[s.criticalRow, {
-                  borderColor: pendingAction === 'export' ? 'rgba(212,175,55,0.40)' : Clr.white5,
-                  backgroundColor: pendingAction === 'export' ? 'rgba(212,175,55,0.08)' : 'rgba(255,255,255,0.03)',
+                  borderColor: pendingAction === 'export' ? Clr.gold40 : Clr.white5,
+                  backgroundColor: pendingAction === 'export' ? Clr.gold8 : Clr.white3,
                 }]}
               >
                 {pendingAction === 'export' ? (
@@ -470,7 +470,7 @@ export default function SettingsScreen() {
                         }
                         setTimeout(() => setExportState('idle'), 4000);
                       }} style={s.confirmYes}>
-                        <Text style={[s.labelBtn, { color: '#000' }]}>OUI</Text>
+                        <Text style={[s.labelBtn, { color: Clr.black }]}>OUI</Text>
                       </Touch>
                       <Touch onPress={() => setPendingAction(null)} style={[s.confirmNo, { borderColor: Clr.white10 }]}>
                         <Text style={[s.labelBtn, { color: theme.mute }]}>NON</Text>
@@ -501,11 +501,11 @@ export default function SettingsScreen() {
                 onPress={() => pendingAction === null ? setPendingAction('lock') : undefined}
                 style={[s.criticalRow, {
                   borderColor: pendingAction === 'lock'
-                    ? 'rgba(212,175,55,0.40)'
+                    ? Clr.gold40
                     : config.isLocked ? `${theme.danger}4D` : Clr.white5,
                   backgroundColor: pendingAction === 'lock'
-                    ? 'rgba(212,175,55,0.08)'
-                    : config.isLocked ? `${theme.danger}1A` : 'rgba(255,255,255,0.03)',
+                    ? Clr.gold8
+                    : config.isLocked ? `${theme.danger}1A` : Clr.white3,
                 }]}
               >
                 {pendingAction === 'lock' ? (
@@ -515,7 +515,7 @@ export default function SettingsScreen() {
                     </Text>
                     <View style={s.confirmBtns}>
                       <Touch onPress={() => { setPendingAction(null); updateCfg('isLocked', !config.isLocked); }} style={s.confirmYes}>
-                        <Text style={[s.labelBtn, { color: '#000' }]}>OUI</Text>
+                        <Text style={[s.labelBtn, { color: Clr.black }]}>OUI</Text>
                       </Touch>
                       <Touch onPress={() => setPendingAction(null)} style={[s.confirmNo, { borderColor: Clr.white10 }]}>
                         <Text style={[s.labelBtn, { color: theme.mute }]}>NON</Text>
@@ -539,7 +539,7 @@ export default function SettingsScreen() {
                       value={!!config.isLocked}
                       onValueChange={() => setPendingAction('lock')}
                       trackColor={{ false: theme.surface, true: theme.danger }}
-                      thumbColor={config.isLocked ? '#fff' : theme.mute}
+                      thumbColor={config.isLocked ? Clr.white : theme.mute}
                     />
                   </>
                 )}
@@ -568,18 +568,18 @@ export default function SettingsScreen() {
         <Pressable style={[StyleSheet.absoluteFill, { backgroundColor: theme.overlayDeep }]} onPress={() => !purging && setPurgeModal(false)} />
         <View style={s.modalOuter}>
           <View style={[s.modalInner, { backgroundColor: theme.surface, borderColor: `${theme.danger}4D` }]}>
-            <Text style={[s.labelXs, { color: theme.danger, marginBottom: 8 }]}>— OPÉRATION CRITIQUE —</Text>
+            <Text style={[s.labelXs, { color: theme.danger, marginBottom: Sp[2] }]}>— OPÉRATION CRITIQUE —</Text>
             <Text style={[s.purgeTitle, { color: theme.title }]}>Purge totale</Text>
             <Text style={[s.purgeBody, { color: theme.mute }]}>
               Cette opération supprime définitivement toutes les données personnelles : séances, mesures, repas, prières, journal. Aucune récupération possible.
             </Text>
-            <View style={{ gap: 12 }}>
+            <View style={{ gap: Sp[3] }}>
               <Touch
                 onPress={handlePurgeConfirm}
                 style={[s.purgeConfirmBtn, { backgroundColor: theme.danger, opacity: purging ? 0.5 : 1 }]}
               >
-                {purging && <ActivityIndicator size="small" color="#fff" style={{ marginRight: 12 }} />}
-                <Text style={[s.labelBtn, { color: '#fff' }]}>
+                {purging && <ActivityIndicator size="small" color={Clr.white} style={{ marginRight: Sp[3] }} />}
+                <Text style={[s.labelBtn, { color: Clr.white }]}>
                   {purging ? 'SUPPRESSION…' : 'Purger données personnelles'}
                 </Text>
               </Touch>
@@ -599,14 +599,14 @@ export default function SettingsScreen() {
         <Pressable style={[StyleSheet.absoluteFill, { backgroundColor: theme.overlayDeep }]} onPress={() => setDiagModal(false)} />
         <View style={s.modalOuter}>
           <View style={[s.modalInner, { backgroundColor: theme.surface, borderColor: theme.border }]}>
-            <Text style={[s.labelXs, { color: theme.selected, marginBottom: 8 }]}>— ÉTAT RUNTIME —</Text>
+            <Text style={[s.labelXs, { color: theme.selected, marginBottom: Sp[2] }]}>— ÉTAT RUNTIME —</Text>
             <Text style={[s.purgeTitle, { color: theme.title }]}>Diagnostic système</Text>
             {diagLoading ? (
-              <View style={{ paddingVertical: 32, alignItems: 'center' }}>
+              <View style={{ paddingVertical: Sp[8], alignItems: 'center' }}>
                 <ActivityIndicator size="small" color={theme.selected} />
               </View>
             ) : (
-              <View style={{ marginBottom: 24 }}>
+              <View style={{ marginBottom: Sp[6] }}>
                 {diagEntries.map((entry, idx) => (
                   <View key={entry.label} style={[s.diagRow, idx > 0 && { borderTopWidth: 1, borderTopColor: Clr.white5 }]}>
                     <Text style={[s.labelDesc, { color: theme.mute }]}>{entry.label}</Text>
@@ -631,38 +631,38 @@ export default function SettingsScreen() {
 }
 
 const s = StyleSheet.create({
-  sectionBorder: { paddingHorizontal: 24, paddingTop: 16, paddingBottom: 16, borderBottomWidth: 1 },
-  content: { padding: 24 },
-  section: { marginBottom: 40 },
-  sectionHeading: { marginBottom: 24 },
+  sectionBorder: { paddingHorizontal: Sp[6], paddingTop: Sp[4], paddingBottom: Sp[4], borderBottomWidth: 1 },
+  content: { padding: Sp[6] },
+  section: { marginBottom: Sp[10] },
+  sectionHeading: { marginBottom: Sp[6] },
   card: { borderWidth: 1, overflow: 'hidden' },
-  row88: { minHeight: 88, borderWidth: 1, padding: 24, flexDirection: 'row', alignItems: 'center', gap: 20, marginBottom: 12 },
+  row88: { minHeight: 88, borderWidth: 1, padding: Sp[6], flexDirection: 'row', alignItems: 'center', gap: Sp[5], marginBottom: Sp[3] },
   iconBox: { width: 40, height: 40, alignItems: 'center', justifyContent: 'center' },
-  labelTitle: { fontFamily: FontMono, fontSize: Fs.xs, fontWeight: Fw.display, textTransform: 'uppercase', letterSpacing: Ls.body_033, marginBottom: 4 },
+  labelTitle: { fontFamily: FontMono, fontSize: Fs.xs, fontWeight: Fw.display, textTransform: 'uppercase', letterSpacing: Ls.body_033, marginBottom: Sp[1] },
   labelDesc: { fontFamily: FontMono, fontSize: Fs.sm, fontWeight: Fw.value, textTransform: 'uppercase', letterSpacing: Ls.tight },
   diamond: { fontFamily: FontMono, fontSize: Fs.body, fontWeight: Fw.display },
-  helpText: { fontFamily: FontMono, fontSize: Fs.sm, fontWeight: Fw.value, textTransform: 'uppercase', letterSpacing: Ls.tight, paddingHorizontal: 4, marginTop: 12 },
-  profileRow: { flexDirection: 'row', alignItems: 'center', gap: 20, paddingHorizontal: 20, height: 80 },
-  themeModeRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 24 },
-  themeActive: { fontFamily: FontMono, fontSize: 24, fontWeight: Fw.display },
-  themePicker: { flexDirection: 'row', padding: 4, gap: 4 },
-  themeBtn: { flex: 1, paddingVertical: 12, alignItems: 'center', justifyContent: 'center' },
-  palette: { flexDirection: 'row', flexWrap: 'wrap', gap: 12, marginBottom: 8 },
-  paletteItem: { alignItems: 'center', gap: 8 },
+  helpText: { fontFamily: FontMono, fontSize: Fs.sm, fontWeight: Fw.value, textTransform: 'uppercase', letterSpacing: Ls.tight, paddingHorizontal: Sp[1], marginTop: Sp[3] },
+  profileRow: { flexDirection: 'row', alignItems: 'center', gap: Sp[5], paddingHorizontal: Sp[5], height: 80 },
+  themeModeRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: Sp[6] },
+  themeActive: { fontFamily: FontMono, fontSize: Fs.t24, fontWeight: Fw.display },
+  themePicker: { flexDirection: 'row', padding: Sp[1], gap: Sp[1] },
+  themeBtn: { flex: 1, paddingVertical: Sp[3], alignItems: 'center', justifyContent: 'center' },
+  palette: { flexDirection: 'row', flexWrap: 'wrap', gap: Sp[3], marginBottom: Sp[2] },
+  paletteItem: { alignItems: 'center', gap: Sp[2] },
   paletteColor: { width: 48, height: 48, borderWidth: 1 },
-  switchRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', padding: 20 },
-  inputRow: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 20, height: 64 },
+  switchRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', padding: Sp[5] },
+  inputRow: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: Sp[5], height: 64 },
   textInput: { flex: 1, fontFamily: FontMono, fontSize: Fs.sm, fontWeight: Fw.display, textTransform: 'uppercase' },
-  criticalRow: { minHeight: 88, borderWidth: 1, padding: 20, flexDirection: 'row', alignItems: 'center', gap: 20 },
-  confirmRow: { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12 },
-  confirmBtns: { flexDirection: 'row', gap: 8 },
-  confirmYes: { paddingHorizontal: 20, paddingVertical: 8, backgroundColor: 'rgba(212,175,55,1)', alignItems: 'center', justifyContent: 'center' },
-  confirmNo: { paddingHorizontal: 20, paddingVertical: 8, backgroundColor: Clr.white5, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
-  modalOuter: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24 },
-  modalInner: { width: '100%', maxWidth: 360, padding: 32, borderWidth: 1 },
-  diagRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingVertical: 12 },
-  purgeTitle: { fontFamily: FontMono, fontSize: 18, fontWeight: Fw.display, textTransform: 'uppercase', letterSpacing: Ls.body_005, marginBottom: 12 },
-  purgeBody: { fontFamily: FontMono, fontSize: Fs.body, fontWeight: Fw.value, lineHeight: 22, marginBottom: 24 },
+  criticalRow: { minHeight: 88, borderWidth: 1, padding: Sp[5], flexDirection: 'row', alignItems: 'center', gap: Sp[5] },
+  confirmRow: { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: Sp[3] },
+  confirmBtns: { flexDirection: 'row', gap: Sp[2] },
+  confirmYes: { paddingHorizontal: Sp[5], paddingVertical: Sp[2], backgroundColor: Clr.gold100, alignItems: 'center', justifyContent: 'center' },
+  confirmNo: { paddingHorizontal: Sp[5], paddingVertical: Sp[2], backgroundColor: Clr.white5, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
+  modalOuter: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: Sp[6] },
+  modalInner: { width: '100%', maxWidth: 360, padding: Sp[8], borderWidth: 1 },
+  diagRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingVertical: Sp[3] },
+  purgeTitle: { fontFamily: FontMono, fontSize: Fs.t18, fontWeight: Fw.display, textTransform: 'uppercase', letterSpacing: Ls.body_005, marginBottom: Sp[3] },
+  purgeBody: { fontFamily: FontMono, fontSize: Fs.body, fontWeight: Fw.value, lineHeight: 22, marginBottom: Sp[6] },
   purgeConfirmBtn: { height: 56, flexDirection: 'row', alignItems: 'center', justifyContent: 'center' },
   purgeCancelBtn: { height: 48, alignItems: 'center', justifyContent: 'center', borderWidth: 1 },
   labelXs: { fontFamily: FontMono, fontSize: Fs.xs, fontWeight: Fw.value, textTransform: 'uppercase', letterSpacing: Ls.xs_02 },

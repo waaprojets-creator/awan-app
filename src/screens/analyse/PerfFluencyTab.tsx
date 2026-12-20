@@ -3,7 +3,7 @@ import { View, Text, Dimensions, StyleSheet } from 'react-native';
 import Svg, { Line as SvgLineEl } from 'react-native-svg';
 import { useTheme } from '../../hooks/useTheme';
 import { FontMono } from '../../constants/typography';
-import { Fs, Fw, Ls } from '../../theme/tokens';
+import { Fs, Fw, Ls, Sp } from '../../theme/tokens';
 import { Card } from '../../components/ui/Card';
 import { WidgetInfo } from '../../components/ui/WidgetInfo';
 import { InstrumentCard } from '../../components/ui/InstrumentCard';
@@ -55,7 +55,7 @@ export function PerfFluencyTab() {
   const chartWidth = Dimensions.get('window').width - 88;
 
   return (
-    <View style={{ gap: 24 }}>
+    <View style={{ gap: Sp[6] }}>
       <WidgetInfo
         id="Wx3"
         title="FLUIDITÉ"
@@ -81,11 +81,11 @@ export function PerfFluencyTab() {
         <>
           <Card variant="flat">
             <Text style={[s.sectionTitle, { color: theme.mute }]}>FPS p50 — ÉVOLUTION</Text>
-            <View style={{ height: 160, marginTop: 12 }}>
+            <View style={{ height: 160, marginTop: Sp[3] }}>
               <BarChart data={chartData} dataKey="fps_p50" color={theme.selected} yUnit="fps" xLabels={chartData.map(d => d.label)} />
             </View>
             {/* Ligne de référence 60fps */}
-            <View style={{ height: 16, marginTop: -4 }}>
+            <View style={{ height: 16, marginTop: -Sp[1] }}>
               <Svg width={chartWidth} height={16}>
                 <SvgLine x1={0} y1={8} x2={chartWidth} y2={8}
                   stroke={theme.statusOk} strokeWidth="1" strokeDasharray="4 3" />
@@ -106,10 +106,10 @@ export function PerfFluencyTab() {
 }
 
 const s = StyleSheet.create({
-  rangeRow: { flexDirection: 'row', gap: 12 },
-  rangeBtn: { flex: 1, paddingVertical: 8, alignItems: 'center', borderWidth: 1 },
+  rangeRow: { flexDirection: 'row', gap: Sp[3] },
+  rangeBtn: { flex: 1, paddingVertical: Sp[2], alignItems: 'center', borderWidth: 1 },
   rangeLbl: { fontFamily: FontMono, fontSize: Fs.md, fontWeight: Fw.display, letterSpacing: Ls.sm_02 },
   sectionTitle: { fontFamily: FontMono, fontSize: Fs.xs, fontWeight: Fw.display, textTransform: 'uppercase', letterSpacing: Ls.body_033 },
-  legend60: { fontFamily: FontMono, fontSize: Fs.xs, marginTop: 4 },
-  grid3: { flexDirection: 'row', gap: 8 },
+  legend60: { fontFamily: FontMono, fontSize: Fs.xs, marginTop: Sp[1] },
+  grid3: { flexDirection: 'row', gap: Sp[2] },
 });

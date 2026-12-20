@@ -8,10 +8,10 @@ import { FontSans, FontMono } from '../../constants/typography';
 import { Fs, Fw, Ls, Sp, Clr } from '../../theme/tokens';
 
 const ACTIONS = [
-  { id: 'task',      label: 'Tâche',  icon: CheckSquare, color: '#D4AF37', route: 'Tasks' },
-  { id: 'nutrition', label: 'Repas',  icon: Utensils,    color: '#8C7E6E', route: 'Nutrition' },
-  { id: 'sport',     label: 'Sport',  icon: Dumbbell,    color: '#F0EDE8', route: 'Sport' },
-  { id: 'journal',   label: 'Pensée', icon: PenLine,     color: '#D4AF37', route: 'Journal' },
+  { id: 'task',      label: 'Tâche',  icon: CheckSquare, color: Clr.gold, route: 'Tasks' },
+  { id: 'nutrition', label: 'Repas',  icon: Utensils,    color: Clr.taupe, route: 'Nutrition' },
+  { id: 'sport',     label: 'Sport',  icon: Dumbbell,    color: Clr.linen, route: 'Sport' },
+  { id: 'journal',   label: 'Pensée', icon: PenLine,     color: Clr.gold, route: 'Journal' },
 ];
 
 interface QuickActionsProps {
@@ -47,7 +47,7 @@ export function QuickActions({ onNavigate }: QuickActionsProps) {
         onPress={() => setIsOpen(v => !v)}
         style={[s.fab, { backgroundColor: isOpen ? theme.surface : theme.selected, borderColor: Clr.white10 }]}
       >
-        {isOpen ? <X size={28} color="#D4AF37" /> : <Plus size={28} color="white" />}
+        {isOpen ? <X size={28} color={Clr.gold} /> : <Plus size={28} color="white" />}
       </Touch>
     </View>
   );
@@ -60,13 +60,13 @@ const s = StyleSheet.create({
     right: 24,
     zIndex: 50,
     alignItems: 'flex-end',
-    gap: 12,
+    gap: Sp[3],
   },
-  menu: { flexDirection: 'column', alignItems: 'flex-end', gap: 12, marginBottom: 8 },
+  menu: { flexDirection: 'column', alignItems: 'flex-end', gap: Sp[3], marginBottom: Sp[2] },
   menuItem: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 12,
+    gap: Sp[3],
     borderWidth: 1,
     paddingHorizontal: Sp[4],
     paddingVertical: Sp[2],

@@ -1,3 +1,4 @@
+import { Sp, Clr } from '../../theme/tokens';
 import React from 'react';
 import { View, StyleSheet } from 'react-native';
 import { Dumbbell } from 'lucide-react-native';
@@ -17,18 +18,18 @@ export function MuscuTab({ stats, loading }: MuscuTabProps) {
   if (stats.length === 0) return <EmptyState Icon={Dumbbell} label="Aucune séance sur la période" />;
 
   return (
-    <View style={{ gap: 32 }}>
+    <View style={{ gap: Sp[8] }}>
       <WidgetInfo id="W6" title="VOLUME MUSCULAIRE" content="Charge déplacée (kg) et séries complétées par groupe musculaire — indicateur de Force de Projection et de Densité Opérative." />
       <Card variant="flat">
         <Heading level={4} mono subtitle="Force de Projection">VOLUME TOTAL (KG)</Heading>
-        <View style={{ height: 200, marginTop: 24 }}>
+        <View style={{ height: 200, marginTop: Sp[6] }}>
           <BarChart data={stats} dataKey="weight" color={theme.title} yUnit="kg" xLabels={stats.map(s => s.label.slice(0, 5))} />
         </View>
       </Card>
       <Card variant="flat">
         <Heading level={4} mono subtitle="Densité Opérative">SÉRIES COMPLÉTÉES</Heading>
-        <View style={{ height: 200, marginTop: 24 }}>
-          <BarChart data={stats} dataKey="sets" color="#FFF" yUnit="" xLabels={stats.map(s => s.label.slice(0, 5))} />
+        <View style={{ height: 200, marginTop: Sp[6] }}>
+          <BarChart data={stats} dataKey="sets" color={Clr.white} yUnit="" xLabels={stats.map(s => s.label.slice(0, 5))} />
         </View>
       </Card>
     </View>

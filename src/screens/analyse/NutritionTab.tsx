@@ -6,7 +6,7 @@ import { Card } from '../../components/ui/Card';
 import { Heading } from '../../components/ui/Heading';
 import { WidgetInfo } from '../../components/ui/WidgetInfo';
 import { FontMono } from '../../constants/typography';
-import { Fs, Fw, Ls } from '../../theme/tokens';
+import { Fs, Fw, Ls, Sp } from '../../theme/tokens';
 import { BarChart, EmptyState, LoadingState } from './shared';
 
 interface DayMeal { label: string; kcal: number; p: number }
@@ -33,14 +33,14 @@ export function NutritionTab({ mealsByDay, mealsLoading, todayKcal, todayP, toda
   if (count === 0 && mealsByDay.length > 0) return <EmptyState Icon={Flame} label="Aucun repas enregistré sur la période" />;
 
   return (
-    <View style={{ gap: 32 }}>
+    <View style={{ gap: Sp[8] }}>
       <WidgetInfo
         id="Wn3"
         title="MICRO-DENSITÉ"
         content="Couverture des AJR en micronutriments : Magnésium, Potassium, Zinc, Fer, Fibres. Calculé via base Ciqual (masse pesée × densité nutritionnelle). Affiché en % des AJR avec seuil à 100%. Lissage sur 7j pour éviter les faux signaux de carence sur journée isolée."
       />
       <Card variant="flat">
-        <Text style={[s.label, { color: theme.mute, marginBottom: 8 }]}>KCAL · AUJOURD'HUI</Text>
+        <Text style={[s.label, { color: theme.mute, marginBottom: Sp[2] }]}>KCAL · AUJOURD'HUI</Text>
         <View style={s.row}>
           <Text style={[s.bigNum, { color: theme.selected }]}>{todayKcal || '—'}</Text>
           {todayKcal > 0 && (
@@ -53,29 +53,29 @@ export function NutritionTab({ mealsByDay, mealsLoading, todayKcal, todayP, toda
 
       <View style={s.grid2}>
         <Card variant="flat" style={{ flex: 1 }}>
-          <View style={[s.row, { marginBottom: 12 }]}>
+          <View style={[s.row, { marginBottom: Sp[3] }]}>
             <Flame size={12} color={theme.selected} />
-            <Text style={[s.label, { color: theme.selected, marginLeft: 8 }]}>Moy. Kcal</Text>
+            <Text style={[s.label, { color: theme.selected, marginLeft: Sp[2] }]}>Moy. Kcal</Text>
           </View>
           <Text style={[s.bigNum, { color: theme.title }]}>{avgKcal || '—'}</Text>
-          {count > 0 && <Text style={[s.labelXs, { color: theme.mute, marginTop: 4 }]}>moy. sur {count} j</Text>}
+          {count > 0 && <Text style={[s.labelXs, { color: theme.mute, marginTop: Sp[1] }]}>moy. sur {count} j</Text>}
         </Card>
         <Card variant="flat" style={{ flex: 1 }}>
-          <View style={[s.row, { marginBottom: 12 }]}>
+          <View style={[s.row, { marginBottom: Sp[3] }]}>
             <Activity size={12} color={theme.danger} />
-            <Text style={[s.label, { color: theme.danger, marginLeft: 8 }]}>Moy. Prot</Text>
+            <Text style={[s.label, { color: theme.danger, marginLeft: Sp[2] }]}>Moy. Prot</Text>
           </View>
           <View style={s.row}>
             <Text style={[s.bigNum, { color: theme.title }]}>{avgP || '—'}</Text>
             {avgP > 0 && <Text style={[s.unit, { color: theme.mute }]}>G</Text>}
           </View>
-          {count > 0 && <Text style={[s.labelXs, { color: theme.mute, marginTop: 4 }]}>moy. sur {count} j</Text>}
+          {count > 0 && <Text style={[s.labelXs, { color: theme.mute, marginTop: Sp[1] }]}>moy. sur {count} j</Text>}
         </Card>
       </View>
 
       <Card variant="flat">
         <Heading level={4} mono subtitle="Énergie">FLUX CALORIQUE</Heading>
-        <View style={{ height: 200, marginTop: 24 }}>
+        <View style={{ height: 200, marginTop: Sp[6] }}>
           <BarChart data={mealsByDay} dataKey="kcal" color={theme.title} yUnit="kcal" xLabels={mealsByDay.map(d => d.label)} />
         </View>
       </Card>
@@ -84,9 +84,9 @@ export function NutritionTab({ mealsByDay, mealsLoading, todayKcal, todayP, toda
 }
 
 const s = StyleSheet.create({
-  grid2: { flexDirection: 'row', gap: 16 },
-  row: { flexDirection: 'row', alignItems: 'baseline', gap: 4 },
-  bigNum: { fontFamily: FontMono, fontSize: 30, fontWeight: Fw.display, letterSpacing: Ls.tight },
+  grid2: { flexDirection: 'row', gap: Sp[4] },
+  row: { flexDirection: 'row', alignItems: 'baseline', gap: Sp[1] },
+  bigNum: { fontFamily: FontMono, fontSize: Fs.t30, fontWeight: Fw.display, letterSpacing: Ls.tight },
   unit: { fontFamily: FontMono, fontSize: Fs.sm },
   macroText: { fontFamily: FontMono, fontSize: Fs.md },
   label: { fontFamily: FontMono, fontSize: Fs.sm, fontWeight: Fw.display, textTransform: 'uppercase', letterSpacing: Ls.body_033 },

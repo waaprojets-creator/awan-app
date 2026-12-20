@@ -1,3 +1,4 @@
+import { addDaysIso } from '@/utils/date';
 import React, { useState, useEffect, useMemo } from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
@@ -10,7 +11,7 @@ import { computeEAT, buildFluxData, computeFluxDensity, type WeekMacros } from '
 import { StackedBarChart, GuardCard, LoadingState, loadNutritionProfile, deriveTDEE } from './shared';
 import { useTheme, type AwanTheme } from '../../hooks/useTheme';
 import { FontMono } from '../../constants/typography';
-import { Fs, Fw, Ls } from '../../theme/tokens';
+import { Fs, Fw, Ls, Sp } from '../../theme/tokens';
 
 const SvgPath_ = Path as any;
 
@@ -53,9 +54,7 @@ export function FluxDensiteTab({ sessions, weightKg }: FluxDensiteTabProps) {
     const map = new Map<string, number>();
     if (!weightKg || !fluxData) return map;
     for (const week of fluxData) {
-      const weekEnd = new Date(week.weekStart);
-      weekEnd.setDate(weekEnd.getDate() + 6);
-      const endStr = weekEnd.toISOString().slice(0, 10);
+      const endStr = addDaysIso(week.weekStart, 6);
       const weekSessions = sessions.filter(s => s.date >= week.weekStart && s.date <= endStr);
       const eat = weekSessions.reduce((acc, s) => acc + computeEAT(s, weightKg), 0);
       map.set(week.weekStart, eat);
@@ -97,7 +96,7 @@ export function FluxDensiteTab({ sessions, weightKg }: FluxDensiteTabProps) {
   const phaseInfo = phase ? PHASE_LABELS[phase] : null;
 
   return (
-    <View style={{ gap: 32 }}>
+    <View style={{ gap: Sp[8] }}>
       <WidgetInfo
         id="Wn1"
         title="FLUX DE DENSITÉ"
@@ -106,7 +105,7 @@ export function FluxDensiteTab({ sessions, weightKg }: FluxDensiteTabProps) {
       <Card variant="flat">
         <Heading level={4} mono subtitle="P×4 + G×4 + L×9 kcal · 8 semaines">FLUX DE DENSITÉ</Heading>
 
-        <View style={{ marginTop: 24 }}>
+        <View style={{ marginTop: Sp[6] }}>
           <StackedBarChart data={fluxData ?? []} lineA={lineA} lineB={lineB} height={220} />
         </View>
 
@@ -140,10 +139,10 @@ export function FluxDensiteTab({ sessions, weightKg }: FluxDensiteTabProps) {
 
       {phase && phaseInfo && (
         <Card variant="flat" style={{ borderColor: `${phaseInfo.color}40` }}>
-          <Text style={[s.phaseLabel, { color: phaseInfo.color, marginBottom: 8 }]}>PHASE COURANTE</Text>
+          <Text style={[s.phaseLabel, { color: phaseInfo.color, marginBottom: Sp[2] }]}>PHASE COURANTE</Text>
           <Text style={[s.bodyText, { color: theme.title }]}>{phaseInfo.label}</Text>
           {lineB != null && currentWeek && (
-            <View style={[s.row, { gap: 24, marginTop: 16 }]}>
+            <View style={[s.row, { gap: Sp[6], marginTop: Sp[4] }]}>
               <View>
                 <Text style={[s.labelXs, { color: theme.mute }]}>Ingestion</Text>
                 <Text style={[s.numText, { color: theme.title }]}>
@@ -165,7 +164,7 @@ export function FluxDensiteTab({ sessions, weightKg }: FluxDensiteTabProps) {
             </View>
           )}
           {weightKg === null && (
-            <Text style={[s.labelXs, { color: theme.mute, marginTop: 8 }]}>· EAT non calculé — poids manquant</Text>
+            <Text style={[s.labelXs, { color: theme.mute, marginTop: Sp[2] }]}>· EAT non calculé — poids manquant</Text>
           )}
         </Card>
       )}
@@ -175,15 +174,15 @@ export function FluxDensiteTab({ sessions, weightKg }: FluxDensiteTabProps) {
 
 const s = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'baseline' },
-  xLabels: { flexDirection: 'row', justifyContent: 'space-between', paddingHorizontal: 8, marginTop: 4 },
+  xLabels: { flexDirection: 'row', justifyContent: 'space-between', paddingHorizontal: Sp[2], marginTop: Sp[1] },
   xLabel: { fontFamily: FontMono, fontSize: Fs.xs },
-  legend: { flexDirection: 'row', flexWrap: 'wrap', gap: 16, marginTop: 16 },
-  legendItem: { flexDirection: 'row', alignItems: 'center', gap: 6 },
+  legend: { flexDirection: 'row', flexWrap: 'wrap', gap: Sp[4], marginTop: Sp[4] },
+  legendItem: { flexDirection: 'row', alignItems: 'center', gap: Sp[1.5] },
   legendSwatch: { width: 12, height: 12 },
   legendLine: { width: 24, height: 1 },
   phaseLabel: { fontFamily: FontMono, fontSize: Fs.sm, fontWeight: Fw.display, textTransform: 'uppercase', letterSpacing: Ls.sm_02 },
   bodyText: { fontFamily: FontMono, fontSize: Fs.md, fontWeight: Fw.display },
-  numText: { fontFamily: FontMono, fontSize: 20, fontWeight: Fw.display, letterSpacing: Ls.tight },
+  numText: { fontFamily: FontMono, fontSize: Fs.t20, fontWeight: Fw.display, letterSpacing: Ls.tight },
   unitSm: { fontFamily: FontMono, fontSize: Fs.sm, opacity: 0.5 },
   labelXs: { fontFamily: FontMono, fontSize: Fs.xs, fontWeight: Fw.display, textTransform: 'uppercase', letterSpacing: Ls.sm_02 },
 });
