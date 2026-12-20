@@ -8,6 +8,7 @@ import { migrateJournalEntry } from '../schemas/journal/journalEntry';
 import { migrateRule } from '../schemas/coach/rule';
 import { migrateAssessment } from '../schemas/coach/assessment';
 import { migrateScheduleTask } from '../schemas/planning/scheduleTask';
+import { migrateCoachDirty } from '../schemas/coach/dirty';
 import { migrateDaySchedule } from '../schemas/planning/daySchedule';
 import { migrateDayState } from '../schemas/planning/dayState';
 import { migrateActivityRecord } from '../schemas/activity/activityRecord';
@@ -36,6 +37,7 @@ export const migrators = {
   'journal.entry': migrateJournalEntry,
   'coach.rule': migrateRule,
   'coach.assessment': migrateAssessment,
+  'coach.dirty': migrateCoachDirty,
   'planning.task': migrateScheduleTask,
   'planning.schedule': migrateDaySchedule,
   'planning.state': migrateDayState,

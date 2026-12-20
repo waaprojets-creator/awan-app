@@ -7,6 +7,7 @@ import { matchesCondition } from '@/modules/coach/engine/scorer';
 import { rangeBack } from '@/modules/coach/engine/dateRange';
 import type { RuleLatest } from '@/data/schemas/coach/rule';
 import { eventBus } from '@/data/events/bus';
+import { migrateCoachDirty } from '@/data/schemas/coach/dirty';
 
 const passthrough = (raw: unknown) => z.record(z.unknown()).parse(raw);
 const resolver = () => passthrough;
@@ -207,7 +208,7 @@ describe('Coach EventBus subscription', () => {
     eventBus.clear();
   });
 
-  it('reacts to workout.completed when subscribed', async () => {
+  it('workout.completed marque sport (et cross) à recalculer, sans lancer le moteur', async () => {
     const storage = new MemoryStorage();
     const coach = new Coach({ storage, resolveSource: resolver });
     eventBus.clear();
@@ -216,8 +217,12 @@ describe('Coach EventBus subscription', () => {
     eventBus.emit('workout.completed', { workoutId: 'x', date: '2026-05-10' });
     await new Promise((r) => setTimeout(r, 0));
 
-    const stored = await coach.getAssessment('2026-05-10', 'sport');
-    expect(stored).not.toBeNull();
+    expect(await coach.getAssessment('2026-05-10', 'sport')).toBeNull();
+    const dirty = await storage.get('coach.dirty.2026-05-10', migrateCoachDirty);
+    expect(dirty?.domains).toEqual(['sport', 'cross']);
+
+    await coach.runDirty('2026-05-10');
+    expect(await coach.getAssessment('2026-05-10', 'sport')).not.toBeNull();
     off();
     eventBus.clear();
   });
