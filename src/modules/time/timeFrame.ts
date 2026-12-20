@@ -23,6 +23,11 @@ export interface TimeFrame {
   periodHours: number;
   sommeilH: number;
   T_production: number;
+  /**
+   * Heures de production des seules occurrences cochées (J6, base de la VHN).
+   * null pour une vue reconstruite d'un bilan stocké (non persisté).
+   */
+  productionDoneH: number | null;
   T_friction: number;
   T_slack: number;
   T_somatique: number;
@@ -50,6 +55,7 @@ export function computeTimeFrame(from: string, to: string, inputs: TimeInputs): 
   const minutes = { production: 0, friction: 0, slack: 0, somatique: 0 };
   let planned = 0;
   let completed = 0;
+  let productionDoneMin = 0;
 
   for (let d = from; d <= to; d = addDaysIso(d, 1)) {
     days++;
@@ -57,8 +63,10 @@ export function computeTimeFrame(from: string, to: string, inputs: TimeInputs): 
     const done = inputs.doneByDate.get(d);
     for (const t of plannedOn(inputs.tasks, d)) {
       planned++;
-      if (isOccurrenceDone(t, done)) completed++;
+      const isDone = isOccurrenceDone(t, done);
+      if (isDone) completed++;
       if (t.timeCategory) minutes[t.timeCategory] += t.durationMin;
+      if (isDone && t.timeCategory === 'production') productionDoneMin += t.durationMin;
     }
   }
 
@@ -76,6 +84,7 @@ export function computeTimeFrame(from: string, to: string, inputs: TimeInputs): 
     from, to, days, periodHours,
     sommeilH: r1(sommeilH),
     T_production: r1(prod),
+    productionDoneH: r1(productionDoneMin / 60),
     T_friction: r1(fric),
     T_slack: r1(slack),
     T_somatique: r1(sommeilH + soma),

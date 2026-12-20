@@ -32,6 +32,7 @@ const NODES: Node[] = [
   { id: 'Nutrition',   label: n('nutrition'),    x: 44.0, y: 85.5, tier: 2 },
   { id: 'Sport',       label: n('sport'),        x: 33.8, y: 83.5, tier: 2 },
   { id: 'Coach',       label: n('coach'),        x: 22.0, y: 34.5, tier: 2 },
+  { id: 'Econometrie', label: 'ÉCONOMIE',        x: 20.0, y: 48.5, tier: 2 },
 ];
 
 const EDGES: [string, string][] = [
@@ -39,7 +40,7 @@ const EDGES: [string, string][] = [
   ['Dashboard', 'Sante'], ['Dashboard', 'Trajet'], ['Dashboard', 'Analyse'],
   ['Planning', 'Journal'], ['Planning', 'Tasks'],
   ['Sante', 'Sleep'], ['Sante', 'Mensuration'], ['Sante', 'Nutrition'], ['Sante', 'Sport'],
-  ['Analyse', 'Coach'],
+  ['Analyse', 'Coach'], ['Analyse', 'Econometrie'],
 ];
 
 const TIER_MAP: Record<string, number> = Object.fromEntries(NODES.map(nd => [nd.id, nd.tier]));

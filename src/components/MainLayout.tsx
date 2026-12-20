@@ -28,6 +28,7 @@ const NutritionScreen   = lazy(() => import('../screens/NutritionScreen'));
 const JournalScreen     = lazy(() => import('../screens/JournalScreen'));
 const CoachScreen       = lazy(() => import('../screens/CoachScreen'));
 const SleepScreen       = lazy(() => import('../screens/SleepScreen'));
+const EconometrieScreen = lazy(() => import('../screens/EconometrieScreen'));
 const PhilosophieScreen = lazy(() => import('../screens/PhilosophieScreen'));
 
 const Tab = createBottomTabNavigator();
@@ -102,6 +103,7 @@ const NutritionTab    = wrap(NutritionScreen   as React.ComponentType<{ navigate
 const JournalTab      = wrap(JournalScreen     as React.ComponentType<{ navigate: (r: string) => void }>);
 const CoachTab        = wrap(CoachScreen       as React.ComponentType<{ navigate: (r: string) => void }>);
 const SleepTab        = wrap(SleepScreen       as React.ComponentType<{ navigate: (r: string) => void }>);
+const EconometrieTab  = wrap(EconometrieScreen as React.ComponentType<{ navigate: (r: string) => void }>);
 const PhilosophieTab  = wrap(PhilosophieScreen as React.ComponentType<{ navigate: (r: string) => void }>);
 
 // ─── Main layout ─────────────────────────────────────────────────────────────
@@ -178,6 +180,7 @@ export default function MainLayout() {
               <Tab.Screen name="Journal"     component={JournalTab} />
               <Tab.Screen name="Coach"       component={CoachTab} />
               <Tab.Screen name="Sleep"       component={SleepTab} />
+              <Tab.Screen name="Econometrie" component={EconometrieTab} />
               <Tab.Screen name="Philosophie" component={PhilosophieTab} />
             </Tab.Navigator>
           </View>

@@ -8,6 +8,7 @@ export type EventMap = {
   'week.summarized':         { weekStart: string };
   /** Bilans effacés après un changement de données ; null = toutes les semaines. */
   'week.invalidated':        { weekStart: string | null };
+  'finance.updated':         Record<string, never>;
   'coach.assessment.ready':  { domain: string; date: string };
   'planning.optimized':      { date: string };
   'task.modified':           { taskId: string };

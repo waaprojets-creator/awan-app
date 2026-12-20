@@ -178,8 +178,9 @@ function Row({ item, index, tint, date }: { item: TimelineItem; index: number; t
   const tintColor = tint && tint !== 'libre' ? stateColor(theme, tint) : null;
   const color = theme.palette[TYPE_PALETTE_INDEX[item.type]] ?? theme.selected;
   const time = item.startMin != null ? minToHHMM(item.startMin) : '—';
-  const tag =
-    item.origin === 'planned'
+  const tag = item.delegate && !item.done
+    ? 'À DÉLÉGUER'
+    : item.origin === 'planned'
       ? (item.done ? L.common.done.toUpperCase() : L.common.todo.toUpperCase())
       : 'LOG';
 
@@ -197,7 +198,7 @@ function Row({ item, index, tint, date }: { item: TimelineItem; index: number; t
               <Text style={[s.type, { color }]}>{TASK_TYPE_META[item.type].label}</Text>
               {item.locked ? <Lock size={10} color={theme.selected} accessibilityLabel="Bloc sanctuarisé" /> : null}
             </View>
-            <Text style={[s.tag, { color: theme.mute }]}>{tag}</Text>
+            <Text style={[s.tag, { color: item.delegate && !item.done ? theme.statusWarn : theme.mute }]}>{tag}</Text>
           </View>
           <Text
             style={[s.title, { color: theme.title, opacity: item.done && item.origin === 'planned' ? 0.5 : 1 }]}
