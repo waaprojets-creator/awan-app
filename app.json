@@ -25,6 +25,13 @@
       "expo-notifications",
       "expo-secure-store",
       [
+        "expo-speech-recognition",
+        {
+          "microphonePermission": "AWAN utilise le micro pour les commandes vocales, uniquement quand vous touchez le bouton micro.",
+          "speechRecognitionPermission": "AWAN transcrit vos commandes vocales pour les exécuter dans l'application."
+        }
+      ],
+      [
         "expo-location",
         {
           "locationAlwaysAndWhenInUsePermission": "AWAN utilise votre position pour calculer la direction de la Qibla et les horaires de prière.",

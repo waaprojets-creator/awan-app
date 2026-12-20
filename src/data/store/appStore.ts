@@ -8,6 +8,13 @@ const JIT_KEY            = 'awan.jit-factor';
 const NETWORK_BANNER_KEY = 'awan.network-banner';
 const NBACK_KEY          = 'awan.nback-enabled';
 const DEEPWORK_MIN_KEY   = 'awan.deepwork-min';
+const VOICE_ONLINE_KEY   = 'awan.voice-online';
+
+/** Reconnaissance vocale en ligne (service Google) : désactivée par défaut. */
+function savedVoiceOnline(): boolean {
+  try { return safeStorage.get(VOICE_ONLINE_KEY) === 'true'; }
+  catch { return false; }
+}
 
 /** Durée minimale d'un bloc Deep Work (J7), en minutes. */
 export const DEEP_WORK_MIN_DEFAULT = 90;
@@ -54,6 +61,7 @@ interface AppState {
   /** N-Back (J7) : désactivé par défaut. */
   nBackEnabled: boolean;
   deepWorkMinMin: number;
+  voiceOnline: boolean;
   dataVersion: number;
   unlock: () => void;
   lock: () => void;
@@ -66,6 +74,7 @@ interface AppState {
   toggleNetworkBanner: () => void;
   toggleNBack: () => void;
   setDeepWorkMin: (min: number) => void;
+  toggleVoiceOnline: () => void;
   bumpDataVersion: () => void;
 }
 
@@ -80,6 +89,7 @@ export const useAppStore = create<AppState>((set) => ({
   showNetworkBanner: savedNetworkBanner(),
   nBackEnabled: savedNBack(),
   deepWorkMinMin: savedDeepWorkMin(),
+  voiceOnline: savedVoiceOnline(),
   dataVersion: 0,
   unlock: () => set({ isUnlocked: true }),
   lock:   () => set({ isUnlocked: false }),
@@ -92,6 +102,7 @@ export const useAppStore = create<AppState>((set) => ({
     showNetworkBanner: savedNetworkBanner(),
     nBackEnabled: savedNBack(),
     deepWorkMinMin: savedDeepWorkMin(),
+    voiceOnline: savedVoiceOnline(),
     ready: true,
   }),
   bumpDataVersion: () => set((s) => ({ dataVersion: s.dataVersion + 1 })),
@@ -114,6 +125,11 @@ export const useAppStore = create<AppState>((set) => ({
     const next = !s.nBackEnabled;
     try { safeStorage.set(NBACK_KEY, String(next)); } catch { /* ok */ }
     return { nBackEnabled: next };
+  }),
+  toggleVoiceOnline: () => set((s) => {
+    const next = !s.voiceOnline;
+    try { safeStorage.set(VOICE_ONLINE_KEY, String(next)); } catch { /* ok */ }
+    return { voiceOnline: next };
   }),
   setDeepWorkMin: (min) => {
     try { safeStorage.set(DEEPWORK_MIN_KEY, String(min)); } catch { /* ok */ }

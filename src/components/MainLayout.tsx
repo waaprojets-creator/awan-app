@@ -14,6 +14,7 @@ import BottomNav from './BottomNav';
 // Level 1 — always loaded
 import DashboardScreen from '../screens/DashboardScreen';
 import SanteScreen     from '../screens/SanteScreen';
+import { VoiceButton } from './VoiceButton';
 
 // Level 2+ — lazy-loaded on first navigation
 const PlanningScreen    = lazy(() => import('../screens/PlanningScreen'));
@@ -188,6 +189,7 @@ export default function MainLayout() {
             </Tab.Navigator>
           </View>
           <BottomNav currentRoute={currentRoute} onNavigate={navigate} />
+          <VoiceButton onNavigate={navigate} />
         </View>
       </NavigationContainer>
     </ToastProvider>
