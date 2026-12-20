@@ -35,7 +35,7 @@ export const MealService = {
   },
 
   totals(entries: MealEntryLatest[]): { kcal: number; p: number; c: number; f: number; fiberG: number } {
-    return entries.reduce(
+    const sum = entries.reduce(
       (acc, e) => ({
         kcal: acc.kcal + e.kcal,
         p: acc.p + e.p,
@@ -45,5 +45,8 @@ export const MealService = {
       }),
       { kcal: 0, p: 0, c: 0, f: 0, fiberG: 0 },
     );
+    // Arrondi au dixième : la somme de flottants affichait « 269.09999999999997g ».
+    const r1 = (v: number) => Math.round(v * 10) / 10;
+    return { kcal: r1(sum.kcal), p: r1(sum.p), c: r1(sum.c), f: r1(sum.f), fiberG: r1(sum.fiberG) };
   },
 };
