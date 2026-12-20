@@ -107,7 +107,7 @@ function ProfileEditorModal({ visible, existing, onClose, onSave }: ProfileEdito
       Alert.alert('Erreur', 'Date de naissance (AAAA-MM-JJ) et taille requises');
       return;
     }
-    const today = new Date().toISOString().slice(0, 10);
+    const today = ds();
     const aL = parseFloat(armLeft.replace(',', '.'));
     const aR = parseFloat(armRight.replace(',', '.'));
     const lL = parseFloat(legLeft.replace(',', '.'));

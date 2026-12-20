@@ -1,3 +1,4 @@
+import { addDaysIso } from '@/utils/date';
 import React, { useState, useEffect, useMemo } from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
@@ -53,9 +54,7 @@ export function FluxDensiteTab({ sessions, weightKg }: FluxDensiteTabProps) {
     const map = new Map<string, number>();
     if (!weightKg || !fluxData) return map;
     for (const week of fluxData) {
-      const weekEnd = new Date(week.weekStart);
-      weekEnd.setDate(weekEnd.getDate() + 6);
-      const endStr = weekEnd.toISOString().slice(0, 10);
+      const endStr = addDaysIso(week.weekStart, 6);
       const weekSessions = sessions.filter(s => s.date >= week.weekStart && s.date <= endStr);
       const eat = weekSessions.reduce((acc, s) => acc + computeEAT(s, weightKg), 0);
       map.set(week.weekStart, eat);

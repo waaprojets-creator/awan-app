@@ -1,3 +1,4 @@
+import { ds } from '@/utils/date';
 import React, { useState, useEffect, useMemo } from 'react';
 import { useTheme } from '../../hooks/useTheme';
 import { View, Text, StyleSheet, Dimensions } from 'react-native';
@@ -26,7 +27,7 @@ async function load31Days(targetKcal: number): Promise<DayMetabo[]> {
   return Promise.all(
     Array.from({ length: 31 }, async (_, i) => {
       const d = new Date(); d.setDate(d.getDate() - (30 - i));
-      const date = d.toISOString().slice(0, 10);
+      const date = ds(d);
       const kcal = await storage.aggregate('nutrition.meal', 'kcal', 'SUM', { date });
       const anabPct = targetKcal > 0 ? Math.min(1, kcal / targetKcal) : 0;
       const catabPct = targetKcal > 0 ? Math.max(0, (targetKcal - kcal) / targetKcal) : 0;
@@ -45,7 +46,7 @@ async function load12Weeks(targetKcal: number): Promise<WeekMetabo[]> {
     monday.setDate(now.getDate() - (day - 1) + w * 7);
     const dates = Array.from({ length: 7 }, (_, d) => {
       const dd = new Date(monday); dd.setDate(monday.getDate() + d);
-      return dd.toISOString().slice(0, 10);
+      return ds(dd);
     });
     const kcals = await Promise.all(dates.map(date => storage.aggregate('nutrition.meal', 'kcal', 'SUM', { date })));
     const logged = kcals.filter(k => k > 0);

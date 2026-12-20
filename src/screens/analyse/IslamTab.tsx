@@ -1,3 +1,4 @@
+import { ds } from '@/utils/date';
 import React, { useState, useEffect } from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import { useTheme } from '../../hooks/useTheme';
@@ -10,11 +11,11 @@ import { Heading } from '../../components/ui/Heading';
 import { IslamService } from '../../services/islamService';
 import { BarChart, GuardCard, LoadingState } from './shared';
 
-function todayIso(): string { return new Date().toISOString().slice(0, 10); }
+function todayIso(): string { return ds(); }
 function subDaysIso(days: number): string {
   const d = new Date();
   d.setDate(d.getDate() - days);
-  return d.toISOString().slice(0, 10);
+  return ds(d);
 }
 function isoWeek(date: string): string {
   const d = new Date(date);

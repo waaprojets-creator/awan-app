@@ -74,7 +74,7 @@ function WeekChart({ entries }: { entries: SleepEntryLatest[] }) {
 function tomorrowDate(): string {
   const d = new Date();
   d.setDate(d.getDate() + 1);
-  return d.toISOString().slice(0, 10);
+  return ds(d);
 }
 
 export default function SleepScreen(_props: NavProps): React.ReactElement {
@@ -128,7 +128,7 @@ export default function SleepScreen(_props: NavProps): React.ReactElement {
     () => store.entries.filter(e => {
       const cutoff = new Date();
       cutoff.setDate(cutoff.getDate() - 7);
-      return e.date >= cutoff.toISOString().slice(0, 10);
+      return e.date >= ds(cutoff);
     }),
     [store.entries],
   );

@@ -1,3 +1,4 @@
+import { ds } from '@/utils/date';
 import { useState, useEffect, useCallback, useMemo } from 'react';
 import { WeightService } from '@/services/weightService';
 import type { WeightEntryLatest } from '@/data/schemas/body/weightEntry';
@@ -56,7 +57,7 @@ export function useWeightStore() {
   const avg7d = useMemo(() => WeightService.getAvg7d(entries), [entries]);
 
   const todayEntry = useMemo(() => {
-    const today = new Date().toISOString().slice(0, 10);
+    const today = ds();
     return entries.find(e => e.date === today) ?? null;
   }, [entries]);
 
