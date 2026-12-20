@@ -9,6 +9,12 @@ import { MeasurementService } from '@/services/measurementService';
 import { WeightService } from '@/services/weightService';
 import { JournalService } from '@/services/journalService';
 import { HabitOccurrenceService } from '@/services/habitOccurrenceService';
+import { WaterService } from '@/services/waterService';
+import { TaskDoneService } from '@/services/taskDoneService';
+import { SpiritualService } from '@/utils/spiritualService';
+import { prayerTimesFor } from '@/utils/prayerSchedule';
+import type { WaterIntakeLatest } from '@/data/schemas/nutrition/waterIntake';
+import { isSanctuarized } from './sanctuary';
 
 import type { WorkoutSessionLatest } from '@/data/schemas/sport/routine';
 import type { MealEntryLatest } from '@/data/schemas/nutrition/mealEntry';
@@ -51,6 +57,8 @@ export interface TimelineItem {
   timeCategory: TimeCategory;
   /** Préfixe de clé storage source (trace). */
   sourceKey: string;
+  /** Bloc sanctuarisé (sport, prière, Deep Work) : couleur distincte, jamais déplacé (J3). */
+  locked?: boolean;
 }
 
 /** Données brutes d'une journée, déjà récupérées via les `getByDate` des domaines. */
@@ -68,6 +76,14 @@ export interface TimelineSources {
   tasks: ScheduleTaskLatest[];
   /** Résultat du scheduler (slots placés) pour la date, si calculé. */
   schedule: DayScheduleLatest | null;
+  /** Jour affiché (identifiants des prières à venir). */
+  date?: string;
+  /** Hydratation du jour (J3). */
+  water?: WaterIntakeLatest | null;
+  /** Horaires théoriques des prières du jour : les prières non faites y apparaissent à venir (J3). */
+  prayerTimes?: Record<PrayerName, string> | null;
+  /** Coches des occurrences de tâches récurrentes du jour (J2). */
+  doneTaskIds?: ReadonlySet<string>;
 }
 
 // ── Helpers temps ──────────────────────────────────────────────────────────────
@@ -115,6 +131,7 @@ export function mapWorkout(s: WorkoutSessionLatest): TimelineItem {
     done: true,
     timeCategory: metaCat('sport'),
     sourceKey: 'sport.session',
+    locked: true,
   };
 }
 
@@ -134,26 +151,53 @@ export function mapMeal(m: MealEntryLatest): TimelineItem {
   };
 }
 
-export function mapPrayers(log: PrayerLogLatest): TimelineItem[] {
+/**
+ * Prières du jour. Accomplies : enregistrées, à leur heure de journal. Non
+ * accomplies : à venir, à l'heure théorique (`times`), si elle est fournie.
+ */
+export function mapPrayers(
+  log: PrayerLogLatest | null,
+  times: Record<PrayerName, string> | null = null,
+  date: string | null = log?.date ?? null,
+): TimelineItem[] {
   const out: TimelineItem[] = [];
   for (const p of PRAYER_NAMES) {
-    if (!log.prayers[p]) continue; // n'affiche que les prières accomplies
-    const t = log.prayerTimes?.[p] ?? null;
+    const done = log?.prayers[p] === true;
+    if (!done && !times) continue;
+    const t = (done ? log?.prayerTimes?.[p] : null) ?? times?.[p] ?? null;
     out.push({
-      id: `islam.prayer.${log.date}.${p}`,
+      id: `islam.prayer.${date}.${p}`,
       type: 'islam',
-      origin: 'logged',
+      origin: done ? 'logged' : 'planned',
       title: PRAYER_LABELS[p],
       subtitle: 'Prière',
       startMin: t ? hhmmToMin(t) : null,
       endMin: null,
       durationMin: null,
-      done: true,
+      done,
       timeCategory: metaCat('islam'),
       sourceKey: 'islam.prayer',
+      locked: true,
     });
   }
   return out;
+}
+
+/** Prises d'eau du jour, une ligne par prise. */
+export function mapWater(w: WaterIntakeLatest): TimelineItem[] {
+  return w.entries.map((e, i) => ({
+    id: `nutrition.water.${w.date}.${i}`,
+    type: 'nutrition' as const,
+    origin: 'logged' as const,
+    title: `Eau · ${e.ml} ml`,
+    subtitle: `Total ${w.totalMl} ml`,
+    startMin: hhmmToMin(e.timeHHMM),
+    endMin: null,
+    durationMin: null,
+    done: null,
+    timeCategory: metaCat('nutrition'),
+    sourceKey: 'nutrition.water',
+  }));
 }
 
 export function mapQuran(q: QuranSessionLatest): TimelineItem {
@@ -257,7 +301,8 @@ export function mapHabit(h: HabitOccurrenceLatest): TimelineItem {
   };
 }
 
-export function mapTask(t: ScheduleTaskLatest, slot: ScheduledSlot | null): TimelineItem {
+/** `doneToday` : coche de l'occurrence du jour, pour une tâche récurrente. */
+export function mapTask(t: ScheduleTaskLatest, slot: ScheduledSlot | null, doneToday = false): TimelineItem {
   const startMin = slot ? slot.startMin : (t.timeHHMM ? hhmmToMin(t.timeHHMM) : null);
   const endMin = slot ? slot.endMin : (startMin != null ? startMin + t.durationMin : null);
   return {
@@ -269,9 +314,10 @@ export function mapTask(t: ScheduleTaskLatest, slot: ScheduledSlot | null): Time
     startMin,
     endMin,
     durationMin: t.durationMin,
-    done: t.status === 'done',
+    done: t.rrule ? doneToday : t.status === 'done',
     timeCategory: t.timeCategory ?? null,
     sourceKey: 'planning.task',
+    locked: slot?.locked ?? isSanctuarized(t),
   };
 }
 
@@ -293,7 +339,9 @@ export function assembleTimeline(sources: TimelineSources): TimelineItem[] {
 
   for (const s of sources.sessions) items.push(mapWorkout(s));
   for (const m of sources.meals) items.push(mapMeal(m));
-  if (sources.prayerLog) items.push(...mapPrayers(sources.prayerLog));
+  const prayerDate = sources.date ?? sources.prayerLog?.date ?? null;
+  items.push(...mapPrayers(sources.prayerLog, sources.prayerTimes ?? null, prayerDate));
+  if (sources.water) items.push(...mapWater(sources.water));
   for (const q of sources.quran) items.push(mapQuran(q));
   for (const e of sources.sleep) items.push(mapSleep(e));
   if (sources.measurement) items.push(mapMeasurement(sources.measurement));
@@ -302,7 +350,7 @@ export function assembleTimeline(sources: TimelineSources): TimelineItem[] {
   for (const h of sources.habits) items.push(mapHabit(h));
   for (const t of sources.tasks) {
     const slot = sources.schedule?.slots.find(sl => sl.taskId === t.id) ?? null;
-    items.push(mapTask(t, slot));
+    items.push(mapTask(t, slot, sources.doneTaskIds?.has(t.id) ?? false));
   }
 
   return sortTimeline(items);
@@ -318,7 +366,7 @@ export const TimelineService = {
 
     const [
       sessions, meals, prayerLog, quran, sleep,
-      measurement, weight, journal, habits, activeTasks, schedule,
+      measurement, weight, journal, habits, activeTasks, schedule, water, doneTaskIds,
     ] = await Promise.all([
       WorkoutService.getSessionsByDate(date),
       MealService.getByDate(date),
@@ -331,12 +379,16 @@ export const TimelineService = {
       HabitOccurrenceService.getByDate(date),
       planner.getActiveTasks(),
       planner.getSchedule(date),
+      WaterService.getByDate(date),
+      TaskDoneService.getByDate(date),
     ]);
 
     const tasks = tasksForDate(activeTasks, date);
+    const prayerTimes = prayerTimesFor(date, SpiritualService.getCachedLocation());
     return assembleTimeline({
       sessions, meals, prayerLog, quran, sleep,
       measurement, weight, journal, habits, tasks, schedule,
+      date, water, prayerTimes, doneTaskIds,
     });
   },
 };

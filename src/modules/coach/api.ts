@@ -8,6 +8,8 @@ import {
 } from '@/data/schemas/coach/assessment';
 import type { Domain, RuleLatest } from '@/data/schemas/coach/rule';
 import { migrateCoachDirty, type CoachDirtyLatest } from '@/data/schemas/coach/dirty';
+import { migrateDaySchedule } from '@/data/schemas/planning/daySchedule';
+import { migrateScheduleTask } from '@/data/schemas/planning/scheduleTask';
 
 import { runEngine } from './engine';
 import { loadDefaultRules } from './rulesLoader';
@@ -132,6 +134,31 @@ export class Coach {
   }
 
   /**
+   * Séance de sport ce jour ? Séance enregistrée, ou tâche du domaine sport
+   * placée par le scheduler dans le planning du jour.
+   */
+  async hasSportOn(date: string): Promise<boolean> {
+    if ((await this.storage.list(`sport.session.${date}`)).length > 0) return true;
+    const schedule = await this.storage.get(`planning.schedule.${date}`, migrateDaySchedule);
+    if (!schedule || schedule.slots.length === 0) return false;
+    const placed = new Set(schedule.slots.map((sl) => sl.taskId));
+    const tasks = await this.storage.getAll('planning.task.', migrateScheduleTask);
+    return tasks.some((t) => t.domain === 'sport' && placed.has(t.id));
+  }
+
+  /**
+   * Réaction croisée (J3) : un planning optimisé avec une séance ce jour marque
+   * le domaine sport à recalculer. Conformément aux dirty flags (J1), le moteur
+   * tourne à l'ouverture du Coach, pas ici. Renvoie true si le domaine a été marqué.
+   */
+  async onPlanningOptimized(date: string): Promise<boolean> {
+    if (!(await this.hasSportOn(date))) return false;
+    await this.markDirty(date, ['sport']);
+    console.info(`[Coach] planning.optimized ${date} → séance du jour, sport marqué à recalculer`);
+    return true;
+  }
+
+  /**
    * Wires EventBus → dirty flags. Returns an unsubscribe function.
    * Les saisies ne lancent plus le moteur : elles marquent leur domaine, et
    * le calcul est différé à l'ouverture de l'écran Coach (runDirty).
@@ -147,6 +174,9 @@ export class Coach {
       eventBus.on('meal.logged',       ({ date }) => mark(date, ['nutrition'])),
       eventBus.on('measurement.recorded', ({ date }) => mark(date, ['anthropo'])),
       eventBus.on('day.ended',         ({ date }) => mark(date, ALL_DOMAINS)),
+      eventBus.on('planning.optimized', ({ date }) => {
+        this.onPlanningOptimized(date).catch((err) => console.error('[Coach] planning.optimized failed:', err));
+      }),
     ];
     this.unsubscribers.push(...offs);
     return () => {
