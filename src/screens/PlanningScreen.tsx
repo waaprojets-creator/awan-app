@@ -1,8 +1,5 @@
-import React, { useState, useCallback, useMemo, useRef, useEffect } from 'react';
-import {
-  View, Text, StyleSheet, ScrollView,
-  Modal, TextInput as RNTextInput, Alert, Vibration,
-} from 'react-native';
+import { useState, useCallback, useMemo, useRef, useEffect } from 'react';
+import { View, Text, ScrollView, Modal, Alert, Vibration } from 'react-native';
 import { usePlanner } from '../hooks/usePlanner';
 import { useWorkoutStore } from '../hooks/useWorkoutStore';
 import { useMeasurementStore } from '../hooks/useMeasurementStore';
@@ -10,20 +7,18 @@ import { useWeightStore } from '../hooks/useWeightStore';
 import { ds as dsDate } from '../utils/storage';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';
-import Animated, { FadeInDown, useSharedValue, useAnimatedStyle, withSpring, runOnJS } from 'react-native-reanimated';
+import Animated, { FadeInDown, runOnJS } from 'react-native-reanimated';
 import { CATS, MONTHS, DAYS_S } from '../constants/theme';
 import { useTheme } from '../hooks/useTheme';
 import { FontSans, FontMono } from '../constants/typography';
 import { L } from '../constants/labels';
 import { ds, parseDate, uid, dateId } from '../utils/storage';
-import { TimelineService, type TimelineItem } from '../modules/planning/timeline';
-import { TASK_TYPE_META } from '../data/schemas/planning/taskType';
+import { TimelineService } from '../modules/planning/timeline';
 import { eventBus } from '../data/events/bus';
 import type { EventMap } from '../data/events/types';
 import { useTimeline } from '../hooks/useTimeline';
 import { useAppState } from '../context/AppStateContext';
-
-import { Clock, Plus, Download, ChevronLeft, ChevronRight, Calendar, Columns, Grid3X3, Zap, Target, Layers, Trash, TrendingUp } from 'lucide-react-native';
+import { Plus, Download, ChevronLeft, ChevronRight, Zap, Layers, Trash } from 'lucide-react-native';
 import { dominantEnergy } from '../modules/planning/engine/energyModel';
 import { Card } from '../components/ui/Card';
 import { Heading } from '../components/ui/Heading';
@@ -31,101 +26,15 @@ import { ScreenHeader } from '../components/ui/ScreenHeader';
 import { Touch } from '../components/ui/Touch';
 import { TimelineView } from '../components/planning/TimelineView';
 import { Fs, Fw, Ls, Clr, Sp } from '../theme/tokens';
-
-const TextInput = RNTextInput as React.ComponentType<any>;
-
-const DraggableEvent = React.memo(({ ev, hourHeight, handleEventDragEnd, setEditEv, setShowEvModal, categories }: any) => {
-  const theme = useTheme();
-  const sd = StyleSheet.create({
-    evAbsolute: { position: 'absolute', left: 0, right: 0, backgroundColor: Clr.white3, borderLeftWidth: 4, borderRadius: 12, padding: Sp[2], overflow: 'hidden', borderWidth: 1, borderColor: theme.borderSoft },
-    evAbsTitle: { fontSize: Fs.md, fontWeight: Fw.display, letterSpacing: Ls.tn0_2, textTransform: 'uppercase' },
-  });
-
-  const translateY = useSharedValue(0);
-  const dragging = useSharedValue(0);
-
-  const [hh, mm] = (ev.time || '00:00').split(':').map(Number);
-  const top = (hh + mm / 60) * hourHeight;
-  const height = hourHeight;
-
-  const animStyle = useAnimatedStyle(() => ({
-    transform: [{ translateY: translateY.value }],
-    opacity: dragging.value ? 0.9 : 1,
-    zIndex: 10,
-  }));
-
-  // Long-press (500ms) puis drag vertical → snap-to-origin, mise à jour de l'heure au drop.
-  const pan = Gesture.Pan()
-    .activateAfterLongPress(500)
-    .onStart(() => { dragging.value = 1; })
-    .onUpdate((e) => { translateY.value = e.translationY; })
-    .onEnd((e) => {
-      runOnJS(handleEventDragEnd)(ev, { offset: { y: e.translationY } }, hourHeight);
-      translateY.value = withSpring(0);
-      dragging.value = 0;
-    })
-    .onFinalize(() => { dragging.value = 0; });
-
-  return (
-    <GestureDetector gesture={pan}>
-      <Animated.View style={[{ position: 'absolute', top, left: 2, right: 2 }, animStyle]}>
-        <Touch
-          style={StyleSheet.flatten([sd.evAbsolute, { height, borderLeftColor: ev.color || categories[ev.category]?.c || theme.title, position: 'relative', top: 0, left: 0, right: 0 }])}
-          onPress={() => !ev.isRt && (setEditEv(ev), setShowEvModal(true))}
-        >
-          <View style={{ flexDirection: 'row', alignItems: 'center', gap: Sp[1] }}>
-             {ev.isRt && <Zap size={6} color={theme.mute} />}
-             <Text style={[sd.evAbsTitle, { color: theme.title }]} numberOfLines={hourHeight === 20 ? 1 : 2}>{hourHeight === 20 ? ev.title : `${ev.time} - ${ev.title}`}</Text>
-          </View>
-        </Touch>
-      </Animated.View>
-    </GestureDetector>
-  );
-});
-
-const STABS = [
-  { id: 0, label: 'SEMAINE', Icon: Columns },
-  { id: 1, label: 'MOIS', Icon: Grid3X3 },
-  { id: 2, label: 'ANNÉE', Icon: Calendar },
-  { id: 4, label: 'PLANIFIER', Icon: Target },
-  { id: 5, label: 'CHRONOLOGIE', Icon: Layers },
-  { id: 6, label: 'ANALYSE', Icon: TrendingUp },
-];
-
-function minToTime(min: number): string {
-  return `${String(Math.floor(min / 60)).padStart(2, '0')}:${String(min % 60).padStart(2, '0')}`;
-}
-
-interface MonthlyCellProps {
-  cell: { day: number; cur: boolean; dstr: string | null; isToday?: boolean; evs: any[] };
-  isSel: boolean;
-  onSelect: (dateStr: string) => void;
-}
-
-const MonthlyCellItem = React.memo(function MonthlyCellItem({ cell, isSel, onSelect }: MonthlyCellProps) {
-  const theme = useTheme();
-  const numColor = !cell.cur
-    ? theme.title
-    : isSel
-      ? Clr.black
-      : cell.isToday === true
-        ? theme.selected
-        : theme.title;
-  const numWeight: any = (cell.cur && isSel) ? Fw.display : Fw.body;
-  return (
-    <Touch
-      style={{ width: '14.28%', height: 64, alignItems: 'center', justifyContent: 'center', position: 'relative', backgroundColor: isSel ? theme.selected : 'transparent' }}
-      onPress={() => cell.dstr && onSelect(cell.dstr)}
-    >
-      <Text style={{ fontSize: Fs.body, color: numColor, fontWeight: numWeight, opacity: !cell.cur ? 0.1 : 1 }}>{cell.day}</Text>
-      <View style={{ flexDirection: 'row', gap: Sp[0.5], marginTop: Sp[1] }}>
-        {cell.evs.slice(0, 3).map((_ev: any, idx: number) => (
-          <View key={idx} style={{ width: 4, height: 4, borderRadius: 2, backgroundColor: isSel ? Clr.black60 : Clr.gold60 }} />
-        ))}
-      </View>
-    </Touch>
-  );
-});
+import { TextInput } from './planning/inputs';
+import { DraggableEvent } from './planning/DraggableEvent';
+import { STABS, minToTime } from './planning/constants';
+import { MonthlyCellItem } from './planning/MonthlyCellItem';
+import { EventModal } from './planning/EventModal';
+import { ImportModal } from './planning/ImportModal';
+import { TimelineBar } from './planning/TimelineBar';
+import { SelDaySection } from './planning/SelDaySection';
+import { sp } from './planning/styles';
 
 export default function PlanningScreen() {
   const insets = useSafeAreaInsets();
@@ -835,188 +744,3 @@ export default function PlanningScreen() {
   );
 }
 
-function EvListSection({ events, categories, onAdd, onAddRt, onEdit }: any) {
-  const theme = useTheme();
-  return (
-    <View style={{ gap: Sp[4] }}>
-      {events.map((ev: any) => {
-        const evColor = ev.color || categories[ev.category]?.c || theme.title;
-        return (
-          <Touch key={ev.id} style={{ overflow: 'hidden', flexDirection: 'row', borderWidth: 1, borderColor: theme.border, backgroundColor: Clr.white2 }} onPress={() => !ev.isRt && onEdit(ev)}>
-            <View style={{ width: 3, backgroundColor: evColor }} />
-            <View style={{ flex: 1, paddingHorizontal: Sp[4], paddingVertical: Sp[3] }}>
-              <View style={[sp.rowBetween, { marginBottom: Sp[1] }]}>
-                <View style={[sp.row, { gap: Sp[2] }]}>
-                  <Clock size={10} color={theme.mute} />
-                  <Text style={{ fontFamily: FontMono, fontSize: Fs.md, fontWeight: Fw.value, color: theme.title, letterSpacing: Ls.t0_5 }}>{ev.time || '--:--'}</Text>
-                </View>
-                {ev.isRt
-                  ? <View style={{ paddingHorizontal: Sp[2], paddingVertical: Sp[0.5], borderWidth: 1, borderColor: theme.selected, backgroundColor: Clr.gold8 }}><Text style={{ fontFamily: FontMono, fontSize: Fs.xxs, fontWeight: Fw.value, color: theme.selected, letterSpacing: Ls.t1_75 }}>ROUTINE</Text></View>
-                  : <Text style={{ fontFamily: FontMono, fontSize: Fs.xxs, fontWeight: Fw.value, color: evColor, letterSpacing: Ls.t1_75 }}>{(categories[ev.category]?.l || ev.category || '').toUpperCase()}</Text>
-                }
-              </View>
-              <Text style={{ fontFamily: FontSans, fontSize: Fs.t13, fontWeight: Fw.value, color: theme.title, letterSpacing: Ls.t0_52, textTransform: 'uppercase' }}>{ev.title}</Text>
-            </View>
-          </Touch>
-        );
-      })}
-      <View style={[sp.row, { gap: Sp[4], paddingTop: Sp[4] }]}>
-        <Touch onPress={onAdd} style={{ flex: 1, backgroundColor: theme.selected, height: 56, alignItems: 'center', justifyContent: 'center' }}><Text style={{ fontSize: Fs.md, fontWeight: Fw.display, color: Clr.black, textTransform: 'uppercase', letterSpacing: Ls.md_02, fontFamily: FontMono }}>Nouvel Événement</Text></Touch>
-        <Touch onPress={onAddRt} style={{ flex: 1, backgroundColor: Clr.white5, borderWidth: 1, borderColor: Clr.white10, height: 56, alignItems: 'center', justifyContent: 'center' }}><Text style={{ fontSize: Fs.md, fontWeight: Fw.display, color: theme.mute, textTransform: 'uppercase', letterSpacing: Ls.md_02, fontFamily: FontMono }}>Routine</Text></Touch>
-      </View>
-    </View>
-  );
-}
-
-function EventModal({ visible, initial, defaultDate, categories, onClose, onSave }: any) {
-  const theme = useTheme();
-  const [title, setTitle] = useState('');
-  const [cat, setCat] = useState('perso');
-  const [time, setTime] = useState('12:00');
-  const [reminder, setReminder] = useState(0);
-  React.useEffect(() => { if (visible) { setTitle(initial?.title || ''); setCat(initial?.category || 'perso'); setTime(initial?.time || '12:00'); setReminder(initial?.reminder || 0); } }, [visible, initial]);
-  return (
-    <Modal visible={visible} transparent animationType="slide">
-      <View style={{ flex: 1, backgroundColor: Clr.black70, justifyContent: 'flex-end' }}>
-        <View style={[sp.sheet, { backgroundColor: theme.surface }]}>
-          <View style={{ width: 48, height: 1, alignSelf: 'center', marginBottom: Sp[6], backgroundColor: theme.border }} />
-          <Heading level={2} subtitle="Paramètres du Segment" style={{ alignItems: 'center', marginBottom: Sp[12] }}>PLANIFICATION</Heading>
-          <View style={{ gap: Sp[8] }}>
-            <View>
-              <Text style={[sp.fieldLabel, { color: theme.mute }]}>Identifiant de Mission</Text>
-              <TextInput style={{ backgroundColor: theme.surface, borderWidth: 1, borderColor: Clr.white5, padding: Sp[5], color: theme.title, fontWeight: Fw.value, fontSize: Fs.base }} value={title} onChangeText={setTitle} placeholder="TITRE DE L'OPÉRATION..." placeholderTextColor={theme.mute} />
-            </View>
-            <View style={[sp.row, { gap: Sp[6], alignItems: 'flex-start' }]}>
-              <View style={{ flex: 1 }}>
-                <Text style={[sp.fieldLabel, { color: theme.mute }]}>Heure de Lancement</Text>
-                <TextInput style={{ backgroundColor: theme.surface, borderWidth: 1, borderColor: Clr.white5, padding: Sp[5], color: theme.title, fontFamily: FontMono, textAlign: 'center', fontSize: Fs.t18 }} value={time} onChangeText={setTime} placeholder="12:00" placeholderTextColor={theme.mute} keyboardType="numbers-and-punctuation" />
-              </View>
-              <View style={{ flex: 1 }}>
-                <Text style={[sp.fieldLabel, { color: theme.mute }]}>Anticipation</Text>
-                <Touch style={{ backgroundColor: theme.surface, borderWidth: 1, borderColor: Clr.white5, height: 64, alignItems: 'center', justifyContent: 'center' }}><Text style={{ fontSize: Fs.t12, fontWeight: Fw.display, color: theme.selected, textTransform: 'uppercase', letterSpacing: Ls.sm_02, fontFamily: FontMono }}>{reminder > 0 ? `${reminder}M` : 'OFF'}</Text></Touch>
-              </View>
-            </View>
-            <View>
-              <Text style={[sp.fieldLabel, { color: theme.mute, marginBottom: Sp[4] }]}>Classification Stratégique</Text>
-              <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: Sp[2] }}>
-                {Object.entries(categories).map(([k, c]: [any, any]) => (
-                  <Touch key={k} style={{ paddingHorizontal: Sp[4], paddingVertical: Sp[2], borderWidth: 1, borderColor: cat === k ? `${theme.title}4D` : 'transparent', opacity: cat === k ? 1 : 0.4, backgroundColor: cat === k ? Clr.white6 : theme.surface }} onPress={() => setCat(k)}>
-                    <View style={[sp.row, { gap: Sp[2] }]}>
-                      <View style={{ width: 8, height: 8, backgroundColor: c.c }} />
-                      <Text style={{ fontSize: Fs.xs, fontWeight: Fw.display, color: theme.title, textTransform: 'uppercase', letterSpacing: Ls.xs_02, fontFamily: FontMono }}>{c.l}</Text>
-                    </View>
-                  </Touch>
-                ))}
-              </View>
-            </View>
-            <View style={[sp.row, { gap: Sp[4], paddingTop: Sp[4] }]}>
-              <Touch onPress={onClose} style={{ flex: 1, height: 64, alignItems: 'center', justifyContent: 'center', backgroundColor: Clr.white5, borderWidth: 1, borderColor: Clr.white5 }}><Text style={{ fontSize: Fs.t12, fontWeight: Fw.display, color: theme.mute, textTransform: 'uppercase', letterSpacing: Ls.sm_02, fontFamily: FontMono }}>Abandonner</Text></Touch>
-              <Touch onPress={() => onSave({ title, date: defaultDate, category: cat, time, reminder })} style={{ flex: 1, height: 64, alignItems: 'center', justifyContent: 'center', backgroundColor: theme.selected }}><Text style={{ fontSize: Fs.t12, fontWeight: Fw.display, color: Clr.black, textTransform: 'uppercase', letterSpacing: Ls.sm_02, fontFamily: FontMono }}>Initialiser</Text></Touch>
-            </View>
-          </View>
-        </View>
-      </View>
-    </Modal>
-  );
-}
-
-function ImportModal({ visible, onClose, onImport }: any) {
-  const theme = useTheme();
-  const [json, setJson] = useState('');
-  return (
-    <Modal visible={visible} transparent animationType="fade">
-      <View style={{ flex: 1, backgroundColor: Clr.black80, justifyContent: 'flex-end' }}>
-        <View style={[sp.sheet, { backgroundColor: theme.surface }]}>
-          <View style={{ width: 48, height: 1, alignSelf: 'center', marginBottom: Sp[6], backgroundColor: theme.border }} />
-          <Heading level={2} subtitle="Base de Données Routines" style={{ alignItems: 'center', marginBottom: Sp[12] }}>IMPORTATION</Heading>
-          <TextInput style={{ backgroundColor: theme.surface, borderWidth: 1, borderColor: Clr.white5, padding: Sp[6], color: theme.title, fontFamily: FontMono, fontSize: Fs.t12, marginBottom: Sp[10], minHeight: 200, textAlignVertical: 'top' }} multiline value={json} onChangeText={setJson} placeholder="[{'name': 'Routine'}]" placeholderTextColor={theme.mute} />
-          <View style={[sp.row, { gap: Sp[4] }]}>
-            <Touch onPress={onClose} style={{ flex: 1, height: 64, alignItems: 'center', justifyContent: 'center', backgroundColor: Clr.white5, borderWidth: 1, borderColor: Clr.white5 }}><Text style={{ fontSize: Fs.t12, fontWeight: Fw.display, color: theme.mute, textTransform: 'uppercase', letterSpacing: Ls.sm_02, fontFamily: FontMono }}>Annuler</Text></Touch>
-            <Touch onPress={() => onImport(json)} style={{ flex: 1, height: 64, alignItems: 'center', justifyContent: 'center', backgroundColor: theme.selected }}><Text style={{ fontSize: Fs.t12, fontWeight: Fw.display, color: Clr.black, textTransform: 'uppercase', letterSpacing: Ls.sm_02, fontFamily: FontMono }}>Exécuter Import</Text></Touch>
-          </View>
-        </View>
-      </View>
-    </Modal>
-  );
-}
-
-const TYPE_COLOR_IDX: Record<string, number> = {
-  sport: 0, nutrition: 1, islam: 2, sommeil: 3,
-  mensuration: 4, journal: 5, habitude: 6, tache: 7,
-};
-
-function TimelineBar({ item, hourHeight, theme }: { item: TimelineItem; hourHeight: number; theme: any }) {
-  const color = (theme.palette as string[])?.[TYPE_COLOR_IDX[item.type] ?? 0] ?? theme.selected;
-  const top = (item.startMin! / 60) * hourHeight;
-  const heightPx = item.durationMin != null ? (item.durationMin / 60) * hourHeight : hourHeight / 4;
-  return (
-    <View pointerEvents="none" style={{
-      position: 'absolute', left: 2, right: 2, top,
-      height: Math.max(heightPx, 12),
-      backgroundColor: `${color}14`, borderLeftWidth: 3, borderLeftColor: color,
-      borderRadius: 4, padding: Sp[1],
-    }}>
-      <Text style={{ fontSize: Fs.sm, color: theme.title, fontFamily: FontMono, opacity: 0.8 }} numberOfLines={1}>{item.title}</Text>
-    </View>
-  );
-}
-
-function SelDaySection({ items, onAdd, onAddRt }: { items: TimelineItem[]; onAdd: () => void; onAddRt: () => void }) {
-  const theme = useTheme();
-  return (
-    <View style={{ gap: Sp[2] }}>
-      {items.length === 0 ? (
-        <View style={{ paddingVertical: Sp[5], alignItems: 'center' }}>
-          <Text style={{ fontFamily: FontMono, fontSize: Fs.xs, color: theme.mute, letterSpacing: Ls.sm_02, textTransform: 'uppercase' }}>Aucune activité</Text>
-        </View>
-      ) : (
-        items.map(item => <SelDayItem key={item.id} item={item} />)
-      )}
-      <View style={[sp.row, { gap: Sp[4], paddingTop: Sp[2] }]}>
-        <Touch onPress={onAdd} style={{ flex: 1, backgroundColor: theme.selected, height: 56, alignItems: 'center', justifyContent: 'center' }}>
-          <Text style={{ fontSize: Fs.md, fontWeight: Fw.display, color: Clr.black, textTransform: 'uppercase', letterSpacing: Ls.md_02, fontFamily: FontMono }}>Nouvel Événement</Text>
-        </Touch>
-        <Touch onPress={onAddRt} style={{ flex: 1, backgroundColor: Clr.white5, borderWidth: 1, borderColor: Clr.white10, height: 56, alignItems: 'center', justifyContent: 'center' }}>
-          <Text style={{ fontSize: Fs.md, fontWeight: Fw.display, color: theme.mute, textTransform: 'uppercase', letterSpacing: Ls.md_02, fontFamily: FontMono }}>Routine</Text>
-        </Touch>
-      </View>
-    </View>
-  );
-}
-
-function SelDayItem({ item }: { item: TimelineItem }) {
-  const theme = useTheme();
-  const time = item.startMin != null
-    ? `${String(Math.floor(item.startMin / 60)).padStart(2, '0')}:${String(item.startMin % 60).padStart(2, '0')}`
-    : '--:--';
-  const color = (theme.palette as string[])?.[TYPE_COLOR_IDX[item.type] ?? 0] ?? theme.selected;
-  return (
-    <View style={{ flexDirection: 'row', borderWidth: 1, borderColor: theme.border, backgroundColor: Clr.white2, overflow: 'hidden' }}>
-      <View style={{ width: 3, backgroundColor: color }} />
-      <View style={{ flex: 1, paddingHorizontal: Sp[4], paddingVertical: Sp[3] }}>
-        <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginBottom: Sp[1] }}>
-          <View style={{ flexDirection: 'row', alignItems: 'center', gap: Sp[2] }}>
-            <Clock size={10} color={theme.mute} />
-            <Text style={{ fontFamily: FontMono, fontSize: Fs.md, fontWeight: Fw.value, color: theme.title, letterSpacing: Ls.t0_5 }}>{time}</Text>
-          </View>
-          <Text style={{ fontFamily: FontMono, fontSize: Fs.xxs, fontWeight: Fw.value, color, letterSpacing: Ls.t1_75 }}>
-            {(TASK_TYPE_META[item.type]?.label ?? item.type).toUpperCase()}
-          </Text>
-        </View>
-        <Text style={{ fontFamily: FontSans, fontSize: Fs.t13, fontWeight: Fw.value, color: theme.title, letterSpacing: Ls.t0_52, textTransform: 'uppercase' }} numberOfLines={1}>{item.title}</Text>
-        {item.subtitle ? <Text style={{ fontFamily: FontMono, fontSize: Fs.xs, color: theme.mute, letterSpacing: Ls.t0_8, marginTop: Sp[0.5] }}>{item.subtitle}</Text> : null}
-      </View>
-    </View>
-  );
-}
-
-const sp = StyleSheet.create({
-  row: { flexDirection: 'row', alignItems: 'center' },
-  rowBetween: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  navBtn: { width: 32, height: 32, backgroundColor: Clr.white5, alignItems: 'center', justifyContent: 'center', borderWidth: 1 },
-  label: { fontFamily: FontMono, fontSize: Fs.sm, fontWeight: Fw.value, textTransform: 'uppercase', letterSpacing: Ls.sm_02 },
-  sm: { fontFamily: FontMono, fontSize: Fs.sm, fontWeight: Fw.display, textTransform: 'uppercase', letterSpacing: Ls.sm_02 },
-  field: { borderWidth: 1, borderColor: Clr.white5, paddingHorizontal: Sp[5], paddingVertical: Sp[4], fontSize: Fs.body, fontWeight: Fw.value },
-  fieldLabel: { fontSize: Fs.md, fontWeight: Fw.display, textTransform: 'uppercase', letterSpacing: Ls.md_02, marginLeft: Sp[1], marginBottom: Sp[3], fontFamily: FontMono },
-  sheet: { padding: Sp[8], paddingTop: Sp[4], borderTopWidth: 1, borderTopColor: Clr.white10, width: '100%', maxWidth: 512, alignSelf: 'center' },
-});
