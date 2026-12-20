@@ -26,6 +26,7 @@ import { migrateHabitDefinition } from '../src/data/schemas/habits/habitDefiniti
 import { migrateHabitOccurrence } from '../src/data/schemas/habits/habitOccurrence';
 import { migrateQuranSession } from '../src/data/schemas/islam/quranSession';
 import { migrateQuranProgress } from '../src/data/schemas/islam/quranProgress';
+import { seedPrayerTimes } from '../src/utils/seedPrayerTimes';
 
 // ─── Constantes temporelles ────────────────────────────────────────────────
 // TODAY est toujours le jour du build (heure locale)
@@ -162,36 +163,6 @@ function ffmiNorm(weightKg: number, heightCm: number, bfPct: number, sex: 'male'
 
 function r(v: number, dec = 1): number {
   return Math.round(v * Math.pow(10, dec)) / Math.pow(10, dec);
-}
-
-// ─── Heures de prière Paris ──────────────────────────────────────────────────
-function prayerTimesFor(date: string): Record<PrayerName, string> {
-  const d = parseDate(date);
-  const startOfYear = Date.UTC(d.getUTCFullYear(), 0, 1);
-  const doy = Math.floor((d.getTime() - startOfYear) / 86400000);
-  const phase = Math.cos(((doy - 172) / 365) * 2 * Math.PI);
-  const sobhMin = 5 * 60 + 20 + phase * 85;
-  const maghribMin = 19 * 60 + 30 - phase * 110;
-  const dhuhrMin = 13 * 60 + 30;
-  const asrMin = 16 * 60 + 30 - phase * 60;
-  const ishaMin = maghribMin + 80;
-  const fajrSunnahMin = sobhMin - 10;
-  const witrMin = ishaMin + 30;
-  const fmt = (m: number) => {
-    const mm = Math.max(0, Math.min(23 * 60 + 59, Math.round(m)));
-    const H = Math.floor(mm / 60);
-    const M = mm % 60;
-    return `${String(H).padStart(2, '0')}:${String(M).padStart(2, '0')}`;
-  };
-  return {
-    fajr_sunnah: fmt(fajrSunnahMin),
-    sobh: fmt(sobhMin),
-    dhuhr: fmt(dhuhrMin),
-    asr: fmt(asrMin),
-    maghrib: fmt(maghribMin),
-    isha: fmt(ishaMin),
-    witr: fmt(witrMin),
-  };
 }
 
 // ─── Foods ────────────────────────────────────────────────────────────────────
@@ -513,7 +484,13 @@ for (const date of pastDays) {
 
 // ─── 6. PRAYER LOGS ───────────────────────────────────────────────────────────
 for (const date of pastDays) {
-  const times = prayerTimesFor(date);
+  // Retard réaliste après l'heure théorique (la sunnah de l'aube suit Sobh).
+  const sobhDelay = rngInt(2, 25);
+  const times = seedPrayerTimes(date, {
+    fajr_sunnah: sobhDelay, sobh: sobhDelay,
+    dhuhr: rngInt(5, 40), asr: rngInt(5, 40), maghrib: rngInt(2, 15),
+    isha: rngInt(5, 45), witr: rngInt(0, 60),
+  });
   const prayers: Record<PrayerName, boolean> = {
     fajr_sunnah: rng() < 0.70,
     sobh:        rng() < 0.92,

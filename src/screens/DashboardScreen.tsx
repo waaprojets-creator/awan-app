@@ -144,6 +144,13 @@ export default function DashboardScreen({ navigate }: NavProps) {
     return last.weight - baseline.weight;
   }, [weightStore.entries]);
 
+  // Tuile POIDS : pesée du jour, sinon moyenne 7 j ; null = rien de récent (affiché « — »).
+  const currentWeight = weightStore.todayEntry?.weight ?? weightStore.avg7d?.toFixed(1) ?? null;
+  // Résumé semaine : variation sur 7 j, sinon moyenne 7 j ; null = rien de récent.
+  const weeklyWeightText = weeklyWeightDelta != null
+    ? `${weeklyWeightDelta >= 0 ? '+' : ''}${weeklyWeightDelta.toFixed(1)}`
+    : weightStore.avg7d?.toFixed(1) ?? null;
+
   const isEarlyMorning = useMemo(() => new Date().getHours() < 10, []);
 
   return (
@@ -253,11 +260,11 @@ export default function DashboardScreen({ navigate }: NavProps) {
             <Text style={{ fontFamily: FontSans, fontSize: Fs.xxs, color: theme.mute, letterSpacing: Ls.xs_02, textTransform: 'uppercase' }}>POIDS</Text>
             <View style={{ flexDirection: 'row', alignItems: 'baseline' }}>
               <Text style={{ fontFamily: FontMono, fontSize: Fs.t20, fontWeight: 700, color: theme.title, letterSpacing: Ls.tn0_4 }}>
-                {weeklyWeightDelta != null
-                  ? `${weeklyWeightDelta >= 0 ? '+' : ''}${weeklyWeightDelta.toFixed(1)}`
-                  : weightStore.avg7d?.toFixed(1) ?? '—'}
+                {weeklyWeightText ?? '—'}
               </Text>
-              <Text style={{ fontFamily: FontMono, fontSize: Fs.md, opacity: 0.5, marginLeft: Sp[0.5] }}>{weeklyWeightDelta != null ? 'kg' : 'kg'}</Text>
+              {weeklyWeightText != null && (
+                <Text style={{ fontFamily: FontMono, fontSize: Fs.md, opacity: 0.5, marginLeft: Sp[0.5] }}>kg</Text>
+              )}
             </View>
             <Text style={{ fontFamily: FontSans, fontSize: Fs.xs, color: theme.mute }}>
               {weeklyWeightDelta != null ? '7 derniers j.' : 'dernière mesure'}
@@ -349,7 +356,7 @@ export default function DashboardScreen({ navigate }: NavProps) {
       {/* Mesures + Séance */}
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: Sp[3], marginBottom: Sp[4] }}>
         <View style={{ width: '47%' }}>
-          <InstrumentCard label={dash.biometrics ?? 'POIDS'} value={weightStore.todayEntry?.weight ?? weightStore.avg7d?.toFixed(1) ?? '—'} unit={weightStore.entries.length ? 'kg' : ''} status={weightStore.entries.length ? 'ok' : 'mute'} index={5} onPress={() => navigate('Mensuration')} />
+          <InstrumentCard label={dash.biometrics ?? 'POIDS'} value={currentWeight ?? '—'} unit={currentWeight != null ? 'kg' : ''} status={currentWeight != null ? 'ok' : 'mute'} index={5} onPress={() => navigate('Mensuration')} />
         </View>
         <View style={{ width: '47%' }}>
           <InstrumentCard label={dash.sport?.last ?? 'SÉANCE'} value={lastSession?.name ? lastSession.name.slice(0, 8).toUpperCase() : '—'} status={lastSession ? 'spirit' : 'mute'} index={6} onPress={() => navigate('Sport')} />

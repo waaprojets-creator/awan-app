@@ -34,13 +34,14 @@ export const WeightService = {
     await storage.delete(weightKey(date));
   },
 
-  getAvg7d(entries: WeightEntryLatest[], refDate?: Date): number {
+  // null = aucune pesée sur 7 jours (et non 0 kg, qui s'afficherait comme une mesure).
+  getAvg7d(entries: WeightEntryLatest[], refDate?: Date): number | null {
     const ref = refDate ?? new Date();
     const cutoff = new Date(ref);
     cutoff.setDate(cutoff.getDate() - 7);
     const cutoffStr = ds(cutoff);
     const recent = entries.filter(e => e.date >= cutoffStr && e.weight != null);
-    if (recent.length === 0) return 0;
+    if (recent.length === 0) return null;
     return recent.reduce((acc, e) => acc + e.weight!, 0) / recent.length;
   },
 };
