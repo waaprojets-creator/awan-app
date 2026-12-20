@@ -1,3 +1,4 @@
+import { utcDateString } from '@/utils/date';
 import type { CoachContext } from '../types';
 import type { ForecastGenerator } from './types';
 import type { ForecastLatest } from '@/data/schemas/coach/forecast';
@@ -134,7 +135,7 @@ export const sportNextPlannedSession: ForecastGenerator = {
 function addDays(date: string, n: number): string {
   const d = new Date(date + 'T00:00:00Z');
   d.setUTCDate(d.getUTCDate() + n);
-  return d.toISOString().slice(0, 10);
+  return utcDateString(d);
 }
 
 function daysBetween(from: string, to: string): number {

@@ -1,3 +1,4 @@
+import { ds } from '@/utils/date';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Coach } from '@/modules/coach/api';
 import { getUserStorage } from '@/data/storage/storageService';
@@ -47,7 +48,7 @@ export function useCoach(date?: string): UseCoachResult {
   const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
 
-  const today = date ?? new Date().toISOString().slice(0, 10);
+  const today = date ?? ds();
 
   // Initialise coach asynchronously on first mount
   useEffect(() => {

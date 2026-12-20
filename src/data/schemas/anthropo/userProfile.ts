@@ -1,3 +1,4 @@
+import { ds } from '@/utils/date';
 import { z } from 'zod';
 import { DateStringSchema, TimestampSchema } from '../common/date';
 import { createMigrator } from '../../migrations/runner';
@@ -37,7 +38,7 @@ export const migrateAnthropoProfile = createMigrator<AnthropoProfile, AnthropoPr
 
 /** Computes integer age in years from an ISO birthDate string to a reference date (defaults to today). */
 export function computeAge(birthDate: string, referenceDate?: string): number {
-  const ref = referenceDate ?? new Date().toISOString().slice(0, 10);
+  const ref = referenceDate ?? ds();
   const [ry, rm, rd] = ref.split('-').map(Number) as [number, number, number];
   const [by, bm, bd] = birthDate.split('-').map(Number) as [number, number, number];
   let age = ry - by;

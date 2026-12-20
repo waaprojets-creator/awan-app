@@ -690,7 +690,7 @@ export default function NutritionScreen() {
        const today7 = Array.from({ length: 7 }, (_, i) => {
          const d = new Date();
          d.setDate(d.getDate() - i);
-         return d.toISOString().slice(0, 10);
+         return ds(d);
        });
        const dateSet = new Set(today7);
        const sumByDay: Record<string, number> = {};
@@ -867,7 +867,7 @@ export default function NutritionScreen() {
 
  const handleExport = async () => {
  const json = await buildNutritionExport();
- const filename = `awan-nutrition-${new Date().toISOString().slice(0, 10)}.json`;
+ const filename = `awan-nutrition-${ds()}.json`;
  if (Platform.OS !== 'web') {
  try {
  const FileSystem = await import('expo-file-system');

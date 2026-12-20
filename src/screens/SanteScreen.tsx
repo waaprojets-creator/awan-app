@@ -1,3 +1,4 @@
+import { addDaysIso } from '@/utils/date';
 import React, { useMemo } from 'react';
 import { ScrollView, View, Text, StyleSheet } from 'react-native';
 import Svg, { Ellipse, Rect, Path } from 'react-native-svg';
@@ -95,8 +96,7 @@ export default function SanteScreen({ navigate }: any) {
     const sorted = weightStore.entries.slice().sort((a, b) => a.date.localeCompare(b.date));
     if (sorted.length < 2) return null;
     const last = sorted.at(-1)!;
-    const sevenDaysAgo = new Date(last.date); sevenDaysAgo.setDate(sevenDaysAgo.getDate() - 7);
-    const sevenStr = sevenDaysAgo.toISOString().slice(0, 10);
+    const sevenStr = addDaysIso(last.date, -7);
     const baseline = [...sorted].reverse().find(e => e.date <= sevenStr);
     if (!baseline || last.weight == null || baseline.weight == null) return null;
     return last.weight - baseline.weight;

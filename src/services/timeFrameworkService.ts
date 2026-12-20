@@ -1,3 +1,4 @@
+import { ds } from '@/utils/date';
 import { getStorage } from '@/data/storage/storageService';
 import { Planner } from '@/modules/planning/api';
 import { SleepService } from './sleepService';
@@ -27,8 +28,8 @@ function isoWeekBounds(weekOffset: number): { monStr: string; sunStr: string } {
   const sunday = new Date(monday);
   sunday.setDate(monday.getDate() + 6);
   return {
-    monStr: monday.toISOString().slice(0, 10),
-    sunStr: sunday.toISOString().slice(0, 10),
+    monStr: ds(monday),
+    sunStr: ds(sunday),
   };
 }
 

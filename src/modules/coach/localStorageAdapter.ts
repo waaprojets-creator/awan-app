@@ -1,3 +1,4 @@
+import { ds } from '@/utils/date';
 import type { IStorage, ITransaction, ParseFn } from '@/data/storage';
 
 /**
@@ -148,7 +149,7 @@ export class LocalStorageAdapter implements IStorage {
       if (raw === null) continue;
       try { data[k] = JSON.parse(raw); } catch { data[k] = raw; }
     }
-    return JSON.stringify({ type: 'awan.backup', version: 1, exported: new Date().toISOString().slice(0, 10), data });
+    return JSON.stringify({ type: 'awan.backup', version: 1, exported: ds(), data });
   }
 
   async importAll(data: Record<string, unknown>): Promise<void> {

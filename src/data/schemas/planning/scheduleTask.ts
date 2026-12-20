@@ -1,3 +1,4 @@
+import { ds } from '@/utils/date';
 import { z } from 'zod';
 import { IdSchema } from '../common/id';
 import { DateStringSchema, TimestampSchema } from '../common/date';
@@ -112,7 +113,7 @@ export const migrateScheduleTask = createMigrator<ScheduleTask, ScheduleTaskLate
       return {
         ...rest,
         v: 4,
-        date: new Date().toISOString().slice(0, 10),
+        date: ds(),
         priority: (Math.min(old.priority, 3) as 1 | 2 | 3),
         domain: domain ?? 'general',
         timeHHMM: fixedStartMin !== undefined ? fixedMinToHHMM(fixedStartMin) : undefined,

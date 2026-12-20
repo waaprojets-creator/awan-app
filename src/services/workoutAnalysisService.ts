@@ -1,3 +1,4 @@
+import { ds } from '@/utils/date';
 import type { WorkoutSessionLatest } from '@/data/schemas/sport/routine';
 import { getChain, type ChainKey } from '@/constants/exerciseChains';
 
@@ -74,7 +75,7 @@ export function oneRmTrendPerExercise(
 ): Record<string, Array<{ date: string; oneRm: number }>> {
   const cutoff = new Date();
   cutoff.setDate(cutoff.getDate() - windowDays);
-  const cutStr = cutoff.toISOString().slice(0, 10);
+  const cutStr = ds(cutoff);
 
   const trend: Record<string, Array<{ date: string; oneRm: number }>> = {};
   for (const session of sessions) {
@@ -101,7 +102,7 @@ export function tonnageByChain(
 ): Record<ChainKey, number[]> {
   const cutoff = new Date();
   cutoff.setDate(cutoff.getDate() - windowDays);
-  const cutStr = cutoff.toISOString().slice(0, 10);
+  const cutStr = ds(cutoff);
 
   const filtered = [...sessions]
     .filter(s => s.date >= cutStr)

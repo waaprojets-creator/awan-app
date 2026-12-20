@@ -10,7 +10,7 @@ export function computeACWR(
   sessions: WorkoutSessionLatest[],
   today: Date = new Date(),
 ): number | null {
-  const todayStr = today.toISOString().slice(0, 10);
+  const todayStr = ds(today);
   const dayDiff = (dateStr: string) =>
     Math.floor(
       (new Date(todayStr).getTime() - new Date(dateStr).getTime()) / 86400000,
@@ -38,7 +38,7 @@ export function computeACWRSeries(
   return Array.from({ length: 28 }, (_, i) => {
     const d = new Date();
     d.setDate(d.getDate() - (27 - i));
-    return { date: d.toISOString().slice(0, 10), acwr: computeACWR(sessions, d) };
+    return { date: ds(d), acwr: computeACWR(sessions, d) };
   });
 }
 
@@ -132,7 +132,7 @@ export async function buildFluxData(weekCount = 8): Promise<WeekMacros[]> {
     for (let d = 0; d < 7; d++) {
       const dd = new Date(monday);
       dd.setDate(monday.getDate() + d);
-      dates.push(dd.toISOString().slice(0, 10));
+      dates.push(ds(dd));
     }
 
     let pSum = 0; let cSum = 0; let fSum = 0;

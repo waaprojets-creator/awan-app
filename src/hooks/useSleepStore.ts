@@ -1,3 +1,4 @@
+import { ds } from '@/utils/date';
 import { useState, useEffect, useCallback } from 'react';
 import { SleepService } from '@/services/sleepService';
 import type { SleepEntryLatest } from '@/data/schemas/sleep/sleepEntry';
@@ -42,7 +43,7 @@ export function useSleepStore() {
     entries.filter(e => {
       const cutoff = new Date();
       cutoff.setDate(cutoff.getDate() - 7);
-      return e.date >= cutoff.toISOString().slice(0, 10);
+      return e.date >= ds(cutoff);
     }),
   );
 

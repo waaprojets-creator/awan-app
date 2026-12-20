@@ -10,3 +10,16 @@ export const toDateString = (date: Date = new Date()): string => {
 
 /** Alias shorter form used throughout the codebase. */
 export const ds = toDateString;
+
+/** YYYY-MM-DD d'une Date construite en UTC à partir d'une chaîne (ex. `new Date(iso + 'T00:00:00Z')`).
+ *  Réservé à l'arithmétique de dates-chaînes faite en UTC (setUTCDate). Pour « maintenant »
+ *  ou une Date locale, utiliser ds() : toISOString décale d'un jour autour de minuit local. */
+export const utcDateString = (d: Date): string => d.toISOString().slice(0, 10);
+
+/** Décale une date YYYY-MM-DD de n jours. Calcul en UTC sur la chaîne : indépendant du
+ *  fuseau et de l'heure d'été (new Date(iso) + setDate local décale d'un jour au passage DST). */
+export function addDaysIso(iso: string, n: number): string {
+  const d = new Date(iso + 'T00:00:00Z');
+  d.setUTCDate(d.getUTCDate() + n);
+  return utcDateString(d);
+}

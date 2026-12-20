@@ -1,3 +1,4 @@
+import { utcDateString } from '@/utils/date';
 import type { Rule } from '@/data/schemas/coach/rule';
 import type { Correlation } from '@/data/schemas/coach/assessment';
 import type { CoachContext } from '../types';
@@ -80,7 +81,7 @@ function pearson(xs: number[], ys: number[]): number {
 function shiftDate(iso: string, deltaDays: number): string {
   const d = new Date(iso + 'T00:00:00Z');
   d.setUTCDate(d.getUTCDate() + deltaDays);
-  return d.toISOString().slice(0, 10);
+  return utcDateString(d);
 }
 
 function extractDomains(rule: Rule): Array<'sport' | 'nutrition' | 'anthropo' | 'sleep' | 'cross'> {
