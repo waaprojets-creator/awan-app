@@ -94,10 +94,12 @@ export class Planner {
     timeHHMM?: string;
     tags?: string[];
     dependsOn?: string[];
+    /** RRULE RFC 5545 (une ligne, sans DTSTART) ; la série démarre à scheduledDate. */
+    rrule?: string | null;
   }): Promise<ScheduleTaskLatest> {
     const today = ds();
     const task: ScheduleTaskLatest = {
-      v: 4,
+      v: 5,
       id: dateId(today),
       date: today,
       scheduledDate: params.scheduledDate,
@@ -110,6 +112,7 @@ export class Planner {
       dependsOn: params.dependsOn ?? [],
       status: params.scheduledDate ? 'active' : null,
       timeCategory: null,
+      rrule: params.rrule ?? null,
     };
     await this.saveTask(task);
     return task;

@@ -20,6 +20,7 @@ import type { WeightEntryLatest } from '@/data/schemas/body/weightEntry';
 import type { JournalEntryLatest } from '@/data/schemas/journal/journalEntry';
 import type { HabitOccurrenceLatest } from '@/data/schemas/habits/habitOccurrence';
 import type { ScheduleTaskLatest, TimeCategory } from '@/data/schemas/planning/scheduleTask';
+import { tasksForDate } from './occurrences';
 import type { DayScheduleLatest, ScheduledSlot } from '@/data/schemas/planning/daySchedule';
 import { TASK_TYPE_META, type TaskType } from '@/data/schemas/planning/taskType';
 
@@ -332,7 +333,7 @@ export const TimelineService = {
       planner.getSchedule(date),
     ]);
 
-    const tasks = activeTasks.filter(t => t.scheduledDate === date);
+    const tasks = tasksForDate(activeTasks, date);
     return assembleTimeline({
       sessions, meals, prayerLog, quran, sleep,
       measurement, weight, journal, habits, tasks, schedule,

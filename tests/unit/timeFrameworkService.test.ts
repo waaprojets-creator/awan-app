@@ -43,7 +43,7 @@ function makeTask(
   active = true,
 ): ScheduleTaskLatest {
   return {
-    v: 4, id, date: '2026-01-01', title: `Task ${id}`,
+    v: 5, rrule: null, id, date: '2026-01-01', title: `Task ${id}`,
     durationMin, priority: 3,
     domain: 'general', tags: [], dependsOn: [],
     status: active ? 'active' : 'cancelled', timeCategory,

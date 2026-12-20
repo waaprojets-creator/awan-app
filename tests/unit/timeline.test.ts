@@ -195,7 +195,7 @@ describe('timeline mappers — trigger vrai', () => {
 
 function baseTask(overrides: Partial<ScheduleTaskLatest> = {}): ScheduleTaskLatest {
   return {
-    v: 4, id: 't1', date: DATE, scheduledDate: DATE, title: 'Admin',
+    v: 5, rrule: null, id: 't1', date: DATE, scheduledDate: DATE, title: 'Admin',
     durationMin: 30, priority: 3, domain: 'travail', tags: [],
     dependsOn: [], status: 'active', timeCategory: null, ...overrides,
   };

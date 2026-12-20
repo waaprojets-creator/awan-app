@@ -13,7 +13,7 @@ const DATE = '2026-05-10';
 
 function task(overrides: Partial<ScheduleTaskLatest> = {}): ScheduleTaskLatest {
   return {
-    v: 4,
+    v: 5, rrule: null,
     id: uuid(),
     date: DATE,
     scheduledDate: DATE,

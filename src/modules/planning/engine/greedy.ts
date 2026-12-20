@@ -1,6 +1,7 @@
 import type { ScheduleTaskLatest } from '@/data/schemas/planning/scheduleTask';
 import type { DayScheduleLatest, ScheduledSlot } from '@/data/schemas/planning/daySchedule';
 import { dateId } from '@/utils/id';
+import { tasksForDate } from '../occurrences';
 
 export interface SchedulerConfig {
   dayStartMin: number;
@@ -20,7 +21,7 @@ export function buildSchedule(
   config: Partial<SchedulerConfig> = {},
 ): DayScheduleLatest {
   const cfg = { ...DEFAULT_CONFIG, ...config };
-  const active = tasks.filter(t => t.status === 'active' && t.scheduledDate === date);
+  const active = tasksForDate(tasks, date);
 
   const placed = new Map<string, ScheduledSlot>();
   const unscheduled: string[] = [];

@@ -71,7 +71,7 @@ describe('Planner via IStorage', () => {
 
   it('sauvegarde et récupère une tâche', async () => {
     await planner.saveTask({
-      v: 4,
+      v: 5, rrule: null,
       id: '770e8400-e29b-41d4-a716-446655440000',
       date: '2026-05-10',
       scheduledDate: '2026-05-10',
@@ -91,7 +91,7 @@ describe('Planner via IStorage', () => {
 
   it('optimise un planning et persiste le résultat', async () => {
     await planner.saveTask({
-      v: 4,
+      v: 5, rrule: null,
       id: '770e8400-e29b-41d4-a716-446655440001',
       date: '2026-05-10',
       scheduledDate: '2026-05-10',
@@ -115,7 +115,7 @@ describe('Planner via IStorage', () => {
   it('supprime une tâche', async () => {
     const id = '770e8400-e29b-41d4-a716-446655440002';
     await planner.saveTask({
-      v: 4, id, date: '2026-05-10', scheduledDate: '2026-05-10',
+      v: 5, rrule: null, id, date: '2026-05-10', scheduledDate: '2026-05-10',
       title: 'À supprimer', durationMin: 30,
       priority: 1, domain: 'general',
       tags: [], dependsOn: [], status: 'active', timeCategory: null,

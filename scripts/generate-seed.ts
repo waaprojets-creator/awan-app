@@ -644,14 +644,14 @@ function timeCategoryFor(domain: TaskDomain, tags: string[]): 'production' | 'fr
   return null;
 }
 
-// V4 natif : id = dateId "{date}.{ms}" (clé planning.task.{id}), priority 1 = ancre à heure fixe
+// V5 natif : id = dateId "{date}.{ms}" (clé planning.task.{id}), priority 1 = ancre à heure fixe
 const taskIds = new Map<string, string>();
 let _taskMs = tsAtLocal(PAST_START, '06:00');
 for (const t of TASK_TPLS) {
   const id = `${PAST_START}.${_taskMs++}`;
   taskIds.set(t.title, id);
   const task: Record<string, unknown> = {
-    v: 4 as const, id,
+    v: 5 as const, id, rrule: null,
     date: PAST_START,
     title: t.title,
     durationMin: t.durationMin,
@@ -712,7 +712,7 @@ const oneOffByDate = new Map<string, Array<{ id: string; startMin: number; durat
 for (const o of oneOffs) {
   const id = `${o.date}.${tsAtLocal(o.date, minToHHMM(o.startMin))}`;
   out.scheduleTasks.push({
-    v: 4 as const, id,
+    v: 5 as const, id, rrule: null,
     date: o.date,
     scheduledDate: o.date,
     title: o.title,

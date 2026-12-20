@@ -91,12 +91,12 @@ describe('seed import — silos lisibles par les services', () => {
     expect(found).toBeGreaterThan(0);
   });
 
-  it('planning.task V4 actives lisibles (id = dateId)', async () => {
+  it('planning.task V5 actives lisibles (id = dateId)', async () => {
     const planner = new Planner(await getStorage());
     const tasks = await planner.getActiveTasks();
     expect(tasks.length).toBeGreaterThan(0);
     for (const t of tasks) {
-      expect(t.v).toBe(4);
+      expect(t.v).toBe(5);
       expect([1, 2, 3]).toContain(t.priority);
     }
     // les ancres (priority 1) portent une heure fixe
