@@ -201,7 +201,7 @@ export function WeightLogSection({ m }: { m: MensurationState }) {
                   <Text style={[s.mdLabel, { color: Clr.black }]}>ENREGISTRER</Text>
                 </Touch>
               </View>
-              {weightStore.avg7d > 0 && (
+              {weightStore.avg7d != null && (
                 <View style={{ paddingTop: Sp[3], borderTopWidth: 1, borderTopColor: Clr.white5 }}>
                   <View style={s.rowBetween}>
                     <Text style={[s.smLabel, { color: theme.mute }]}>Moyenne 7j</Text>
