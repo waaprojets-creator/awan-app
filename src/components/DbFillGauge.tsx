@@ -61,12 +61,12 @@ export function DbFillGauge() {
 }
 
 const s = StyleSheet.create({
-  container: { borderWidth: 1, padding: 24 },
+  container: { borderWidth: 1, padding: Sp[6] },
   rowBetween: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'baseline',
-    marginBottom: 8,
+    marginBottom: Sp[2],
   },
   title: {
     fontFamily: FontMono,
@@ -81,12 +81,12 @@ const s = StyleSheet.create({
     fontSize: Fs.sm,
     fontWeight: Fw.value,
     textTransform: 'uppercase',
-    letterSpacing: -0.5,
+    letterSpacing: Ls.neg,
   },
   percent: { fontFamily: FontMono, fontSize: Fs.xs },
   bar: { height: 12, flexDirection: 'row', overflow: 'hidden' },
-  legend: { marginTop: 16, flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  legendItem: { flexDirection: 'row', alignItems: 'center', gap: 8, width: '48%' },
+  legend: { marginTop: Sp[4], flexDirection: 'row', flexWrap: 'wrap', gap: Sp[2] },
+  legendItem: { flexDirection: 'row', alignItems: 'center', gap: Sp[2], width: '48%' },
   dot: { width: 12, height: 12, flexShrink: 0 },
   legendLabel: {
     fontFamily: FontMono,

@@ -286,7 +286,7 @@ const s = StyleSheet.create({
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: Sp[2] },
   chip: { paddingHorizontal: Sp[4], paddingVertical: Sp[2], borderWidth: 1 },
   chipText: { fontFamily: FontMono, fontSize: Fs.sm, fontWeight: Fw.value, letterSpacing: Ls.sm_015, textTransform: 'uppercase' },
-  chipSm: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: Sp[3], paddingVertical: Sp[1], borderWidth: 1 },
+  chipSm: { flexDirection: 'row', alignItems: 'center', gap: Sp[1.5], paddingHorizontal: Sp[3], paddingVertical: Sp[1], borderWidth: 1 },
   chipSmText: { fontFamily: FontMono, fontSize: Fs.xs, fontWeight: Fw.value, letterSpacing: Ls.xs_02, textTransform: 'uppercase' },
   dot: { width: 6, height: 6 },
   dayBtn: { width: 38, paddingVertical: Sp[2], borderWidth: 1, alignItems: 'center' },

@@ -11,7 +11,7 @@ import { useCoach } from '../../hooks/useCoach';
 import { EmptyState } from './shared';
 import { useTheme } from '../../hooks/useTheme';
 import { FontMono } from '../../constants/typography';
-import { Fs, Fw, Ls } from '../../theme/tokens';
+import { Fs, Fw, Ls, Sp, Clr } from '../../theme/tokens';
 
 const SvgPath_ = Path as any;
 const SvgCircle_ = Circle as any;
@@ -68,10 +68,10 @@ function ACWRGauge({ value }: { value: number }) {
         <SvgPath_ d={arcPath(activeZone.from, activeZone.to)} fill="none" stroke={activeZone.color} strokeWidth="12" opacity={0.9} />
         <SvgLine_ x1={cx} y1={cy} x2={needleX} y2={needleY} stroke={theme.selected} strokeWidth="2.5" strokeLinecap="round" />
         <SvgCircle_ cx={cx} cy={cy} r={6} fill={theme.selected} />
-        <SvgText_ x={cx} y={cy - 24} textAnchor="middle" fontSize="22" fontWeight="900" fontFamily={FontMono} fill={theme.title}>{value.toFixed(2)}</SvgText_>
-        <SvgText_ x={16} y={cy + 20} fontSize="8" fontWeight="700" fill={theme.mute}>0.0</SvgText_>
-        <SvgText_ x={W - 28} y={cy + 20} fontSize="8" fontWeight="700" fill={theme.mute}>2.0</SvgText_>
-        <SvgText_ x={cx} y={cy + 20} textAnchor="middle" fontSize="8" fontWeight="900" fill={activeZone.color}>{activeZone.label}</SvgText_>
+        <SvgText_ x={cx} y={cy - 24} textAnchor="middle" fontSize={Fs.data} fontWeight={Fw.display} fontFamily={FontMono} fill={theme.title}>{value.toFixed(2)}</SvgText_>
+        <SvgText_ x={16} y={cy + 20} fontSize={Fs.xs} fontWeight={Fw.value} fill={theme.mute}>0.0</SvgText_>
+        <SvgText_ x={W - 28} y={cy + 20} fontSize={Fs.xs} fontWeight={Fw.value} fill={theme.mute}>2.0</SvgText_>
+        <SvgText_ x={cx} y={cy + 20} textAnchor="middle" fontSize={Fs.xs} fontWeight={Fw.display} fill={activeZone.color}>{activeZone.label}</SvgText_>
       </Svg>
     </View>
   );
@@ -109,20 +109,20 @@ function ACWRCurve({ series }: { series: Array<{ date: string; acwr: number | nu
         const y = toY(v);
         const isDanger = v === 1.5;
         const isWarn  = v === 1.3;
-        const col = isDanger ? theme.danger : isWarn ? theme.statusWarn : 'rgba(255,255,255,0.12)';
+        const col = isDanger ? theme.danger : isWarn ? theme.statusWarn : Clr.white12;
         return (
           <SvgLine_ key={v} x1={pad.l} y1={y} x2={W - pad.r} y2={y}
             stroke={col} strokeWidth="1" strokeDasharray={isDanger ? '0' : isWarn ? '4 3' : '2 3'} opacity={0.6} />
         );
       })}
       {yTicks.map(v => (
-        <SvgText_ key={v} x={pad.l - 4} y={toY(v) + 3} textAnchor="end" fontSize="7"
-          fontFamily={FontMono} fontWeight="700" fill="rgba(255,255,255,0.4)">
+        <SvgText_ key={v} x={pad.l - 4} y={toY(v) + 3} textAnchor="end" fontSize={Fs.xxs}
+          fontFamily={FontMono} fontWeight={Fw.value} fill={Clr.white40}>
           {v.toFixed(1)}
         </SvgText_>
       ))}
-      <SvgText_ x={6} y={pad.t + chartH / 2} textAnchor="middle" fontSize="6"
-        fontFamily={FontMono} fontWeight="700" fill="rgba(255,255,255,0.3)"
+      <SvgText_ x={6} y={pad.t + chartH / 2} textAnchor="middle" fontSize={Fs.t6}
+        fontFamily={FontMono} fontWeight={Fw.value} fill={Clr.white30}
         rotation="-90" originX={6} originY={pad.t + chartH / 2}>ACWR</SvgText_>
       {points.length > 1 && (
         <SvgPath_ d={`M ${points.join(' L ')}`} fill="none" stroke={theme.selected} strokeWidth="1.5" />
@@ -131,8 +131,8 @@ function ACWRCurve({ series }: { series: Array<{ date: string; acwr: number | nu
         <SvgCircle_ key={i} cx={toX(i)} cy={toY(p.acwr)} r={2} fill={theme.selected} />
       ) : null)}
       {xLabels.map(({ label, i }) => (
-        <SvgText_ key={label} x={toX(i)} y={H - 2} textAnchor="middle" fontSize="7"
-          fontFamily={FontMono} fontWeight="700" fill="rgba(255,255,255,0.4)">
+        <SvgText_ key={label} x={toX(i)} y={H - 2} textAnchor="middle" fontSize={Fs.xxs}
+          fontFamily={FontMono} fontWeight={Fw.value} fill={Clr.white40}>
           {label}
         </SvgText_>
       ))}
@@ -173,7 +173,7 @@ export function RecoveryTab({ sessions }: RecoveryTabProps) {
   if (sessions.length === 0) return <EmptyState Icon={Heart} label="Aucune séance enregistrée" />;
 
   return (
-    <View style={{ gap: 32 }}>
+    <View style={{ gap: Sp[8] }}>
       <WidgetInfo
         id="W4"
         title="SÉCURITÉ BIOMÉCANIQUE"
@@ -196,7 +196,7 @@ export function RecoveryTab({ sessions }: RecoveryTabProps) {
             </Text>
           </View>
         ) : (
-          <View style={{ marginTop: 16 }}>
+          <View style={{ marginTop: Sp[4] }}>
             <ACWRGauge value={acwr} />
             <View style={s.legendRow}>
               {[
@@ -217,7 +217,7 @@ export function RecoveryTab({ sessions }: RecoveryTabProps) {
 
       <Card variant="flat">
         <Heading level={4} mono subtitle="28 jours glissants">ÉVOLUTION ACWR</Heading>
-        <View style={{ marginTop: 16 }}>
+        <View style={{ marginTop: Sp[4] }}>
           <ACWRCurve series={acwrSeries} />
         </View>
       </Card>
@@ -225,9 +225,9 @@ export function RecoveryTab({ sessions }: RecoveryTabProps) {
       <Card variant="flat">
         <Heading level={4} mono subtitle="Score post-séance · 7 jours">RÉCUPÉRATION</Heading>
         {recoveryAvg7 === null ? (
-          <Text style={[s.mutedText, { color: theme.mute, marginTop: 12 }]}>Aucun score de récupération renseigné</Text>
+          <Text style={[s.mutedText, { color: theme.mute, marginTop: Sp[3] }]}>Aucun score de récupération renseigné</Text>
         ) : (
-          <View style={{ marginTop: 16 }}>
+          <View style={{ marginTop: Sp[4] }}>
             <View style={[s.barsRow, { height: 48 }]}>
               {last7RecoveryByDay.map((d, i) => (
                 <View key={i} style={s.barColumn}>
@@ -243,7 +243,7 @@ export function RecoveryTab({ sessions }: RecoveryTabProps) {
                 </View>
               ))}
             </View>
-            <View style={[s.barsRow, { marginBottom: 12 }]}>
+            <View style={[s.barsRow, { marginBottom: Sp[3] }]}>
               {last7RecoveryByDay.map((d, i) => {
                 const dt = new Date(`${d.date}T00:00:00`);
                 const day = ['D', 'L', 'M', 'M', 'J', 'V', 'S'][dt.getDay()] ?? '';
@@ -270,16 +270,16 @@ export function RecoveryTab({ sessions }: RecoveryTabProps) {
 }
 
 const s = StyleSheet.create({
-  center: { paddingVertical: 24, alignItems: 'center' },
-  legendRow: { flexDirection: 'row', justifyContent: 'center', gap: 24, marginTop: 16, flexWrap: 'wrap' },
-  legendItem: { flexDirection: 'row', alignItems: 'center', gap: 4 },
+  center: { paddingVertical: Sp[6], alignItems: 'center' },
+  legendRow: { flexDirection: 'row', justifyContent: 'center', gap: Sp[6], marginTop: Sp[4], flexWrap: 'wrap' },
+  legendItem: { flexDirection: 'row', alignItems: 'center', gap: Sp[1] },
   dot: { width: 8, height: 8, borderRadius: 4 },
-  barsRow: { flexDirection: 'row', gap: 8, alignItems: 'flex-end', marginBottom: 4 },
+  barsRow: { flexDirection: 'row', gap: Sp[2], alignItems: 'flex-end', marginBottom: Sp[1] },
   barColumn: { flex: 1, alignItems: 'center', justifyContent: 'flex-end' },
   dayLabel: { flex: 1, alignItems: 'center' },
-  dayLabelText: { fontFamily: FontMono, fontSize: 7, fontWeight: '700', color: 'rgba(255,255,255,0.35)' },
-  avgRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  avgNum: { fontFamily: FontMono, fontSize: 30, fontWeight: Fw.display },
+  dayLabelText: { fontFamily: FontMono, fontSize: Fs.xxs, fontWeight: Fw.value, color: Clr.white35 },
+  avgRow: { flexDirection: 'row', alignItems: 'center', gap: Sp[2] },
+  avgNum: { fontFamily: FontMono, fontSize: Fs.t30, fontWeight: Fw.display },
   warnText: { fontFamily: FontMono, fontSize: Fs.sm, fontWeight: Fw.display, textTransform: 'uppercase', letterSpacing: Ls.sm_02 },
   mutedText: { fontFamily: FontMono, fontSize: Fs.md, fontWeight: Fw.display, textTransform: 'uppercase', letterSpacing: Ls.sm_02 },
   labelXs: { fontFamily: FontMono, fontSize: Fs.xs, fontWeight: Fw.display, textTransform: 'uppercase', letterSpacing: Ls.sm_02 },

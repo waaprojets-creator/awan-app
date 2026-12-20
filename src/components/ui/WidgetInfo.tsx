@@ -4,7 +4,7 @@ import { X } from 'lucide-react-native';
 import { Touch } from './Touch';
 import { useTheme } from '../../hooks/useTheme';
 import { FontMono, FontSans } from '../../constants/typography';
-import { Fs, Fw, Ls } from '../../theme/tokens';
+import { Fs, Fw, Ls, Sp, Clr } from '../../theme/tokens';
 
 interface WidgetInfoProps {
   id: string;
@@ -49,7 +49,7 @@ const s = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginBottom: 4,
+    marginBottom: Sp[1],
   },
   id: {
     fontFamily: FontMono,
@@ -61,22 +61,22 @@ const s = StyleSheet.create({
   infoBtn: { width: 20, height: 20, alignItems: 'center', justifyContent: 'center' },
   infoChar: { fontFamily: FontMono, fontSize: Fs.md, fontWeight: Fw.value },
 
-  backdrop: { ...StyleSheet.absoluteFillObject, backgroundColor: 'rgba(0,0,0,0.6)' },
+  backdrop: { ...StyleSheet.absoluteFillObject, backgroundColor: Clr.black60 },
   popup: {
     position: 'absolute',
     top: '50%',
     left: '50%',
-    marginLeft: -150,
-    marginTop: -80,
+    marginLeft: -Sp[37.5],
+    marginTop: -Sp[20],
     width: 300,
     borderWidth: 1,
-    padding: 20,
+    padding: Sp[5],
   },
   popupHeader: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'flex-start',
-    marginBottom: 12,
+    marginBottom: Sp[3],
   },
   popupId: {
     fontFamily: FontMono,
@@ -84,15 +84,15 @@ const s = StyleSheet.create({
     fontWeight: Fw.value,
     letterSpacing: Ls.xxs_02,
     textTransform: 'uppercase',
-    marginBottom: 2,
+    marginBottom: Sp[0.5],
   },
   popupTitle: {
     fontFamily: FontMono,
     fontSize: Fs.lg,
-    fontWeight: '800',
+    fontWeight: Fw.heavy,
     letterSpacing: Ls.sm_015,
     textTransform: 'uppercase',
   },
   closeBtn: { width: 24, height: 24, alignItems: 'center', justifyContent: 'center' },
-  content: { fontFamily: FontSans, fontSize: 12, lineHeight: 19 },
+  content: { fontFamily: FontSans, fontSize: Fs.t12, lineHeight: 19 },
 });

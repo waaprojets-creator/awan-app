@@ -1,7 +1,8 @@
+import { Fs, Ls, Fw, Clr } from '../theme/tokens';
 import React from 'react';
 import Svg, { Polygon, Circle, Line, Path, Rect } from 'react-native-svg';
 
-export function HexagonLogo({ size = 32, color = '#D4AF37', opacity = 1, variant = 'simple' }) {
+export function HexagonLogo({ size = 32, color = /** @type {string} */ (Clr.gold), opacity = 1, variant = 'simple' }) {
   const stroke = variant === 'rich' ? 1.2 : 1.6;
 
   if (variant === 'rich') {
@@ -35,7 +36,7 @@ export function HexagonLogo({ size = 32, color = '#D4AF37', opacity = 1, variant
   );
 }
 
-export function IconPlanning({ size = 22, color = '#8C7E6E', opacity = 1 }) {
+export function IconPlanning({ size = 22, color = /** @type {string} */ (Clr.taupe), opacity = 1 }) {
   return (
     <Svg width={size} height={size} viewBox="0 0 24 24" opacity={opacity}>
       <Rect x="3" y="5" width="18" height="16" rx="2" stroke={color} strokeWidth="1.6" fill="none"/>
@@ -46,7 +47,7 @@ export function IconPlanning({ size = 22, color = '#8C7E6E', opacity = 1 }) {
   );
 }
 
-export function IconTrajet({ size = 22, color = '#8C7E6E', opacity = 1 }) {
+export function IconTrajet({ size = 22, color = /** @type {string} */ (Clr.taupe), opacity = 1 }) {
   return (
     <Svg width={size} height={size} viewBox="0 0 24 24" opacity={opacity}>
       <Path d="M12 2 C8 2 5 5 5 9 C5 14 12 22 12 22 C12 22 19 14 19 9 C19 5 16 2 12 2 Z" stroke={color} strokeWidth="1.6" fill="none" strokeLinejoin="round"/>
@@ -55,7 +56,7 @@ export function IconTrajet({ size = 22, color = '#8C7E6E', opacity = 1 }) {
   );
 }
 
-export function IconSante({ size = 22, color = '#8C7E6E', opacity = 1 }) {
+export function IconSante({ size = 22, color = /** @type {string} */ (Clr.taupe), opacity = 1 }) {
   return (
     <Svg width={size} height={size} viewBox="0 0 24 24" opacity={opacity}>
       <Path d="M3 12 L7 12 L9 8 L12 16 L14 12 L17 12" stroke={color} strokeWidth="1.6" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
@@ -64,7 +65,7 @@ export function IconSante({ size = 22, color = '#8C7E6E', opacity = 1 }) {
   );
 }
 
-export function IconReglages({ size = 22, color = '#8C7E6E', opacity = 1 }) {
+export function IconReglages({ size = 22, color = /** @type {string} */ (Clr.taupe), opacity = 1 }) {
   return (
     <Svg width={size} height={size} viewBox="0 0 24 24" opacity={opacity}>
       <Circle cx="12" cy="12" r="3.5" stroke={color} strokeWidth="1.6" fill="none"/>
@@ -73,7 +74,7 @@ export function IconReglages({ size = 22, color = '#8C7E6E', opacity = 1 }) {
   );
 }
 
-export function IconWip({ size = 14, color = '#8C7E6E', opacity = 1 }) {
+export function IconWip({ size = 14, color = /** @type {string} */ (Clr.taupe), opacity = 1 }) {
   return (
     <Svg width={size} height={size} viewBox="0 0 24 24" opacity={opacity}>
       <Path d="M3 20 L21 20 L21 14 L3 14 Z" stroke={color} strokeWidth="1.6" fill="none" strokeLinejoin="round"/>
@@ -85,7 +86,7 @@ export function IconWip({ size = 14, color = '#8C7E6E', opacity = 1 }) {
   );
 }
 
-export function IconCar({ size = 22, color = '#8C7E6E', opacity = 1 }) {
+export function IconCar({ size = 22, color = /** @type {string} */ (Clr.taupe), opacity = 1 }) {
   return (
     <Svg width={size} height={size} viewBox="0 0 24 24" opacity={opacity}>
       <Path d="M4 14 L4 17 L20 17 L20 14 L18.5 9 L5.5 9 Z" stroke={color} strokeWidth="1.5" fill="none" strokeLinejoin="round"/>
@@ -95,7 +96,7 @@ export function IconCar({ size = 22, color = '#8C7E6E', opacity = 1 }) {
   );
 }
 
-export function IconMoto({ size = 22, color = '#8C7E6E', opacity = 1 }) {
+export function IconMoto({ size = 22, color = /** @type {string} */ (Clr.taupe), opacity = 1 }) {
   return (
     <Svg width={size} height={size} viewBox="0 0 24 24" opacity={opacity}>
       <Circle cx="5" cy="17" r="3" stroke={color} strokeWidth="1.5" fill="none"/>
@@ -105,7 +106,7 @@ export function IconMoto({ size = 22, color = '#8C7E6E', opacity = 1 }) {
   );
 }
 
-export function IconBike({ size = 22, color = '#8C7E6E', opacity = 1 }) {
+export function IconBike({ size = 22, color = /** @type {string} */ (Clr.taupe), opacity = 1 }) {
   return (
     <Svg width={size} height={size} viewBox="0 0 24 24" opacity={opacity}>
       <Circle cx="5" cy="17" r="3" stroke={color} strokeWidth="1.5" fill="none"/>
@@ -115,7 +116,7 @@ export function IconBike({ size = 22, color = '#8C7E6E', opacity = 1 }) {
   );
 }
 
-export function IconFoot({ size = 22, color = '#8C7E6E', opacity = 1 }) {
+export function IconFoot({ size = 22, color = /** @type {string} */ (Clr.taupe), opacity = 1 }) {
   return (
     <Svg width={size} height={size} viewBox="0 0 24 24" opacity={opacity}>
       <Circle cx="13" cy="4" r="2" stroke={color} strokeWidth="1.5" fill="none"/>
@@ -124,7 +125,7 @@ export function IconFoot({ size = 22, color = '#8C7E6E', opacity = 1 }) {
   );
 }
 
-export function IconTransit({ size = 22, color = '#8C7E6E', opacity = 1 }) {
+export function IconTransit({ size = 22, color = /** @type {string} */ (Clr.taupe), opacity = 1 }) {
   return (
     <Svg width={size} height={size} viewBox="0 0 24 24" opacity={opacity}>
       <Rect x="5" y="3" width="14" height="15" rx="2" stroke={color} strokeWidth="1.5" fill="none"/>
@@ -158,9 +159,9 @@ export const ROUTINE_MARK = {
     position: 'absolute',
     top: 6,
     right: 8,
-    fontSize: 10,
-    color: '#D4AF37',
-    fontWeight: '700',
-    letterSpacing: 0.5,
+    fontSize: Fs.md,
+    color: Clr.gold,
+    fontWeight: Fw.value,
+    letterSpacing: Ls.t0_5,
   },
 };

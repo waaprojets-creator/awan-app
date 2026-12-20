@@ -13,7 +13,7 @@ import type { SleepEntryLatest } from '../data/schemas/sleep/sleepEntry';
 import type { SleepAlarmLatest } from '../data/schemas/sleep/sleepAlarm';
 import { useTheme, type AwanTheme } from '../hooks/useTheme';
 import { FontMono, FontSans } from '../constants/typography';
-import { Fs, Fw, T, Clr } from '../theme/tokens';
+import { Fs, Fw, T, Clr, Sp, Ls } from '../theme/tokens';
 
 const SvgLine_ = Line as any;
 const SvgText_ = SvgText as any;
@@ -62,7 +62,7 @@ function WeekChart({ entries }: { entries: SleepEntryLatest[] }) {
   return (
     <Svg width="100%" viewBox={`0 0 ${W} ${H}`} height={H}>
       <SvgLine_ x1={PAD} y1={threshY} x2={W - PAD} y2={threshY} stroke={theme.mute} strokeWidth="0.5" strokeDasharray="3,3" />
-      <SvgText_ x={W - PAD} y={threshY - 3} textAnchor="end" fontSize={8} fill={theme.mute} fontFamily={FontMono}>7h OMS</SvgText_>
+      <SvgText_ x={W - PAD} y={threshY - 3} textAnchor="end" fontSize={Fs.xs} fill={theme.mute} fontFamily={FontMono}>7h OMS</SvgText_>
       <SvgPolyline_ points={points} fill="none" stroke={theme.selected} strokeWidth="1.5" strokeLinejoin="round" />
       {sorted.map((e, i) => (
         <SvgCircle_ key={e.id} cx={toX(i)} cy={toY(e.durationH)} r="3" fill={durationColor(e.durationH, theme)} />
@@ -165,22 +165,22 @@ export default function SleepScreen(_props: NavProps): React.ReactElement {
   return (
     <ScrollView
       style={{ flex: 1, backgroundColor: theme.bg }}
-      contentContainerStyle={{ paddingHorizontal: 24, paddingTop: 16, paddingBottom: 100 }}
+      contentContainerStyle={{ paddingHorizontal: Sp[6], paddingTop: Sp[4], paddingBottom: Sp[25] }}
       showsVerticalScrollIndicator={false}
     >
       <ScreenHeader tag="SYSTÈME · SOMMEIL" title="SUIVI SOMMEIL" />
 
       {/* Saisie du jour */}
-      <View style={[s.section, { backgroundColor: theme.surface, borderColor: theme.border, marginBottom: 16 }]}>
-        <Text style={[T.label, { marginBottom: 16 }]}>
+      <View style={[s.section, { backgroundColor: theme.surface, borderColor: theme.border, marginBottom: Sp[4] }]}>
+        <Text style={[T.label, { marginBottom: Sp[4] }]}>
           {todayEntry ? 'MODIFIER AUJOURD\'HUI' : 'SAISIR AUJOURD\'HUI'}
         </Text>
 
         {/* Durée */}
-        <View style={{ marginBottom: 16 }}>
-          <Text style={[T.label, { color: theme.mute, marginBottom: 8 }]}>DURÉE</Text>
-          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-            <View style={{ flexDirection: 'row', gap: 2 }}>
+        <View style={{ marginBottom: Sp[4] }}>
+          <Text style={[T.label, { color: theme.mute, marginBottom: Sp[2] }]}>DURÉE</Text>
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: Sp[2] }}>
+            <View style={{ flexDirection: 'row', gap: Sp[0.5] }}>
               {[5, 6, 7, 8, 9].map(h => (
                 <Touch key={h} onPress={() => setHours(h)}
                   style={[s.picker, { borderColor: hours === h ? theme.selected : Clr.white10, backgroundColor: hours === h ? `${theme.selected}1A` : Clr.white5 }]}>
@@ -191,7 +191,7 @@ export default function SleepScreen(_props: NavProps): React.ReactElement {
               ))}
             </View>
             <View style={{ width: 1, height: 24, backgroundColor: Clr.white10 }} />
-            <View style={{ flexDirection: 'row', gap: 2 }}>
+            <View style={{ flexDirection: 'row', gap: Sp[0.5] }}>
               {[0, 15, 30, 45].map(m => (
                 <Touch key={m} onPress={() => setMins(m)}
                   style={[s.picker, { borderColor: mins === m ? theme.selected : Clr.white10, backgroundColor: mins === m ? `${theme.selected}1A` : Clr.white5 }]}>
@@ -202,16 +202,16 @@ export default function SleepScreen(_props: NavProps): React.ReactElement {
               ))}
             </View>
           </View>
-          <Text style={{ fontFamily: FontMono, fontSize: Fs.sm, marginTop: 8, color: durationColor(durationH, theme) }}>
+          <Text style={{ fontFamily: FontMono, fontSize: Fs.sm, marginTop: Sp[2], color: durationColor(durationH, theme) }}>
             {formatDuration(durationH)}
             {durationH < OMS_THRESHOLD_H ? ` — en dessous des ${OMS_THRESHOLD_H}h recommandées` : ' — objectif atteint ✓'}
           </Text>
         </View>
 
         {/* Qualité */}
-        <View style={{ marginBottom: 16 }}>
-          <Text style={[T.label, { color: theme.mute, marginBottom: 8 }]}>QUALITÉ</Text>
-          <View style={{ flexDirection: 'row', gap: 8 }}>
+        <View style={{ marginBottom: Sp[4] }}>
+          <Text style={[T.label, { color: theme.mute, marginBottom: Sp[2] }]}>QUALITÉ</Text>
+          <View style={{ flexDirection: 'row', gap: Sp[2] }}>
             {[1, 2, 3, 4, 5].map(q => (
               <Touch key={q} onPress={() => setQuality(q)} style={{ flex: 1 }}>
                 <View style={[s.qualityBtn, { borderColor: quality === q ? theme.selected : Clr.white10, backgroundColor: quality === q ? `${qualityColor(q, theme)}20` : Clr.white5 }]}>
@@ -222,15 +222,15 @@ export default function SleepScreen(_props: NavProps): React.ReactElement {
               </Touch>
             ))}
           </View>
-          <Text style={{ fontFamily: FontSans, fontSize: Fs.sm, marginTop: 4, color: qualityColor(quality, theme) }}>
+          <Text style={{ fontFamily: FontSans, fontSize: Fs.sm, marginTop: Sp[1], color: qualityColor(quality, theme) }}>
             {QUALITY_LABELS[quality]}
           </Text>
         </View>
 
         {/* Horaires */}
-        <View style={{ flexDirection: 'row', gap: 12, marginBottom: 16 }}>
+        <View style={{ flexDirection: 'row', gap: Sp[3], marginBottom: Sp[4] }}>
           <View style={{ flex: 1 }}>
-            <Text style={[T.label, { color: theme.mute, marginBottom: 4 }]}>COUCHER</Text>
+            <Text style={[T.label, { color: theme.mute, marginBottom: Sp[1] }]}>COUCHER</Text>
             <RNTextInput
               value={bedtime}
               onChangeText={setBedtime}
@@ -241,7 +241,7 @@ export default function SleepScreen(_props: NavProps): React.ReactElement {
             />
           </View>
           <View style={{ flex: 1 }}>
-            <Text style={[T.label, { color: theme.mute, marginBottom: 4 }]}>RÉVEIL</Text>
+            <Text style={[T.label, { color: theme.mute, marginBottom: Sp[1] }]}>RÉVEIL</Text>
             <RNTextInput
               value={wakeTime}
               onChangeText={setWakeTime}
@@ -255,7 +255,7 @@ export default function SleepScreen(_props: NavProps): React.ReactElement {
 
         <Touch onPress={() => void handleSave()} disabled={saving || durationH <= 0}
           style={[s.saveBtn, { backgroundColor: theme.selected, opacity: saving ? 0.5 : 1 }]}>
-          <Text style={{ fontFamily: FontMono, fontWeight: Fw.display, fontSize: Fs.sm, color: '#000', letterSpacing: 3.6 }}>
+          <Text style={{ fontFamily: FontMono, fontWeight: Fw.display, fontSize: Fs.sm, color: Clr.black, letterSpacing: Ls.t3_6 }}>
             {saving ? 'ENREGISTREMENT…' : todayEntry ? 'METTRE À JOUR' : 'ENREGISTRER'}
           </Text>
         </Touch>
@@ -263,8 +263,8 @@ export default function SleepScreen(_props: NavProps): React.ReactElement {
 
       {/* Tendance 7 jours */}
       {last7.length >= 2 && (
-        <View style={[s.section, { backgroundColor: theme.surface, borderColor: theme.border, marginBottom: 16 }]}>
-          <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: 12 }}>
+        <View style={[s.section, { backgroundColor: theme.surface, borderColor: theme.border, marginBottom: Sp[4] }]}>
+          <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: Sp[3] }}>
             <Text style={T.label}>TENDANCE 7 JOURS</Text>
             <Text style={{ fontFamily: FontMono, fontWeight: Fw.value, fontSize: Fs.body, color: durationColor(store.avgDurationH, theme) }}>
               {'moy. '}{formatDuration(store.avgDurationH)}
@@ -275,15 +275,15 @@ export default function SleepScreen(_props: NavProps): React.ReactElement {
       )}
 
       {/* Réveil — demain */}
-      <View style={[s.section, { backgroundColor: theme.surface, borderColor: theme.border, marginBottom: 16 }]}>
-        <Text style={[T.label, { marginBottom: 12 }]}>RÉVEIL — {tomorrow}</Text>
+      <View style={[s.section, { backgroundColor: theme.surface, borderColor: theme.border, marginBottom: Sp[4] }]}>
+        <Text style={[T.label, { marginBottom: Sp[3] }]}>RÉVEIL — {tomorrow}</Text>
 
         {/* Alarmes existantes */}
         {alarmStore.alarms.length > 0 && (
-          <View style={{ gap: 8, marginBottom: 12 }}>
+          <View style={{ gap: Sp[2], marginBottom: Sp[3] }}>
             {alarmStore.alarms.map(alarm => (
               <View key={alarm.id} style={[s.alarmRow, { borderColor: alarm.enabled ? theme.selected : Clr.white10, backgroundColor: alarm.enabled ? `${theme.selected}0D` : Clr.white5 }]}>
-                <Touch onPress={() => void alarmStore.toggle(alarm)} style={{ flexDirection: 'row', alignItems: 'center', gap: 10, flex: 1 }}>
+                <Touch onPress={() => void alarmStore.toggle(alarm)} style={{ flexDirection: 'row', alignItems: 'center', gap: Sp[2.5], flex: 1 }}>
                   {alarm.enabled
                     ? <AlarmClock size={16} color={theme.selected} />
                     : <AlarmClockOff size={16} color={theme.mute} />
@@ -297,7 +297,7 @@ export default function SleepScreen(_props: NavProps): React.ReactElement {
                     </Text>
                   ) : null}
                 </Touch>
-                <Touch onPress={() => handleDeleteAlarm(alarm)} style={{ padding: 4 }}>
+                <Touch onPress={() => handleDeleteAlarm(alarm)} style={{ padding: Sp[1] }}>
                   <Trash2 size={14} color={theme.mute} />
                 </Touch>
               </View>
@@ -306,9 +306,9 @@ export default function SleepScreen(_props: NavProps): React.ReactElement {
         )}
 
         {/* Formulaire ajout */}
-        <View style={{ flexDirection: 'row', gap: 8, alignItems: 'flex-end' }}>
+        <View style={{ flexDirection: 'row', gap: Sp[2], alignItems: 'flex-end' }}>
           <View style={{ width: 80 }}>
-            <Text style={[T.label, { color: theme.mute, marginBottom: 4 }]}>HEURE</Text>
+            <Text style={[T.label, { color: theme.mute, marginBottom: Sp[1] }]}>HEURE</Text>
             <RNTextInput
               value={alarmTime}
               onChangeText={setAlarmTime}
@@ -319,7 +319,7 @@ export default function SleepScreen(_props: NavProps): React.ReactElement {
             />
           </View>
           <View style={{ flex: 1 }}>
-            <Text style={[T.label, { color: theme.mute, marginBottom: 4 }]}>ÉTIQUETTE</Text>
+            <Text style={[T.label, { color: theme.mute, marginBottom: Sp[1] }]}>ÉTIQUETTE</Text>
             <RNTextInput
               value={alarmLabel}
               onChangeText={setAlarmLabel}
@@ -329,17 +329,17 @@ export default function SleepScreen(_props: NavProps): React.ReactElement {
             />
           </View>
           <Touch onPress={() => void handleAddAlarm()} style={[s.alarmAddBtn, { backgroundColor: theme.selected }]}>
-            <AlarmClock size={16} color="#000" />
+            <AlarmClock size={16} color={Clr.black} />
           </Touch>
         </View>
       </View>
 
       {/* Historique */}
       {store.entries.length > 0 && (
-        <View style={{ gap: 8 }}>
-          <Text style={[T.label, { marginBottom: 4 }]}>HISTORIQUE</Text>
+        <View style={{ gap: Sp[2] }}>
+          <Text style={[T.label, { marginBottom: Sp[1] }]}>HISTORIQUE</Text>
           {store.entries.slice(0, 14).map(entry => (
-            <Card key={entry.id} style={{ padding: 12, flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+            <Card key={entry.id} style={{ padding: Sp[3], flexDirection: 'row', alignItems: 'center', gap: Sp[3] }}>
               <Moon size={16} color={durationColor(entry.durationH, theme)} />
               <View style={{ flex: 1 }}>
                 <Text style={{ fontFamily: FontMono, fontSize: Fs.sm, color: theme.mute }}>{entry.date}</Text>
@@ -347,11 +347,11 @@ export default function SleepScreen(_props: NavProps): React.ReactElement {
                   {formatDuration(entry.durationH)}
                 </Text>
               </View>
-              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+              <View style={{ flexDirection: 'row', alignItems: 'center', gap: Sp[2] }}>
                 <Text style={{ fontFamily: FontMono, fontWeight: Fw.value, fontSize: Fs.body, color: qualityColor(entry.quality, theme) }}>
                   {'★'.repeat(entry.quality)}{'☆'.repeat(5 - entry.quality)}
                 </Text>
-                <Touch onPress={() => handleDelete(entry)} style={{ padding: 4 }}>
+                <Touch onPress={() => handleDelete(entry)} style={{ padding: Sp[1] }}>
                   <Trash2 size={14} color={theme.mute} />
                 </Touch>
               </View>
@@ -373,12 +373,12 @@ export default function SleepScreen(_props: NavProps): React.ReactElement {
 }
 
 const s = StyleSheet.create({
-  section: { padding: 16, borderWidth: 1 },
+  section: { padding: Sp[4], borderWidth: 1 },
   picker: { width: 32, height: 36, alignItems: 'center', justifyContent: 'center', borderWidth: 1 },
   qualityBtn: { height: 48, alignItems: 'center', justifyContent: 'center', borderWidth: 1 },
-  timeInput: { fontFamily: FontMono, fontSize: Fs.body, borderWidth: 1, paddingHorizontal: 12, paddingVertical: 8 },
+  timeInput: { fontFamily: FontMono, fontSize: Fs.body, borderWidth: 1, paddingHorizontal: Sp[3], paddingVertical: Sp[2] },
   saveBtn: { height: 48, alignItems: 'center', justifyContent: 'center' },
-  empty: { padding: 24, alignItems: 'center', gap: 8, borderWidth: 1 },
-  alarmRow: { flexDirection: 'row', alignItems: 'center', borderWidth: 1, paddingHorizontal: 12, paddingVertical: 10, gap: 8 },
+  empty: { padding: Sp[6], alignItems: 'center', gap: Sp[2], borderWidth: 1 },
+  alarmRow: { flexDirection: 'row', alignItems: 'center', borderWidth: 1, paddingHorizontal: Sp[3], paddingVertical: Sp[2.5], gap: Sp[2] },
   alarmAddBtn: { width: 40, height: 38, alignItems: 'center', justifyContent: 'center' },
 });

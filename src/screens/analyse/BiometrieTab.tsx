@@ -4,7 +4,7 @@ import Svg, { Path, Circle, Line, Text as SvgText } from 'react-native-svg';
 import { Ruler } from 'lucide-react-native';
 import { useTheme, type AwanTheme } from '../../hooks/useTheme';
 import { FontMono } from '../../constants/typography';
-import { Fs, Fw, Ls } from '../../theme/tokens';
+import { Fs, Fw, Ls, Sp, Clr } from '../../theme/tokens';
 import { Card } from '../../components/ui/Card';
 import { WidgetInfo } from '../../components/ui/WidgetInfo';
 import { Heading } from '../../components/ui/Heading';
@@ -48,18 +48,18 @@ function MeasureLine({ points, color }: { points: Array<{ label: string; value: 
     <View style={{ alignItems: 'center' }}>
       <Svg width={W} height={H}>
         {yLabels.map((v, i) => (
-          <SvgLine_ key={i} x1={pad.l} y1={toY(v)} x2={W - pad.r} y2={toY(v)} stroke="rgba(255,255,255,0.05)" strokeWidth="1" />
+          <SvgLine_ key={i} x1={pad.l} y1={toY(v)} x2={W - pad.r} y2={toY(v)} stroke={Clr.white5} strokeWidth="1" />
         ))}
         {yLabels.map((v, i) => (
-          <SvgText_ key={i} x={pad.l - 4} y={toY(v) + 3} textAnchor="end" fontSize="7" fontFamily={FontMono} fontWeight="700" fill="rgba(255,255,255,0.4)">{Math.round(v)}</SvgText_>
+          <SvgText_ key={i} x={pad.l - 4} y={toY(v) + 3} textAnchor="end" fontSize={Fs.xxs} fontFamily={FontMono} fontWeight={Fw.value} fill={Clr.white40}>{Math.round(v)}</SvgText_>
         ))}
         <SvgPath_ d={dPath} fill="none" stroke={color} strokeWidth="1.5" />
         {points.map((p, i) => (
           <SvgCircle_ key={i} cx={toX(i)} cy={toY(p.value)} r={2} fill={color} />
         ))}
-        <SvgText_ x={toX(n - 1) + 4} y={toY(last.value) + 3} fontSize="8" fontFamily={FontMono} fontWeight="800" fill={color}>{last.value}cm</SvgText_>
-        <SvgText_ x={toX(0)} y={H - 2} textAnchor="middle" fontSize="7" fontFamily={FontMono} fontWeight="700" fill="rgba(255,255,255,0.35)">{points[0]?.label ?? ''}</SvgText_>
-        <SvgText_ x={toX(n - 1)} y={H - 2} textAnchor="middle" fontSize="7" fontFamily={FontMono} fontWeight="700" fill="rgba(255,255,255,0.35)">{last.label}</SvgText_>
+        <SvgText_ x={toX(n - 1) + 4} y={toY(last.value) + 3} fontSize={Fs.xs} fontFamily={FontMono} fontWeight={Fw.heavy} fill={color}>{last.value}cm</SvgText_>
+        <SvgText_ x={toX(0)} y={H - 2} textAnchor="middle" fontSize={Fs.xxs} fontFamily={FontMono} fontWeight={Fw.value} fill={Clr.white35}>{points[0]?.label ?? ''}</SvgText_>
+        <SvgText_ x={toX(n - 1)} y={H - 2} textAnchor="middle" fontSize={Fs.xxs} fontFamily={FontMono} fontWeight={Fw.value} fill={Clr.white35}>{last.label}</SvgText_>
       </Svg>
     </View>
   );
@@ -97,12 +97,12 @@ export function BiometrieTab({ weightTrend, history, loading }: BiometrieTabProp
   const weightLabels = weightTrend.map(w => w.label);
 
   return (
-    <View style={{ gap: 16 }}>
+    <View style={{ gap: Sp[4] }}>
       <WidgetInfo id="W5" title="BIOMÉTRIE LONGITUDINALE" content="Évolution du poids et des circonférences dans le temps — suivi de la trajectoire biométrique globale et des séries de mesures par segment corporel." />
       {weightTrend.length > 1 && (
         <Card variant="flat">
           <Heading level={4} mono subtitle="Trajectoire biométrique">COURBE POIDS</Heading>
-          <View style={{ height: 200, marginTop: 24 }}>
+          <View style={{ height: 200, marginTop: Sp[6] }}>
             <BarChart data={weightTrend} dataKey="weight" color={theme.title} yUnit="kg" xLabels={weightLabels} />
           </View>
         </Card>
@@ -115,7 +115,7 @@ export function BiometrieTab({ weightTrend, history, loading }: BiometrieTabProp
           return (
             <Card key={key} variant="flat">
               <Heading level={4} mono subtitle={`${pts.length} mesures · cm`}>{key.toUpperCase()}</Heading>
-              <View style={{ marginTop: 16 }}>
+              <View style={{ marginTop: Sp[4] }}>
                 <MeasureLine points={pts} color={color} />
               </View>
             </Card>
@@ -139,7 +139,7 @@ export function BiometrieTab({ weightTrend, history, loading }: BiometrieTabProp
                 if (val === null) return null;
                 return (
                   <View key={k}>
-                    <Text style={[s.labelTitle, { color: theme.mute, marginBottom: 4 }]}>{k}</Text>
+                    <Text style={[s.labelTitle, { color: theme.mute, marginBottom: Sp[1] }]}>{k}</Text>
                     <View style={s.row}>
                       <Text style={[s.bigNum, { color: theme.title }]}>{val}</Text>
                       <Text style={[s.unit, { color: theme.mute }]}>cm</Text>
@@ -156,10 +156,10 @@ export function BiometrieTab({ weightTrend, history, loading }: BiometrieTabProp
 }
 
 const s = StyleSheet.create({
-  snapshotHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12 },
-  measureWrap: { flexDirection: 'row', flexWrap: 'wrap', gap: 16 },
-  row: { flexDirection: 'row', alignItems: 'baseline', gap: 2 },
-  bigNum: { fontFamily: FontMono, fontSize: 24, fontWeight: Fw.display },
+  snapshotHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: Sp[3] },
+  measureWrap: { flexDirection: 'row', flexWrap: 'wrap', gap: Sp[4] },
+  row: { flexDirection: 'row', alignItems: 'baseline', gap: Sp[0.5] },
+  bigNum: { fontFamily: FontMono, fontSize: Fs.t24, fontWeight: Fw.display },
   unit: { fontFamily: FontMono, fontSize: Fs.sm },
   labelMono: { fontFamily: FontMono, fontSize: Fs.sm, fontWeight: Fw.value },
   labelTitle: { fontFamily: FontMono, fontSize: Fs.sm, fontWeight: Fw.display, textTransform: 'uppercase', letterSpacing: Ls.body_033 },

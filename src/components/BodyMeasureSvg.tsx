@@ -1,3 +1,4 @@
+import { Fs, Ls, Fw, Clr } from '../theme/tokens';
 import React from 'react';
 import { View } from 'react-native';
 import Svg, { Ellipse, Path, G, Line, Circle, Rect, Text as SvgTextEl } from 'react-native-svg';
@@ -174,7 +175,7 @@ interface Props {
   onSelect: (key: string) => void;
 }
 
-const DIM = 'rgba(255,255,255,0.18)';
+const DIM = Clr.white18;
 
 export function BodyMeasureSvg({ measurements, selectedKey, onSelect }: Props) {
   const theme = useTheme();
@@ -192,8 +193,8 @@ export function BodyMeasureSvg({ measurements, selectedKey, onSelect }: Props) {
         preserveAspectRatio="xMidYMid meet"
       >
         {/* ─── LABELS ─── */}
-        <SvgText x={95} y={510} textAnchor="middle" fontSize={8} fontWeight="900" fontFamily={FontMono} fill={DIM} letterSpacing={2}>FACE</SvgText>
-        <SvgText x={255} y={510} textAnchor="middle" fontSize={8} fontWeight="900" fontFamily={FontMono} fill={DIM} letterSpacing={2}>DOS</SvgText>
+        <SvgText x={95} y={510} textAnchor="middle" fontSize={Fs.xs} fontWeight={Fw.display} fontFamily={FontMono} fill={DIM} letterSpacing={Ls.md_02}>FACE</SvgText>
+        <SvgText x={255} y={510} textAnchor="middle" fontSize={Fs.xs} fontWeight={Fw.display} fontFamily={FontMono} fill={DIM} letterSpacing={Ls.md_02}>DOS</SvgText>
 
         {/* ─── SILHOUETTES ─── */}
         {[
@@ -262,10 +263,10 @@ export function BodyMeasureSvg({ measurements, selectedKey, onSelect }: Props) {
                 x={175} y={line.y + 4}
                 textAnchor="middle"
                 fontSize={isSelected ? 7.5 : 6.5}
-                fontWeight="900"
+                fontWeight={Fw.display}
                 fontFamily={FontMono}
                 fill={labelColor}
-                letterSpacing={1}
+                letterSpacing={Ls.t1}
               >
                 {hasVal ? `${label} ${val}cm` : label}
               </SvgText>

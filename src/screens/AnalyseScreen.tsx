@@ -11,7 +11,7 @@ import {
 import { fr } from 'date-fns/locale';
 import { useTheme } from '../hooks/useTheme';
 import { FontMono } from '../constants/typography';
-import { Fs, Fw, Ls, Clr } from '../theme/tokens';
+import { Fs, Fw, Ls, Clr, Sp } from '../theme/tokens';
 import { ds } from '../utils/storage';
 import { LocalAIService } from '../services/localAIService';
 import { MealService } from '../services/mealService';
@@ -57,7 +57,7 @@ const PerfIOTab         = lazy(() => import('./analyse/PerfIOTab').then(m => ({ 
 const PerfStabilityTab  = lazy(() => import('./analyse/PerfStabilityTab').then(m => ({ default: m.PerfStabilityTab })));
 
 const FREE_KEY = '_free';
-const FREE_COLOR = 'rgba(212, 175, 55, 0.05)';
+const FREE_COLOR = Clr.gold5;
 const FREE_LABEL = 'Temps libre';
 
 type DomainId = 'temps' | 'corps' | 'energie' | 'ame' | 'systeme';
@@ -354,7 +354,7 @@ export default function AnalyseScreen() {
     const free = Math.max(0, totalMins - used);
     const entries = [
       workoutMins > 0 && { key: 'sport', value: workoutMins, color: theme.selected, label: 'Sport' },
-      sleepMins > 0 && { key: 'sleep', value: sleepMins, color: 'rgba(78,205,196,0.8)', label: 'Sommeil' },
+      sleepMins > 0 && { key: 'sleep', value: sleepMins, color: Clr.ok80, label: 'Sommeil' },
       { key: FREE_KEY, value: free, color: FREE_COLOR, label: FREE_LABEL },
     ].filter(Boolean);
     return entries as { key: string; value: number; color: string; label: string }[];
@@ -392,9 +392,9 @@ export default function AnalyseScreen() {
 
   return (
     <View style={{ flex: 1, backgroundColor: theme.bg }}>
-      <ScrollView style={{ flex: 1, backgroundColor: theme.bg }} contentContainerStyle={{ paddingBottom: 120 }}>
+      <ScrollView style={{ flex: 1, backgroundColor: theme.bg }} contentContainerStyle={{ paddingBottom: Sp[30] }}>
         {/* Header */}
-        <View style={{ paddingHorizontal: 24, paddingTop: 16, paddingBottom: 16 }}>
+        <View style={{ paddingHorizontal: Sp[6], paddingTop: Sp[4], paddingBottom: Sp[4] }}>
           <View>
             <Text style={[s.titleMain, { color: theme.title }]}>ANALYSE TACTIQUE</Text>
             <Text style={[s.titleSub, { color: theme.mute }]}>Intelligence de Situation</Text>
@@ -407,7 +407,7 @@ export default function AnalyseScreen() {
             <Text style={[s.deviseLabel, { color: theme.mute }]}>— Devise AWAN</Text>
           </View>
 
-          <View style={{ marginTop: 32 }}>
+          <View style={{ marginTop: Sp[8] }}>
             <BilanZen
               summary={aiSummary}
               loading={aiLoading}
@@ -426,9 +426,9 @@ export default function AnalyseScreen() {
         </View>
 
         {/* L1 — Domain bar */}
-        <View style={{ borderBottomWidth: 1, borderBottomColor: 'rgba(255,255,255,0.1)' }}>
+        <View style={{ borderBottomWidth: 1, borderBottomColor: Clr.white10 }}>
           <ScrollView horizontal showsHorizontalScrollIndicator={false}
-            contentContainerStyle={{ paddingHorizontal: 24 }}>
+            contentContainerStyle={{ paddingHorizontal: Sp[6] }}>
             <View style={{ flexDirection: 'row' }}>
               {DOMAINS.map(({ id, label, Icon }) => (
                 <Touch
@@ -453,7 +453,7 @@ export default function AnalyseScreen() {
         {currentDomain.subs.length > 1 && (
           <View style={{ borderBottomWidth: 1, borderBottomColor: Clr.white5 }}>
             <ScrollView horizontal showsHorizontalScrollIndicator={false}
-              contentContainerStyle={{ paddingHorizontal: 24 }}>
+              contentContainerStyle={{ paddingHorizontal: Sp[6] }}>
               <View style={{ flexDirection: 'row' }}>
                 {currentDomain.subs.map(({ id, label, Icon }) => (
                   <Touch
@@ -477,7 +477,7 @@ export default function AnalyseScreen() {
 
         {/* Range selector */}
         {RANGE_SUB_TABS.has(subTab) && (
-          <View style={{ marginTop: 20, marginBottom: 8, paddingHorizontal: 24, gap: 12 }}>
+          <View style={{ marginTop: Sp[5], marginBottom: Sp[2], paddingHorizontal: Sp[6], gap: Sp[3] }}>
             {/* L1 — granularity */}
             <View style={s.rangeRow}>
               {RANGES.map(r => {
@@ -487,8 +487,8 @@ export default function AnalyseScreen() {
                     key={r.id}
                     onPress={() => setRange(r.id)}
                     style={[s.rangeBtn, {
-                      backgroundColor: active ? 'rgba(212,175,55,0.2)' : 'transparent',
-                      borderColor: active ? theme.selected : 'rgba(255,255,255,0.1)',
+                      backgroundColor: active ? Clr.gold20 : 'transparent',
+                      borderColor: active ? theme.selected : Clr.white10,
                     }]}
                   >
                     <Text style={[s.rangeLabelMain, { color: active ? theme.selected : theme.mute }]}>
@@ -534,11 +534,11 @@ export default function AnalyseScreen() {
             <View style={[s.modalSheet, { backgroundColor: theme.surface }]}>
               <View style={[s.modalHeader, { borderBottomColor: Clr.white5 }]}>
                 <Text style={[s.modalTitle, { color: theme.title }]}>SÉLECTIONNER LA PÉRIODE</Text>
-                <Touch onPress={() => setShowPeriodPicker(false)} style={[s.modalClose, { borderColor: 'rgba(255,255,255,0.1)' }]}>
+                <Touch onPress={() => setShowPeriodPicker(false)} style={[s.modalClose, { borderColor: Clr.white10 }]}>
                   <Text style={[s.modalCloseLabel, { color: theme.mute }]}>FERMER</Text>
                 </Touch>
               </View>
-              <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: 32 }}>
+              <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: Sp[8] }}>
                 {buildPeriodOptions(range).map((opt, i) => {
                   const anchor = anchorDates[range] ?? new Date();
                   const active = i === 0
@@ -552,8 +552,8 @@ export default function AnalyseScreen() {
                         setShowPeriodPicker(false);
                       }}
                       style={[s.periodOption, {
-                        backgroundColor: active ? 'rgba(212,175,55,0.1)' : 'transparent',
-                        borderBottomColor: active ? 'rgba(212,175,55,0.2)' : Clr.white5,
+                        backgroundColor: active ? Clr.gold10 : 'transparent',
+                        borderBottomColor: active ? Clr.gold20 : Clr.white5,
                       }]}
                     >
                       <View>
@@ -576,7 +576,7 @@ export default function AnalyseScreen() {
         </Modal>
 
         {/* Content */}
-        <View style={{ paddingHorizontal: 24, marginTop: 24 }}>
+        <View style={{ paddingHorizontal: Sp[6], marginTop: Sp[6] }}>
           <Suspense fallback={
             <View style={s.suspenseFallback}>
               <ActivityIndicator size="small" color={theme.selected} />
@@ -591,33 +591,33 @@ export default function AnalyseScreen() {
 }
 
 const s = StyleSheet.create({
-  titleMain: { fontFamily: FontMono, fontSize: 18, fontWeight: Fw.display, textTransform: 'uppercase', letterSpacing: Ls.md_03 },
-  titleSub: { fontFamily: FontMono, fontSize: Fs.sm, textTransform: 'uppercase', letterSpacing: Ls.sm_02, marginTop: 4 },
-  deviseBar: { marginTop: 24, borderLeftWidth: 2, paddingLeft: 16 },
+  titleMain: { fontFamily: FontMono, fontSize: Fs.t18, fontWeight: Fw.display, textTransform: 'uppercase', letterSpacing: Ls.md_03 },
+  titleSub: { fontFamily: FontMono, fontSize: Fs.sm, textTransform: 'uppercase', letterSpacing: Ls.sm_02, marginTop: Sp[1] },
+  deviseBar: { marginTop: Sp[6], borderLeftWidth: 2, paddingLeft: Sp[4] },
   deviseText: { fontFamily: FontMono, fontSize: Fs.md, fontWeight: Fw.value, fontStyle: 'italic', lineHeight: 22 },
-  deviseLabel: { fontFamily: FontMono, fontSize: Fs.xs, textTransform: 'uppercase', letterSpacing: Ls.sm_02, marginTop: 8 },
-  domainTab: { paddingHorizontal: 16, paddingVertical: 12, alignItems: 'center', minWidth: 64 },
-  domainLabel: { fontFamily: FontMono, fontSize: 8, fontWeight: Fw.display, textTransform: 'uppercase', letterSpacing: Ls.sm_02, marginTop: 4 },
+  deviseLabel: { fontFamily: FontMono, fontSize: Fs.xs, textTransform: 'uppercase', letterSpacing: Ls.sm_02, marginTop: Sp[2] },
+  domainTab: { paddingHorizontal: Sp[4], paddingVertical: Sp[3], alignItems: 'center', minWidth: 64 },
+  domainLabel: { fontFamily: FontMono, fontSize: Fs.xs, fontWeight: Fw.display, textTransform: 'uppercase', letterSpacing: Ls.sm_02, marginTop: Sp[1] },
   activeIndicator: { position: 'absolute', bottom: 0, left: 0, right: 0, height: 2 },
-  subTab: { paddingHorizontal: 12, paddingVertical: 10, alignItems: 'center', minWidth: 64 },
-  subTabLabel: { fontFamily: FontMono, fontSize: 9, fontWeight: Fw.display, textTransform: 'uppercase', letterSpacing: Ls.sm_02, marginTop: 4 },
+  subTab: { paddingHorizontal: Sp[3], paddingVertical: Sp[2.5], alignItems: 'center', minWidth: 64 },
+  subTabLabel: { fontFamily: FontMono, fontSize: Fs.sm, fontWeight: Fw.display, textTransform: 'uppercase', letterSpacing: Ls.sm_02, marginTop: Sp[1] },
   subActiveIndicator: { position: 'absolute', bottom: 0, left: 0, right: 0, height: 2 },
-  rangeRow: { flexDirection: 'row', gap: 8 },
-  rangeBtn: { flex: 1, paddingVertical: 8, alignItems: 'center', borderWidth: 1 },
+  rangeRow: { flexDirection: 'row', gap: Sp[2] },
+  rangeBtn: { flex: 1, paddingVertical: Sp[2], alignItems: 'center', borderWidth: 1 },
   rangeLabelMain: { fontFamily: FontMono, fontSize: Fs.xs, fontWeight: Fw.display, letterSpacing: Ls.sm_02 },
-  rangeLabelSub: { fontFamily: FontMono, fontSize: 8 },
-  periodBtn: { borderWidth: 1, borderColor: 'rgba(255,255,255,0.1)', backgroundColor: 'rgba(255,255,255,0.03)', paddingVertical: 12, paddingHorizontal: 16, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  rangeLabelSub: { fontFamily: FontMono, fontSize: Fs.xs },
+  periodBtn: { borderWidth: 1, borderColor: Clr.white10, backgroundColor: Clr.white3, paddingVertical: Sp[3], paddingHorizontal: Sp[4], flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   periodBtnLabel: { fontFamily: FontMono, fontSize: Fs.sm, fontWeight: Fw.display, letterSpacing: Ls.sm_02 },
-  periodBtnChevron: { fontFamily: FontMono, fontSize: 18 },
-  modalOverlay: { flex: 1, backgroundColor: 'rgba(0,0,0,0.7)', justifyContent: 'flex-end' },
-  modalSheet: { borderTopWidth: 1, borderTopColor: 'rgba(255,255,255,0.1)', maxHeight: '60%' },
-  modalHeader: { paddingHorizontal: 24, paddingVertical: 16, borderBottomWidth: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  periodBtnChevron: { fontFamily: FontMono, fontSize: Fs.t18 },
+  modalOverlay: { flex: 1, backgroundColor: Clr.black70, justifyContent: 'flex-end' },
+  modalSheet: { borderTopWidth: 1, borderTopColor: Clr.white10, maxHeight: '60%' },
+  modalHeader: { paddingHorizontal: Sp[6], paddingVertical: Sp[4], borderBottomWidth: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   modalTitle: { fontFamily: FontMono, fontSize: Fs.sm, fontWeight: Fw.display, textTransform: 'uppercase', letterSpacing: Ls.sm_02 },
-  modalClose: { paddingHorizontal: 12, paddingVertical: 4, borderWidth: 1 },
+  modalClose: { paddingHorizontal: Sp[3], paddingVertical: Sp[1], borderWidth: 1 },
   modalCloseLabel: { fontFamily: FontMono, fontSize: Fs.xs, fontWeight: Fw.display },
-  periodOption: { paddingHorizontal: 24, paddingVertical: 16, borderBottomWidth: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  periodOption: { paddingHorizontal: Sp[6], paddingVertical: Sp[4], borderBottomWidth: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   periodOptLabel: { fontFamily: FontMono, fontSize: Fs.md, fontWeight: Fw.display, letterSpacing: Ls.sm_02 },
-  periodOptSub: { fontFamily: FontMono, fontSize: Fs.xs, marginTop: 2 },
+  periodOptSub: { fontFamily: FontMono, fontSize: Fs.xs, marginTop: Sp[0.5] },
   periodOptDot: { fontFamily: FontMono, fontSize: Fs.md },
-  suspenseFallback: { alignItems: 'center', justifyContent: 'center', paddingVertical: 80, opacity: 0.4 },
+  suspenseFallback: { alignItems: 'center', justifyContent: 'center', paddingVertical: Sp[20], opacity: 0.4 },
 });

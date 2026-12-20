@@ -96,13 +96,13 @@ const s = StyleSheet.create({
     textTransform: 'uppercase',
     letterSpacing: Ls.xs_02,
   },
-  valueRow: { flexDirection: 'row', alignItems: 'baseline', gap: 4, marginTop: 4 },
+  valueRow: { flexDirection: 'row', alignItems: 'baseline', gap: Sp[1], marginTop: Sp[1] },
   valueBig: {
     fontFamily: FontMono,
     fontSize: Fs.data,
     fontWeight: Fw.value,
     lineHeight: 22,
-    letterSpacing: -0.44,
+    letterSpacing: Ls.tight,
   },
   unit: {
     fontFamily: FontMono,
@@ -110,7 +110,7 @@ const s = StyleSheet.create({
     fontWeight: Fw.body,
   },
   delta: {
-    marginTop: 2,
+    marginTop: Sp[0.5],
     fontFamily: FontSans,
     fontSize: Fs.sm,
     fontWeight: Fw.mute,

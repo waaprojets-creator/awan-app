@@ -106,7 +106,7 @@ export default function TrajetScreen() {
     <PageWrapper style={{ flex: 1, backgroundColor: theme.bg }}>
       <ScrollView
         style={{ flex: 1, backgroundColor: theme.bg }}
-        contentContainerStyle={{ paddingBottom: 120 }}
+        contentContainerStyle={{ paddingBottom: Sp[30] }}
         showsVerticalScrollIndicator={false}
       >
         <View style={[s.px6, s.pt4]}>
@@ -172,7 +172,7 @@ export default function TrajetScreen() {
                 onPress={calculateRoute}
                 disabled={loading || mapEntries.length < 2}
               >
-                <Navigation2 size={14} color="#000" />
+                <Navigation2 size={14} color={Clr.black} />
                 <Text style={s.btnCalcLabel}>TRACER VECTEUR</Text>
               </Touch>
               <Touch style={[s.btnIcon, { borderColor: theme.border, backgroundColor: Clr.white5 }]} onPress={clearTrajets}>
@@ -279,8 +279,8 @@ export default function TrajetScreen() {
               <Switch
                 value={showPois}
                 onValueChange={setShowPois}
-                trackColor={{ false: '#1A1D1E', true: '#D4AF37' }}
-                thumbColor="#fff"
+                trackColor={{ false: Clr.slate, true: Clr.gold }}
+                thumbColor={Clr.white}
               />
             </View>
           </Card>
@@ -335,7 +335,7 @@ const s = StyleSheet.create({
   },
   btnCalcLabel: {
     fontFamily: FontMono, fontSize: Fs.xs, fontWeight: Fw.display,
-    color: '#000', textTransform: 'uppercase', letterSpacing: Ls.xs_02,
+    color: Clr.black, textTransform: 'uppercase', letterSpacing: Ls.xs_02,
   },
   btnIcon: {
     width: Sp[10], height: Sp[10],
@@ -344,14 +344,14 @@ const s = StyleSheet.create({
 
   poiIcon: { width: 48, height: 48, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
   poiMod: { fontFamily: FontMono, fontSize: Fs.xs, fontWeight: Fw.display, letterSpacing: Ls.xs_02, textTransform: 'uppercase', marginBottom: Sp[0.5] },
-  poiTitle: { fontFamily: FontSans, fontSize: Fs.body, fontWeight: Fw.value, textTransform: 'uppercase', letterSpacing: -0.5 },
+  poiTitle: { fontFamily: FontSans, fontSize: Fs.body, fontWeight: Fw.value, textTransform: 'uppercase', letterSpacing: Ls.neg },
   poiAddr: { fontFamily: FontSans, fontSize: Fs.xs, fontWeight: Fw.body, textTransform: 'uppercase', letterSpacing: Ls.xs_02 },
 
   routeCard: { borderWidth: 1, padding: Sp[6], marginBottom: Sp[8] },
   routeTitle: { fontFamily: FontMono, fontSize: Fs.xs, fontWeight: Fw.display, letterSpacing: Ls.xs_02, textTransform: 'uppercase' },
   routeDot: { width: 8, height: 8, borderRadius: 4 },
   routeStatLabel: { fontFamily: FontMono, fontSize: Fs.xs, fontWeight: Fw.display, textTransform: 'uppercase', letterSpacing: Ls.xs_02, marginBottom: Sp[2] },
-  routeStatVal: { fontFamily: FontMono, fontSize: 30, fontWeight: Fw.display, letterSpacing: -1 },
+  routeStatVal: { fontFamily: FontMono, fontSize: Fs.t30, fontWeight: Fw.display, letterSpacing: Ls.tn1 },
   routeStatUnit: { fontSize: Fs.body },
 
   transportBox: { padding: Sp[4], borderWidth: 1, marginBottom: Sp[6] },

@@ -7,7 +7,7 @@ import { Card } from '@/components/ui/Card';
 import { Touch } from '@/components/ui/Touch';
 import { useTheme } from '@/hooks/useTheme';
 import { FontMono } from '@/constants/typography';
-import { Fs, Fw, Ls, Clr } from '@/theme/tokens';
+import { Fs, Fw, Ls, Clr, Sp } from '@/theme/tokens';
 import { L } from '@/constants/labels';
 import { SYMBOLS } from '@/constants/symbols';
 import type { RoutineLatest } from '@/data/schemas/sport/routine';
@@ -81,7 +81,7 @@ export function RoutineGeneratorView({ onBack, onSave }: RoutineGeneratorViewPro
         </View>
       </View>
 
-      <ScrollView contentContainerStyle={{ paddingBottom: 160, paddingHorizontal: 24 }} style={{ flex: 1 }}>
+      <ScrollView contentContainerStyle={{ paddingBottom: Sp[40], paddingHorizontal: Sp[6] }} style={{ flex: 1 }}>
         {/* Step 1 — Objectif */}
         {step === 1 && (
           <>
@@ -95,10 +95,10 @@ export function RoutineGeneratorView({ onBack, onSave }: RoutineGeneratorViewPro
                     onPress={() => setObjectif(o)}
                     style={[s.optionCard, {
                       borderColor: active ? theme.selected : Clr.white10,
-                      backgroundColor: active ? 'rgba(212,175,55,0.10)' : Clr.white5,
+                      backgroundColor: active ? Clr.gold10 : Clr.white5,
                     }]}
                   >
-                    <Text style={[s.labelLg, { color: active ? theme.selected : theme.text, marginBottom: 4 }]}>
+                    <Text style={[s.labelLg, { color: active ? theme.selected : theme.text, marginBottom: Sp[1] }]}>
                       {meta.label}
                     </Text>
                     <Text style={[s.labelSm, { color: theme.mute }]}>
@@ -109,7 +109,7 @@ export function RoutineGeneratorView({ onBack, onSave }: RoutineGeneratorViewPro
               })}
             </View>
             <Touch onPress={() => setStep(2)} style={s.primaryBtn}>
-              <Text style={[s.labelBtn, { color: '#000' }]}>{G.next}</Text>
+              <Text style={[s.labelBtn, { color: Clr.black }]}>{G.next}</Text>
             </Touch>
           </>
         )}
@@ -117,7 +117,7 @@ export function RoutineGeneratorView({ onBack, onSave }: RoutineGeneratorViewPro
         {/* Step 2 — Fréquence */}
         {step === 2 && (
           <>
-            <View style={{ gap: 12, marginBottom: 32 }}>
+            <View style={{ gap: Sp[3], marginBottom: Sp[8] }}>
               {FREQUENCES.map(f => {
                 const active = frequence === f;
                 return (
@@ -126,7 +126,7 @@ export function RoutineGeneratorView({ onBack, onSave }: RoutineGeneratorViewPro
                     onPress={() => setFrequence(f)}
                     style={[s.rowOption, {
                       borderColor: active ? theme.selected : Clr.white10,
-                      backgroundColor: active ? Clr.white5 : 'rgba(255,255,255,0.03)',
+                      backgroundColor: active ? Clr.white5 : Clr.white3,
                     }]}
                   >
                     <Text style={[s.labelLg, { color: active ? theme.selected : theme.text }]}>{G.freq[f]}</Text>
@@ -136,7 +136,7 @@ export function RoutineGeneratorView({ onBack, onSave }: RoutineGeneratorViewPro
               })}
             </View>
             <Touch onPress={() => setStep(3)} style={s.primaryBtn}>
-              <Text style={[s.labelBtn, { color: '#000' }]}>{G.next}</Text>
+              <Text style={[s.labelBtn, { color: Clr.black }]}>{G.next}</Text>
             </Touch>
           </>
         )}
@@ -144,7 +144,7 @@ export function RoutineGeneratorView({ onBack, onSave }: RoutineGeneratorViewPro
         {/* Step 3 — Équipement */}
         {step === 3 && (
           <>
-            <View style={{ gap: 12, marginBottom: 32 }}>
+            <View style={{ gap: Sp[3], marginBottom: Sp[8] }}>
               {ALL_EQUIP.map(eq => {
                 const active = equipement.includes(eq);
                 return (
@@ -153,11 +153,11 @@ export function RoutineGeneratorView({ onBack, onSave }: RoutineGeneratorViewPro
                     onPress={() => toggleEquip(eq)}
                     style={[s.rowOption, {
                       borderColor: active ? theme.selected : Clr.white10,
-                      backgroundColor: active ? Clr.white5 : 'rgba(255,255,255,0.03)',
+                      backgroundColor: active ? Clr.white5 : Clr.white3,
                     }]}
                   >
                     <Text style={[s.labelLg, { color: active ? theme.selected : theme.mute }]}>{G.equip[eq]}</Text>
-                    <Text style={[s.labelLg, { color: active ? theme.selected : 'rgba(255,255,255,0.20)' }]}>
+                    <Text style={[s.labelLg, { color: active ? theme.selected : Clr.white20 }]}>
                       {active ? SYMBOLS.diamondFilled : SYMBOLS.diamondOutline}
                     </Text>
                   </Touch>
@@ -165,7 +165,7 @@ export function RoutineGeneratorView({ onBack, onSave }: RoutineGeneratorViewPro
               })}
             </View>
             {equipement.length === 0 && (
-              <Text style={[s.labelMd, { color: theme.danger, marginBottom: 16, fontWeight: Fw.value }]}>
+              <Text style={[s.labelMd, { color: theme.danger, marginBottom: Sp[4], fontWeight: Fw.value }]}>
                 {G.equipRequired}
               </Text>
             )}
@@ -174,7 +174,7 @@ export function RoutineGeneratorView({ onBack, onSave }: RoutineGeneratorViewPro
               disabled={equipement.length === 0 || loading}
               style={[s.primaryBtn, (equipement.length === 0 || loading) && { opacity: 0.5 }]}
             >
-              <Text style={[s.labelBtn, { color: '#000' }]}>
+              <Text style={[s.labelBtn, { color: Clr.black }]}>
                 {loading ? G.generating : G.generate}
               </Text>
             </Touch>
@@ -184,8 +184,8 @@ export function RoutineGeneratorView({ onBack, onSave }: RoutineGeneratorViewPro
         {/* Step 4 — Aperçu */}
         {step === 4 && (
           <>
-            <View style={{ marginBottom: 16 }}>
-              <Text style={[s.label, { color: theme.mute, marginBottom: 4 }]}>
+            <View style={{ marginBottom: Sp[4] }}>
+              <Text style={[s.label, { color: theme.mute, marginBottom: Sp[1] }]}>
                 {G.freq[frequence]} {SYMBOLS.bullet} {G.objectifs[objectif].label}
               </Text>
               <Text style={[s.labelSm, { color: theme.mute, fontWeight: Fw.value }]}>
@@ -193,18 +193,18 @@ export function RoutineGeneratorView({ onBack, onSave }: RoutineGeneratorViewPro
               </Text>
             </View>
             {generated.length === 0 ? (
-              <Card variant="flat" style={{ paddingVertical: 48, alignItems: 'center' }}>
+              <Card variant="flat" style={{ paddingVertical: Sp[12], alignItems: 'center' }}>
                 <Text style={[s.label, { color: theme.mute, textAlign: 'center' }]}>{G.emptyCatalog}</Text>
               </Card>
             ) : (
               <StaggerList>
                 {generated.map((r) => (
-                  <StaggerItem key={r.id} style={{ marginBottom: 12 }}>
+                  <StaggerItem key={r.id} style={{ marginBottom: Sp[3] }}>
                     <Card variant="flat">
                       <View style={s.previewRow}>
                         <Text style={[s.previewName, { color: theme.text, flex: 1 }]}>{r.name}</Text>
                         {r.cycleLetter && (
-                          <View style={[s.tag, { backgroundColor: 'rgba(212,175,55,0.10)', borderColor: 'rgba(212,175,55,0.20)' }]}>
+                          <View style={[s.tag, { backgroundColor: Clr.gold10, borderColor: Clr.gold20 }]}>
                             <Text style={[s.labelSm, { color: theme.selected }]}>{L.sport.cycle} {r.cycleLetter}</Text>
                           </View>
                         )}
@@ -218,13 +218,13 @@ export function RoutineGeneratorView({ onBack, onSave }: RoutineGeneratorViewPro
               </StaggerList>
             )}
 
-            <View style={{ gap: 12, marginTop: 24 }}>
+            <View style={{ gap: Sp[3], marginTop: Sp[6] }}>
               <Touch
                 onPress={handleSave}
                 disabled={saving || generated.length === 0}
                 style={[s.primaryBtn, (saving || generated.length === 0) && { opacity: 0.5 }]}
               >
-                <Text style={[s.labelBtn, { color: '#000' }]}>
+                <Text style={[s.labelBtn, { color: Clr.black }]}>
                   {saving ? G.saving : G.save}
                 </Text>
               </Touch>
@@ -243,19 +243,19 @@ export function RoutineGeneratorView({ onBack, onSave }: RoutineGeneratorViewPro
 }
 
 const s = StyleSheet.create({
-  topPad: { paddingHorizontal: 24, paddingTop: 16, paddingBottom: 8 },
-  headerRow: { flexDirection: 'row', alignItems: 'center', gap: 16, marginBottom: 16 },
+  topPad: { paddingHorizontal: Sp[6], paddingTop: Sp[4], paddingBottom: Sp[2] },
+  headerRow: { flexDirection: 'row', alignItems: 'center', gap: Sp[4], marginBottom: Sp[4] },
   iconBtn: { width: 40, height: 40, alignItems: 'center', justifyContent: 'center' },
-  stepIndicator: { flexDirection: 'row', gap: 6, marginBottom: 24 },
+  stepIndicator: { flexDirection: 'row', gap: Sp[1.5], marginBottom: Sp[6] },
   stepBar: { height: 2 },
-  grid2: { flexDirection: 'row', flexWrap: 'wrap', gap: 12, marginBottom: 32 },
-  optionCard: { width: '47%', padding: 20, borderWidth: 1 },
-  rowOption: { height: 64, paddingHorizontal: 20, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', borderWidth: 1 },
-  primaryBtn: { height: 56, backgroundColor: 'rgba(212,175,55,1)', alignItems: 'center', justifyContent: 'center' },
+  grid2: { flexDirection: 'row', flexWrap: 'wrap', gap: Sp[3], marginBottom: Sp[8] },
+  optionCard: { width: '47%', padding: Sp[5], borderWidth: 1 },
+  rowOption: { height: 64, paddingHorizontal: Sp[5], flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', borderWidth: 1 },
+  primaryBtn: { height: 56, backgroundColor: Clr.gold100, alignItems: 'center', justifyContent: 'center' },
   secondaryBtn: { height: 48, alignItems: 'center', justifyContent: 'center', borderWidth: 1 },
-  previewRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 4 },
+  previewRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: Sp[1] },
   previewName: { fontFamily: FontMono, fontSize: Fs.sm, fontWeight: Fw.display, textTransform: 'uppercase', letterSpacing: Ls.tight },
-  tag: { paddingHorizontal: 8, paddingVertical: 2, borderWidth: 1 },
+  tag: { paddingHorizontal: Sp[2], paddingVertical: Sp[0.5], borderWidth: 1 },
   label: { fontFamily: FontMono, fontSize: Fs.sm, fontWeight: Fw.value, textTransform: 'uppercase', letterSpacing: Ls.sm_02 },
   labelXs: { fontFamily: FontMono, fontSize: Fs.xs, fontWeight: Fw.value, textTransform: 'uppercase', letterSpacing: Ls.xs_02 },
   labelSm: { fontFamily: FontMono, fontSize: Fs.sm, fontWeight: Fw.value, textTransform: 'uppercase', letterSpacing: Ls.sm_02 },

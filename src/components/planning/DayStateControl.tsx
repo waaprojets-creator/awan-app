@@ -200,7 +200,7 @@ const s = StyleSheet.create({
   triggerEdit: { fontFamily: FontMono, fontSize: Fs.xxs, fontWeight: Fw.value, letterSpacing: Ls.xxs_02 },
   strip: { flexDirection: 'row', height: 18, borderWidth: 1, overflow: 'hidden' },
   legend: { flexDirection: 'row', flexWrap: 'wrap', gap: Sp[3], marginTop: Sp[2] },
-  legendItem: { flexDirection: 'row', alignItems: 'center', gap: 4 },
+  legendItem: { flexDirection: 'row', alignItems: 'center', gap: Sp[1] },
   legendText: { fontFamily: FontMono, fontSize: Fs.xxs, fontWeight: Fw.value, letterSpacing: Ls.xxs_02 },
 
   overlay: { flex: 1, justifyContent: 'center', paddingHorizontal: Sp[5] },

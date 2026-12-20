@@ -12,7 +12,7 @@ import { WeightService } from '../../services/weightService';
 import { JournalService } from '../../services/journalService';
 import { EmptyState, LoadingState } from './shared';
 import { FontMono } from '../../constants/typography';
-import { Fs, Fw, Ls } from '../../theme/tokens';
+import { Fs, Fw, Ls, Sp } from '../../theme/tokens';
 
 interface ReadinessData {
   bpmRest: number | null;
@@ -88,7 +88,7 @@ export function ReadinessTab() {
   const badge = readinessBadge(data, theme);
 
   return (
-    <View style={{ gap: 32 }}>
+    <View style={{ gap: Sp[8] }}>
       <WidgetInfo
         id="W3"
         title="PHYSIOLOGIE / RÉCUPÉRATION"
@@ -133,10 +133,10 @@ export function ReadinessTab() {
 }
 
 const s = StyleSheet.create({
-  badgeRow: { flexDirection: 'row', alignItems: 'center', gap: 12, marginTop: 16 },
+  badgeRow: { flexDirection: 'row', alignItems: 'center', gap: Sp[3], marginTop: Sp[4] },
   dot: { width: 12, height: 12, borderRadius: 6 },
-  badgeLabel: { fontFamily: FontMono, fontSize: 20, fontWeight: Fw.display },
-  grid2: { flexDirection: 'row', flexWrap: 'wrap', gap: 12, marginTop: 16 },
+  badgeLabel: { fontFamily: FontMono, fontSize: Fs.t20, fontWeight: Fw.display },
+  grid2: { flexDirection: 'row', flexWrap: 'wrap', gap: Sp[3], marginTop: Sp[4] },
   gridCell: { width: '47%' },
   infoText: { fontFamily: FontMono, fontSize: Fs.xs, lineHeight: 18 },
 });

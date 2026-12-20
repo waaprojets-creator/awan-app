@@ -67,16 +67,16 @@ export function DailyCanvas({
 }
 
 const s = StyleSheet.create({
-  list: { flexDirection: 'column', width: '100%', gap: 12 },
-  emptyState: { padding: 20, alignItems: 'center' },
-  emptyText: { fontStyle: 'italic', fontSize: 13 },
+  list: { flexDirection: 'column', width: '100%', gap: Sp[3] },
+  emptyState: { padding: Sp[5], alignItems: 'center' },
+  emptyText: { fontStyle: 'italic', fontSize: Fs.t13 },
   defaultCard: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 16,
+    gap: Sp[4],
     borderRadius: 16,
     borderWidth: 1,
-    padding: 16,
+    padding: Sp[4],
   },
   iconBox: {
     width: 40, height: 40,
@@ -86,7 +86,7 @@ const s = StyleSheet.create({
   },
   moduleName: {
     fontFamily: FontMono, fontSize: Fs.sm, fontWeight: Fw.display,
-    letterSpacing: Ls.sm_02, textTransform: 'uppercase', marginBottom: 4,
+    letterSpacing: Ls.sm_02, textTransform: 'uppercase', marginBottom: Sp[1],
   },
   tokenVal: { fontFamily: FontSans, fontSize: Fs.body, fontWeight: Fw.value },
   rawText: { fontFamily: FontSans, fontSize: Fs.md, fontStyle: 'italic', opacity: 0.7 },

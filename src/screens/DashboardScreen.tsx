@@ -30,7 +30,7 @@ import type { NavProps } from '../types/nav';
 import arabicData from '../assets/data/1.json';
 import { useToast } from '../components/ui/Toast';
 import { useTheme } from '../hooks/useTheme';
-import { Clr } from '../theme/tokens';
+import { Clr, Sp, Fs, Ls } from '../theme/tokens';
 import { FontSans, FontMono, FwMute, FwBody, FwLabel, FwValue } from '../constants/typography';
 
 const KCAL_TARGET_DEFAULT = DEFAULT_KCAL_TARGET;
@@ -149,24 +149,24 @@ export default function DashboardScreen({ navigate }: NavProps) {
   return (
     <ScrollView
       style={{ flex: 1, width: '100%', maxWidth: '100%', backgroundColor: theme.bg }}
-      contentContainerStyle={{ paddingHorizontal: 24, paddingTop: 16, paddingBottom: 100, width: '100%', maxWidth: '100%' }}
+      contentContainerStyle={{ paddingHorizontal: Sp[6], paddingTop: Sp[4], paddingBottom: Sp[25], width: '100%', maxWidth: '100%' }}
       showsVerticalScrollIndicator={false}
     >
       {/* Date — pas de titre de page */}
-      <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 24 }}>
+      <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: Sp[6] }}>
         <Text
-          style={{ fontFamily: FontSans, fontSize: 14, fontWeight: FwLabel as any, color: theme.title, letterSpacing: 0.7, textTransform: 'capitalize' }}
+          style={{ fontFamily: FontSans, fontSize: Fs.body, fontWeight: FwLabel as any, color: theme.title, letterSpacing: Ls.body_005, textTransform: 'capitalize' }}
         >
           {dateLabel}
         </Text>
       </View>
 
       {/* Score AWAN — widget principal avec ⓘ intégré */}
-      <View style={{ marginBottom: 16 }}>
+      <View style={{ marginBottom: Sp[4] }}>
         <AwanScoreDisplay score={score} temporal={temporal} onInfo={() => setShowScoreInfo(v => !v)} />
         {showScoreInfo && (
-          <View style={{ marginTop: 8, padding: 12, borderWidth: 1, backgroundColor: theme.surface, borderColor: theme.border }}>
-            <Text style={{ fontFamily: FontSans, fontSize: 11, color: theme.text, lineHeight: 17 }}>
+          <View style={{ marginTop: Sp[2], padding: Sp[3], borderWidth: 1, backgroundColor: theme.surface, borderColor: theme.border }}>
+            <Text style={{ fontFamily: FontSans, fontSize: Fs.lg, color: theme.text, lineHeight: 17 }}>
               {dash.widgets.scoreInfo}
             </Text>
           </View>
@@ -174,17 +174,17 @@ export default function DashboardScreen({ navigate }: NavProps) {
       </View>
 
       {/* Transport — 2e widget */}
-      <View style={{ padding: 16, borderWidth: 1, marginBottom: 16, backgroundColor: theme.surface, borderColor: theme.border }}>
-        <Text style={{ fontFamily: FontSans, fontSize: 7, fontWeight: FwMute as any, color: theme.mute, letterSpacing: 2.1, textTransform: 'uppercase', marginBottom: 12 }}>
+      <View style={{ padding: Sp[4], borderWidth: 1, marginBottom: Sp[4], backgroundColor: theme.surface, borderColor: theme.border }}>
+        <Text style={{ fontFamily: FontSans, fontSize: Fs.xxs, fontWeight: FwMute as any, color: theme.mute, letterSpacing: Ls.t2_1, textTransform: 'uppercase', marginBottom: Sp[3] }}>
           {dash.widgets.transport}
         </Text>
-        <View style={{ flexDirection: 'row', gap: 8 }}>
+        <View style={{ flexDirection: 'row', gap: Sp[2] }}>
           {(TRANSPORT_OPTIONS as Array<{ key: string; label: string }>).map((opt) => {
             const icons = TRANSPORT_ICONS as Record<string, React.ComponentType<{ size: number; color: string }>>;
             const Icon  = icons[opt.key];
             const active = transportMode === opt.key;
             return (
-              <Touch key={opt.key} style={{ flex: 1, alignItems: 'center', justifyContent: 'center', borderWidth: 1, height: 44, backgroundColor: active ? 'rgba(212,175,55,0.08)' : 'transparent', borderColor: active ? theme.selected : theme.border }}
+              <Touch key={opt.key} style={{ flex: 1, alignItems: 'center', justifyContent: 'center', borderWidth: 1, height: 44, backgroundColor: active ? Clr.gold8 : 'transparent', borderColor: active ? theme.selected : theme.border }}
                 onPress={() => setTransportMode(opt.key)}>
                 {Icon && <Icon size={18} color={active ? theme.selected : theme.mute} />}
               </Touch>
@@ -194,97 +194,97 @@ export default function DashboardScreen({ navigate }: NavProps) {
       </View>
 
       {/* Health Score */}
-      <View style={{ padding: 16, borderWidth: 1, marginBottom: 16, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', backgroundColor: theme.surface, borderColor: theme.border }}>
+      <View style={{ padding: Sp[4], borderWidth: 1, marginBottom: Sp[4], flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', backgroundColor: theme.surface, borderColor: theme.border }}>
         {health.loading ? (
           <View style={{ height: 52, alignItems: 'center', justifyContent: 'center', flex: 1 }}>
-            <Text style={{ fontFamily: FontMono, fontSize: 11, color: theme.text }}>—</Text>
+            <Text style={{ fontFamily: FontMono, fontSize: Fs.lg, color: theme.text }}>—</Text>
           </View>
         ) : (
           <>
             <View style={{ flexDirection: 'column' }}>
-              <Text style={{ fontFamily: FontSans, fontSize: 7, fontWeight: FwMute as any, color: theme.mute, letterSpacing: 2.1, textTransform: 'uppercase', marginBottom: 4 }}>
+              <Text style={{ fontFamily: FontSans, fontSize: Fs.xxs, fontWeight: FwMute as any, color: theme.mute, letterSpacing: Ls.t2_1, textTransform: 'uppercase', marginBottom: Sp[1] }}>
                 HEALTH SCORE
               </Text>
-              <Text style={{ fontFamily: FontMono, fontWeight: FwValue as any, fontSize: 10, color: HEALTH_COLOR[health.scoreLabel], letterSpacing: 2.0, textTransform: 'uppercase' }}>
+              <Text style={{ fontFamily: FontMono, fontWeight: FwValue as any, fontSize: Fs.md, color: HEALTH_COLOR[health.scoreLabel], letterSpacing: Ls.md_02, textTransform: 'uppercase' }}>
                 {health.scoreLabel}
               </Text>
               {health.scoreLabel === 'CRITIQUE' && isEarlyMorning && (
-                <Text style={{ fontFamily: FontSans, fontSize: 8, color: theme.mute, marginTop: 2 }}>
+                <Text style={{ fontFamily: FontSans, fontSize: Fs.xs, color: theme.mute, marginTop: Sp[0.5] }}>
                   Normal en début de journée
                 </Text>
               )}
             </View>
-            <View style={{ flexDirection: 'row', alignItems: 'baseline', gap: 4 }}>
-              <Text style={{ fontFamily: FontMono, fontWeight: FwValue as any, fontSize: 32, color: theme.title, letterSpacing: -0.64, lineHeight: 32 }}>
+            <View style={{ flexDirection: 'row', alignItems: 'baseline', gap: Sp[1] }}>
+              <Text style={{ fontFamily: FontMono, fontWeight: FwValue as any, fontSize: Fs.t32, color: theme.title, letterSpacing: Ls.tn0_64, lineHeight: 32 }}>
                 {health.score}
               </Text>
-              <Text style={{ fontFamily: FontMono, fontSize: 10, color: theme.mute }}>/100</Text>
+              <Text style={{ fontFamily: FontMono, fontSize: Fs.md, color: theme.mute }}>/100</Text>
             </View>
           </>
         )}
       </View>
 
       {/* Rétrospective semaine + Objectifs jour */}
-      <View style={{ padding: 16, borderWidth: 1, marginBottom: 16, backgroundColor: theme.surface, borderColor: theme.border }}>
-        <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 12 }}>
-          <Text style={{ fontFamily: FontSans, fontSize: 7, fontWeight: FwMute as any, color: theme.mute, letterSpacing: 2.1, textTransform: 'uppercase' }}>
+      <View style={{ padding: Sp[4], borderWidth: 1, marginBottom: Sp[4], backgroundColor: theme.surface, borderColor: theme.border }}>
+        <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: Sp[3] }}>
+          <Text style={{ fontFamily: FontSans, fontSize: Fs.xxs, fontWeight: FwMute as any, color: theme.mute, letterSpacing: Ls.t2_1, textTransform: 'uppercase' }}>
             SEMAINE EN COURS
           </Text>
           {isEarlyMorning && (
-            <Text style={{ fontFamily: FontSans, fontSize: 8, color: theme.mute }}>
+            <Text style={{ fontFamily: FontSans, fontSize: Fs.xs, color: theme.mute }}>
               données d'hier
             </Text>
           )}
         </View>
-        <View style={{ flexDirection: 'row', gap: 16 }}>
+        <View style={{ flexDirection: 'row', gap: Sp[4] }}>
           {/* Sport */}
           <View style={{ flex: 1, flexDirection: 'column' }}>
-            <Text style={{ fontFamily: FontSans, fontSize: 7, color: theme.mute, letterSpacing: 1.6, textTransform: 'uppercase' }}>SPORT</Text>
+            <Text style={{ fontFamily: FontSans, fontSize: Fs.xxs, color: theme.mute, letterSpacing: Ls.xs_02, textTransform: 'uppercase' }}>SPORT</Text>
             <View style={{ flexDirection: 'row', alignItems: 'baseline' }}>
-              <Text style={{ fontFamily: FontMono, fontSize: 20, fontWeight: 700, color: sessionsCount >= 3 ? theme.statusOk : sessionsCount >= 1 ? theme.selected : theme.danger, letterSpacing: -0.4 }}>
+              <Text style={{ fontFamily: FontMono, fontSize: Fs.t20, fontWeight: 700, color: sessionsCount >= 3 ? theme.statusOk : sessionsCount >= 1 ? theme.selected : theme.danger, letterSpacing: Ls.tn0_4 }}>
                 {sessionsCount}
               </Text>
-              <Text style={{ fontFamily: FontMono, fontSize: 10, opacity: 0.5, marginLeft: 2 }}>/4</Text>
+              <Text style={{ fontFamily: FontMono, fontSize: Fs.md, opacity: 0.5, marginLeft: Sp[0.5] }}>/4</Text>
             </View>
-            <Text style={{ fontFamily: FontSans, fontSize: 8, color: theme.mute }}>séances</Text>
+            <Text style={{ fontFamily: FontSans, fontSize: Fs.xs, color: theme.mute }}>séances</Text>
           </View>
           {/* Poids */}
           <View style={{ flex: 1, flexDirection: 'column' }}>
-            <Text style={{ fontFamily: FontSans, fontSize: 7, color: theme.mute, letterSpacing: 1.6, textTransform: 'uppercase' }}>POIDS</Text>
+            <Text style={{ fontFamily: FontSans, fontSize: Fs.xxs, color: theme.mute, letterSpacing: Ls.xs_02, textTransform: 'uppercase' }}>POIDS</Text>
             <View style={{ flexDirection: 'row', alignItems: 'baseline' }}>
-              <Text style={{ fontFamily: FontMono, fontSize: 20, fontWeight: 700, color: theme.title, letterSpacing: -0.4 }}>
+              <Text style={{ fontFamily: FontMono, fontSize: Fs.t20, fontWeight: 700, color: theme.title, letterSpacing: Ls.tn0_4 }}>
                 {weeklyWeightDelta != null
                   ? `${weeklyWeightDelta >= 0 ? '+' : ''}${weeklyWeightDelta.toFixed(1)}`
                   : weightStore.avg7d?.toFixed(1) ?? '—'}
               </Text>
-              <Text style={{ fontFamily: FontMono, fontSize: 10, opacity: 0.5, marginLeft: 2 }}>{weeklyWeightDelta != null ? 'kg' : 'kg'}</Text>
+              <Text style={{ fontFamily: FontMono, fontSize: Fs.md, opacity: 0.5, marginLeft: Sp[0.5] }}>{weeklyWeightDelta != null ? 'kg' : 'kg'}</Text>
             </View>
-            <Text style={{ fontFamily: FontSans, fontSize: 8, color: theme.mute }}>
+            <Text style={{ fontFamily: FontSans, fontSize: Fs.xs, color: theme.mute }}>
               {weeklyWeightDelta != null ? '7 derniers j.' : 'dernière mesure'}
             </Text>
           </View>
           {/* Nutrition objectif */}
           <View style={{ flex: 1, flexDirection: 'column' }}>
-            <Text style={{ fontFamily: FontSans, fontSize: 7, color: theme.mute, letterSpacing: 1.6, textTransform: 'uppercase' }}>KCAL</Text>
-            <Text style={{ fontFamily: FontMono, fontSize: 20, fontWeight: 700, color: mealStore.totals.kcal > 0 ? theme.title : theme.mute, letterSpacing: -0.4 }}>
+            <Text style={{ fontFamily: FontSans, fontSize: Fs.xxs, color: theme.mute, letterSpacing: Ls.xs_02, textTransform: 'uppercase' }}>KCAL</Text>
+            <Text style={{ fontFamily: FontMono, fontSize: Fs.t20, fontWeight: 700, color: mealStore.totals.kcal > 0 ? theme.title : theme.mute, letterSpacing: Ls.tn0_4 }}>
               {mealStore.totals.kcal > 0 ? mealStore.totals.kcal : '—'}
             </Text>
-            <Text style={{ fontFamily: FontSans, fontSize: 8, color: theme.mute }}>
+            <Text style={{ fontFamily: FontSans, fontSize: Fs.xs, color: theme.mute }}>
               objectif {kcalTarget}
             </Text>
           </View>
         </View>
         {/* Objectifs jour */}
-        <View style={{ marginTop: 12, paddingTop: 12, borderTopWidth: 1, flexDirection: 'row', gap: 16, borderColor: theme.borderSoft }}>
-          <Text style={{ fontFamily: FontSans, fontSize: 7, color: theme.mute, letterSpacing: 2.1, textTransform: 'uppercase', marginRight: 4 }}>OBJECTIFS JOUR ·</Text>
-          <Text style={{ fontFamily: FontSans, fontSize: 8, color: theme.text }}>
+        <View style={{ marginTop: Sp[3], paddingTop: Sp[3], borderTopWidth: 1, flexDirection: 'row', gap: Sp[4], borderColor: theme.borderSoft }}>
+          <Text style={{ fontFamily: FontSans, fontSize: Fs.xxs, color: theme.mute, letterSpacing: Ls.t2_1, textTransform: 'uppercase', marginRight: Sp[1] }}>OBJECTIFS JOUR ·</Text>
+          <Text style={{ fontFamily: FontSans, fontSize: Fs.xs, color: theme.text }}>
             {prayerStore.doneCount}/{prayerStore.total} prières · {kcalTarget} kcal · séance {sessionsCount < 4 ? 'conseillée' : 'facultative'}
           </Text>
         </View>
       </View>
 
       {/* Grille 2×2 — 4 cadrans */}
-      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 12, marginBottom: 24 }}>
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: Sp[3], marginBottom: Sp[6] }}>
         <View style={{ width: '47%' }}>
           <InstrumentCard
             label="ISLAM"
@@ -330,24 +330,24 @@ export default function DashboardScreen({ navigate }: NavProps) {
       </View>
 
       {/* Mot arabe du jour */}
-      <Touch onPress={() => navigate('Islam')} style={{ width: '100%', marginBottom: 16 }}>
-        <View style={{ padding: 16, borderWidth: 1, flexDirection: 'row', alignItems: 'center', gap: 16, backgroundColor: theme.surface, borderColor: theme.border }}>
+      <Touch onPress={() => navigate('Islam')} style={{ width: '100%', marginBottom: Sp[4] }}>
+        <View style={{ padding: Sp[4], borderWidth: 1, flexDirection: 'row', alignItems: 'center', gap: Sp[4], backgroundColor: theme.surface, borderColor: theme.border }}>
           <View style={{ flex: 1 }}>
-            <Text style={{ fontFamily: FontSans, fontSize: 7, fontWeight: FwMute as any, color: theme.mute, letterSpacing: 2.1, textTransform: 'uppercase', marginBottom: 4 }}>
+            <Text style={{ fontFamily: FontSans, fontSize: Fs.xxs, fontWeight: FwMute as any, color: theme.mute, letterSpacing: Ls.t2_1, textTransform: 'uppercase', marginBottom: Sp[1] }}>
               {dash.widgets.islam}
             </Text>
-            <Text style={{ fontFamily: FontSans, fontSize: 11, fontWeight: FwBody as any, color: theme.text }}>
+            <Text style={{ fontFamily: FontSans, fontSize: Fs.lg, fontWeight: FwBody as any, color: theme.text }}>
               {word.fr}
             </Text>
           </View>
-          <Text style={{ fontFamily: FontSans, fontSize: 32, fontWeight: FwValue as any, color: theme.selected, lineHeight: 32 }}>
+          <Text style={{ fontFamily: FontSans, fontSize: Fs.t32, fontWeight: FwValue as any, color: theme.selected, lineHeight: 32 }}>
             {word.ar}
           </Text>
         </View>
       </Touch>
 
       {/* Mesures + Séance */}
-      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 12, marginBottom: 16 }}>
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: Sp[3], marginBottom: Sp[4] }}>
         <View style={{ width: '47%' }}>
           <InstrumentCard label={dash.biometrics ?? 'POIDS'} value={weightStore.todayEntry?.weight ?? weightStore.avg7d?.toFixed(1) ?? '—'} unit={weightStore.entries.length ? 'kg' : ''} status={weightStore.entries.length ? 'ok' : 'mute'} index={5} onPress={() => navigate('Mensuration')} />
         </View>
@@ -358,36 +358,36 @@ export default function DashboardScreen({ navigate }: NavProps) {
 
       {/* Prochaine séance enregistrée — Niveau 2.b */}
       {nextRoutine && (
-        <Touch onPress={() => navigate('Sport')} style={{ width: '100%', marginBottom: 16 }}>
-          <View style={{ padding: 16, borderWidth: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', backgroundColor: theme.surface, borderColor: 'rgba(212,175,55,0.15)' }}>
-            <View style={{ flexDirection: 'column', gap: 2 }}>
-              <Text style={{ fontFamily: FontSans, fontSize: 7, fontWeight: FwMute as any, color: theme.mute, letterSpacing: 2.1, textTransform: 'uppercase' }}>
+        <Touch onPress={() => navigate('Sport')} style={{ width: '100%', marginBottom: Sp[4] }}>
+          <View style={{ padding: Sp[4], borderWidth: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', backgroundColor: theme.surface, borderColor: Clr.gold15 }}>
+            <View style={{ flexDirection: 'column', gap: Sp[0.5] }}>
+              <Text style={{ fontFamily: FontSans, fontSize: Fs.xxs, fontWeight: FwMute as any, color: theme.mute, letterSpacing: Ls.t2_1, textTransform: 'uppercase' }}>
                 PROCHAIN{nextRoutine.cycleLetter ? ` · ${nextRoutine.cycleLetter}` : ''}
               </Text>
-              <Text style={{ fontFamily: FontMono, fontSize: 14, fontWeight: 700, color: theme.title, letterSpacing: 0.7 }}>
+              <Text style={{ fontFamily: FontMono, fontSize: Fs.body, fontWeight: 700, color: theme.title, letterSpacing: Ls.body_005 }}>
                 {nextRoutine.name.toUpperCase()}
               </Text>
             </View>
-            <Text style={{ fontFamily: FontMono, fontSize: 18, color: theme.selected }}>▶</Text>
+            <Text style={{ fontFamily: FontMono, fontSize: Fs.t18, color: theme.selected }}>▶</Text>
           </View>
         </Touch>
       )}
 
       {/* Macros */}
       {mealStore.totals.kcal > 0 && (
-        <View style={{ padding: 16, borderWidth: 1, marginBottom: 16, backgroundColor: theme.surface, borderColor: theme.border }}>
-          <Text style={{ fontFamily: FontSans, fontSize: 7, fontWeight: FwMute as any, color: theme.mute, letterSpacing: 2.1, textTransform: 'uppercase', marginBottom: 12 }}>
+        <View style={{ padding: Sp[4], borderWidth: 1, marginBottom: Sp[4], backgroundColor: theme.surface, borderColor: theme.border }}>
+          <Text style={{ fontFamily: FontSans, fontSize: Fs.xxs, fontWeight: FwMute as any, color: theme.mute, letterSpacing: Ls.t2_1, textTransform: 'uppercase', marginBottom: Sp[3] }}>
             {dash.widgets.macros}
           </Text>
-          <View style={{ flexDirection: 'row', gap: 16 }}>
+          <View style={{ flexDirection: 'row', gap: Sp[4] }}>
             {([['P', mealStore.totals.p], ['G', mealStore.totals.c], ['L', mealStore.totals.f]] as const).map(([k, v]) => (
               <View key={k} style={{ flex: 1, flexDirection: 'column' }}>
-                <Text style={{ fontFamily: FontSans, fontSize: 7, fontWeight: FwMute as any, color: theme.mute, letterSpacing: 2.1, textTransform: 'uppercase' }}>{k}</Text>
+                <Text style={{ fontFamily: FontSans, fontSize: Fs.xxs, fontWeight: FwMute as any, color: theme.mute, letterSpacing: Ls.t2_1, textTransform: 'uppercase' }}>{k}</Text>
                 <View style={{ flexDirection: 'row', alignItems: 'baseline' }}>
-                  <Text style={{ fontFamily: FontMono, fontSize: 20, fontWeight: 700, color: theme.title, letterSpacing: -0.4 }}>
+                  <Text style={{ fontFamily: FontMono, fontSize: Fs.t20, fontWeight: 700, color: theme.title, letterSpacing: Ls.tn0_4 }}>
                     {v}
                   </Text>
-                  <Text style={{ fontFamily: FontMono, fontSize: 10, opacity: 0.5, marginLeft: 2 }}>g</Text>
+                  <Text style={{ fontFamily: FontMono, fontSize: Fs.md, opacity: 0.5, marginLeft: Sp[0.5] }}>g</Text>
                 </View>
               </View>
             ))}
@@ -396,29 +396,29 @@ export default function DashboardScreen({ navigate }: NavProps) {
       )}
 
       {/* Coach */}
-      <Touch onPress={() => navigate('Coach')} style={{ width: '100%', marginBottom: 16 }}>
-        <View style={{ padding: 16, borderWidth: 1, flexDirection: 'column', gap: 8, backgroundColor: theme.surface, borderColor: topAdvice ? `${COACH_COLOR[topAdvice.severity]}33` : theme.border }}>
+      <Touch onPress={() => navigate('Coach')} style={{ width: '100%', marginBottom: Sp[4] }}>
+        <View style={{ padding: Sp[4], borderWidth: 1, flexDirection: 'column', gap: Sp[2], backgroundColor: theme.surface, borderColor: topAdvice ? `${COACH_COLOR[topAdvice.severity]}33` : theme.border }}>
           <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline' }}>
-            <Text style={{ fontFamily: FontSans, fontSize: 7, fontWeight: FwMute as any, color: theme.mute, letterSpacing: 2.1, textTransform: 'uppercase' }}>
+            <Text style={{ fontFamily: FontSans, fontSize: Fs.xxs, fontWeight: FwMute as any, color: theme.mute, letterSpacing: Ls.t2_1, textTransform: 'uppercase' }}>
               COACH
             </Text>
             {topAdvice && (
-              <Text style={{ fontFamily: FontMono, fontWeight: FwValue as any, fontSize: 8, color: COACH_COLOR[topAdvice.severity], letterSpacing: 1.6, textTransform: 'uppercase' }}>
+              <Text style={{ fontFamily: FontMono, fontWeight: FwValue as any, fontSize: Fs.xs, color: COACH_COLOR[topAdvice.severity], letterSpacing: Ls.xs_02, textTransform: 'uppercase' }}>
                 {topAdvice.severity}
               </Text>
             )}
           </View>
           {topAdvice ? (
             <>
-              <Text style={{ fontFamily: FontSans, fontSize: 12, fontWeight: 700, color: theme.title }}>
+              <Text style={{ fontFamily: FontSans, fontSize: Fs.t12, fontWeight: 700, color: theme.title }}>
                 {getAdviceText(topAdvice.key).title}
               </Text>
-              <Text style={{ fontFamily: FontSans, fontSize: 10, color: theme.text, marginTop: 2, lineHeight: 14 }}>
+              <Text style={{ fontFamily: FontSans, fontSize: Fs.md, color: theme.text, marginTop: Sp[0.5], lineHeight: 14 }}>
                 {getAdviceText(topAdvice.key).advice}
               </Text>
             </>
           ) : (
-            <Text style={{ fontFamily: FontSans, fontSize: 12, fontWeight: FwBody as any, color: theme.title }}>
+            <Text style={{ fontFamily: FontSans, fontSize: Fs.t12, fontWeight: FwBody as any, color: theme.title }}>
               {coachAnalyzed ? 'Aucune anomalie détectée.' : 'Analyse non effectuée'}
             </Text>
           )}
@@ -426,14 +426,14 @@ export default function DashboardScreen({ navigate }: NavProps) {
       </Touch>
 
       {/* Import JSON */}
-      <Touch onPress={() => { setImportResult(null); setImportText(''); setImportModal(true); }} style={{ width: '100%', marginBottom: 16 }}>
-        <View style={{ padding: 16, borderWidth: 1, flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: theme.borderSoft, borderColor: theme.borderSoft }}>
+      <Touch onPress={() => { setImportResult(null); setImportText(''); setImportModal(true); }} style={{ width: '100%', marginBottom: Sp[4] }}>
+        <View style={{ padding: Sp[4], borderWidth: 1, flexDirection: 'row', alignItems: 'center', gap: Sp[3], backgroundColor: theme.borderSoft, borderColor: theme.borderSoft }}>
           <Upload size={16} color={theme.mute} />
           <View style={{ flexDirection: 'column', flex: 1 }}>
-            <Text style={{ fontFamily: FontSans, fontSize: 7, fontWeight: FwMute as any, color: theme.mute, letterSpacing: 2.1, textTransform: 'uppercase' }}>
+            <Text style={{ fontFamily: FontSans, fontSize: Fs.xxs, fontWeight: FwMute as any, color: theme.mute, letterSpacing: Ls.t2_1, textTransform: 'uppercase' }}>
               {common.import_json}
             </Text>
-            <Text style={{ fontFamily: FontMono, fontWeight: FwValue as any, fontSize: 11, color: theme.title, letterSpacing: 1.1, textTransform: 'uppercase' }}>
+            <Text style={{ fontFamily: FontMono, fontWeight: FwValue as any, fontSize: Fs.lg, color: theme.title, letterSpacing: Ls.t1_1, textTransform: 'uppercase' }}>
               {common.import}
             </Text>
           </View>
@@ -443,27 +443,27 @@ export default function DashboardScreen({ navigate }: NavProps) {
       {/* Modal IMPORT */}
       <Modal visible={importModal} transparent animationType="slide" onRequestClose={() => setImportModal(false)}>
         <TouchableWithoutFeedback onPress={() => setImportModal(false)}>
-          <View style={{ flex: 1, justifyContent: 'flex-end', backgroundColor: 'rgba(0,0,0,0.7)' }}>
+          <View style={{ flex: 1, justifyContent: 'flex-end', backgroundColor: Clr.black70 }}>
             <TouchableWithoutFeedback onPress={() => {}}>
               <View style={{ borderWidth: 1, borderColor: theme.borderSoft, backgroundColor: theme.surface, maxHeight: '88%' }}>
                 {/* header */}
-                <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', padding: 16, borderBottomWidth: 1, borderColor: theme.borderSoft }}>
-                  <Text style={{ fontFamily: FontSans, fontSize: 8, fontWeight: FwMute as any, color: theme.mute, letterSpacing: 3.2, textTransform: 'uppercase' }}>
+                <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', padding: Sp[4], borderBottomWidth: 1, borderColor: theme.borderSoft }}>
+                  <Text style={{ fontFamily: FontSans, fontSize: Fs.xs, fontWeight: FwMute as any, color: theme.mute, letterSpacing: Ls.t3_2, textTransform: 'uppercase' }}>
                     {common.import_json}
                   </Text>
-                  <Touch onPress={() => setImportModal(false)} style={{ padding: 4 }}>
+                  <Touch onPress={() => setImportModal(false)} style={{ padding: Sp[1] }}>
                     <X size={18} color={theme.mute} />
                   </Touch>
                 </View>
                 {/* content */}
-                <View style={{ padding: 16, flexDirection: 'column', gap: 12 }}>
+                <View style={{ padding: Sp[4], flexDirection: 'column', gap: Sp[3] }}>
                   <TextInput value={importText} onChangeText={(v: string) => setImportText(v)} multiline numberOfLines={6}
                     placeholder={'{ "type": "sport.routine", "data": { ... } }'}
-                    placeholderTextColor="rgba(255,255,255,0.25)"
-                    style={{ fontFamily: FontMono, fontSize: 12, color: theme.title, backgroundColor: theme.borderSoft, borderWidth: 1, borderColor: theme.borderSoft, borderRadius: 8, padding: 12, minHeight: 140, textAlignVertical: 'top' }} />
+                    placeholderTextColor={Clr.white25}
+                    style={{ fontFamily: FontMono, fontSize: Fs.t12, color: theme.title, backgroundColor: theme.borderSoft, borderWidth: 1, borderColor: theme.borderSoft, borderRadius: 8, padding: Sp[3], minHeight: 140, textAlignVertical: 'top' }} />
                   {importResult && (
-                    <View style={{ padding: 12, borderWidth: 1, backgroundColor: theme.borderSoft, borderColor: theme.borderSoft }}>
-                      <Text style={{ fontFamily: FontMono, fontSize: 11, color: importResult.success ? theme.statusOk : theme.danger }}>
+                    <View style={{ padding: Sp[3], borderWidth: 1, backgroundColor: theme.borderSoft, borderColor: theme.borderSoft }}>
+                      <Text style={{ fontFamily: FontMono, fontSize: Fs.lg, color: importResult.success ? theme.statusOk : theme.danger }}>
                         {importResult.message}
                       </Text>
                     </View>
@@ -478,8 +478,8 @@ export default function DashboardScreen({ navigate }: NavProps) {
                       toast(res.message || 'Échec importation', 'error');
                     }
                   }} style={{ width: '100%' }}>
-                    <View style={{ padding: 12, borderWidth: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(212,175,55,0.08)', borderColor: theme.selected }}>
-                      <Text style={{ fontFamily: FontMono, fontWeight: FwValue as any, fontSize: 11, color: theme.selected, letterSpacing: 2.1, textTransform: 'uppercase' }}>
+                    <View style={{ padding: Sp[3], borderWidth: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: Clr.gold8, borderColor: theme.selected }}>
+                      <Text style={{ fontFamily: FontMono, fontWeight: FwValue as any, fontSize: Fs.lg, color: theme.selected, letterSpacing: Ls.t2_1, textTransform: 'uppercase' }}>
                         {common.import}
                       </Text>
                     </View>

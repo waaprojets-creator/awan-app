@@ -100,7 +100,7 @@ export default function JournalScreen() {
         </View>
       </View>
 
-      <ScrollView style={{ flex: 1, backgroundColor: theme.bg }} contentContainerStyle={{ paddingBottom: 120 }}>
+      <ScrollView style={{ flex: 1, backgroundColor: theme.bg }} contentContainerStyle={{ paddingBottom: Sp[30] }}>
         {/* Module Injector */}
         <View style={{ padding: Sp[6] }}>
           {/* INPUT TERMINAL */}
@@ -164,11 +164,11 @@ export default function JournalScreen() {
               {/* Text input row */}
               <View style={styles.inputRow}>
                 <View style={[styles.inputWrapper, { backgroundColor: theme.surface }]}>
-                  <Terminal size={14} color={theme.selected} style={{ opacity: 0.5, marginRight: 12 }} />
+                  <Terminal size={14} color={theme.selected} style={{ opacity: 0.5, marginRight: Sp[3] }} />
                   <TextInput
                     style={[styles.textInput, { color: theme.title }]}
                     placeholder="SYSTÈME LOG: CAPTURE..."
-                    placeholderTextColor="rgba(255,255,255,0.15)"
+                    placeholderTextColor={Clr.white15}
                     value={inputText}
                     onChangeText={setInputText}
                     onSubmitEditing={handleAddEntry}
@@ -210,7 +210,7 @@ export default function JournalScreen() {
           </View>
 
           {/* ARCHIVE JOURNAL */}
-          <View style={{ marginBottom: 56 }}>
+          <View style={{ marginBottom: Sp[14] }}>
             <View style={styles.sectionHeaderRow}>
               <Heading level={4} mono subtitle="Entrées Structurées">ARCHIVE JOURNAL</Heading>
               <BookMarked size={14} color={theme.mute} />
@@ -234,7 +234,7 @@ export default function JournalScreen() {
                     <View style={styles.entryCardHeader}>
                       <View style={styles.entryCardLeft}>
                         <TokenIcon iconKey={MODULE_ICON_KEY[entry.module] || 'file'} size={18} />
-                        <View style={{ marginLeft: 12 }}>
+                        <View style={{ marginLeft: Sp[3] }}>
                           <Text style={[styles.entryModule, { color: theme.selected }]}>{entry.module}</Text>
                           <View style={styles.moodDots}>
                             {([1, 2, 3, 4, 5] as const).map(v => (
@@ -294,7 +294,7 @@ const styles = StyleSheet.create({
   headerRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 16,
+    gap: Sp[4],
     marginBottom: Sp[4],
   },
   iconBtn: {
@@ -307,7 +307,7 @@ const styles = StyleSheet.create({
   },
   headerActions: {
     flexDirection: 'row',
-    gap: 8,
+    gap: Sp[2],
   },
   dateNav: {
     flexDirection: 'row',
@@ -328,17 +328,17 @@ const styles = StyleSheet.create({
   },
   dateText: {
     fontFamily: FontMono,
-    fontSize: 22,
-    fontWeight: '900',
+    fontSize: Fs.data,
+    fontWeight: Fw.display,
     letterSpacing: Ls.tight,
   },
   dateSubLabel: {
     fontFamily: FontMono,
     fontSize: Fs.sm,
     fontWeight: Fw.display,
-    letterSpacing: 3.6,
+    letterSpacing: Ls.t3_6,
     textTransform: 'uppercase',
-    marginTop: 4,
+    marginTop: Sp[1],
   },
   sectionHeaderRow: {
     flexDirection: 'row',
@@ -351,7 +351,7 @@ const styles = StyleSheet.create({
     fontFamily: FontMono,
     fontSize: Fs.sm,
     fontWeight: Fw.display,
-    color: 'rgba(212,175,55,0.5)',
+    color: Clr.gold50,
     textTransform: 'uppercase',
     letterSpacing: Ls.sm_02,
   },
@@ -363,7 +363,7 @@ const styles = StyleSheet.create({
   moduleRow: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    gap: 8,
+    gap: Sp[2],
     marginBottom: Sp[6],
   },
   modulePill: {
@@ -374,7 +374,7 @@ const styles = StyleSheet.create({
   modulePillInner: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 8,
+    gap: Sp[2],
   },
   modulePillText: {
     fontFamily: FontMono,
@@ -385,7 +385,7 @@ const styles = StyleSheet.create({
   },
   moodRow: {
     flexDirection: 'row',
-    gap: 8,
+    gap: Sp[2],
     marginBottom: Sp[4],
   },
   moodBtn: {
@@ -402,7 +402,7 @@ const styles = StyleSheet.create({
   },
   inputRow: {
     flexDirection: 'row',
-    gap: 12,
+    gap: Sp[3],
     alignItems: 'center',
   },
   inputWrapper: {
@@ -428,7 +428,7 @@ const styles = StyleSheet.create({
   },
   dotRow: {
     flexDirection: 'row',
-    gap: 4,
+    gap: Sp[1],
   },
   dot: {
     width: 4,
@@ -444,7 +444,7 @@ const styles = StyleSheet.create({
   emptyCanvas: {
     alignItems: 'center',
     justifyContent: 'center',
-    paddingVertical: 80,
+    paddingVertical: Sp[20],
     opacity: 0.2,
   },
   emptyText: {
@@ -452,7 +452,7 @@ const styles = StyleSheet.create({
     fontSize: Fs.md,
     fontWeight: Fw.display,
     textTransform: 'uppercase',
-    letterSpacing: 5,
+    letterSpacing: Ls.t5,
     textAlign: 'center',
     marginTop: Sp[4],
   },
@@ -470,18 +470,18 @@ const styles = StyleSheet.create({
   },
   entriesList: {
     flexDirection: 'column',
-    gap: 12,
+    gap: Sp[3],
   },
   entryCard: {
     borderWidth: 1,
     padding: Sp[5],
-    marginBottom: 12,
+    marginBottom: Sp[3],
   },
   entryCardHeader: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'flex-start',
-    marginBottom: 12,
+    marginBottom: Sp[3],
   },
   entryCardLeft: {
     flexDirection: 'row',
@@ -496,8 +496,8 @@ const styles = StyleSheet.create({
   },
   moodDots: {
     flexDirection: 'row',
-    gap: 4,
-    marginTop: 4,
+    gap: Sp[1],
+    marginTop: Sp[1],
   },
   moodDot: {
     width: 8,
@@ -507,7 +507,7 @@ const styles = StyleSheet.create({
   entryCardRight: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 12,
+    gap: Sp[3],
   },
   entryTime: {
     fontFamily: FontMono,
@@ -530,13 +530,13 @@ const styles = StyleSheet.create({
   tagsRow: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    gap: 8,
-    marginTop: 12,
+    gap: Sp[2],
+    marginTop: Sp[3],
   },
   tagChip: {
     borderWidth: 1,
-    paddingHorizontal: 8,
-    paddingVertical: 4,
+    paddingHorizontal: Sp[2],
+    paddingVertical: Sp[1],
   },
   tagText: {
     fontFamily: FontMono,

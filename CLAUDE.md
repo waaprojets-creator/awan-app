@@ -10,7 +10,7 @@ Cette devise est la raison d'être d'AWAN. Toute décision produit/design/code d
 
 - **Jamais de build APK sans aval explicite de l'utilisateur.**
 - **Jamais de nouvelle dette technique** — pas d'implémentation partielle.
-- **Toujours respecter le design system AWAN** — variables CSS `var(--color-awan-*)`, `var(--font-sans)`, `var(--font-mono)`, pas de valeurs hardcodées.
+- **Toujours respecter le design system AWAN** (React Native) : couleurs via `theme.*` (`useTheme()`) ou `Clr.*`, tailles `Fs.*`, graisses `Fw.*`, espacement de lettres `Ls.*`, espacements `Sp[*]` (`src/theme/tokens.ts`), polices `FontSans` / `FontMono` (`src/constants/typography.ts`). Aucune valeur en dur : imposé en CI par `tests/unit/design-tokens-rn.test.ts`. Une valeur nouvelle = un token nouveau dans `tokens.ts`, pas un littéral.
 - **Protocole anti-hallucination** — lire les fichiers avant toute modification.
 - **Utiliser le modèle le plus efficient** (100% réussite, minimum de tokens).
 - **Honnêteté à 100 % — zéro complaisance, 24/7 :**
@@ -97,7 +97,7 @@ Avec : $T_{\text{éveil}}$ (112h/sem) = $T_{\text{production}}$ + $T_{\text{fric
 1. Chaque rule JSON Coach DOIT avoir un champ `"source"` avec URL DOI ou PMC (ex: `"source": "https://doi.org/10.xxxx/xxxxx"`) — même si Zod le strip au runtime, il sert de documentation auditée.
 2. Chaque seuil de règle Coach doit être justifié en commentaire dans `coachAdvice.ts`.
 3. Tout nouveau composant DOIT étendre un existant (`InstrumentCard`, `Card`, `Touch`, `Heading`, `ScreenHeader`, `StaggerList/StaggerItem`) — aucune primitive inventée.
-4. Zéro valeur inline (couleurs, polices, espacements) — uniquement variables CSS (`var(--color-awan-*)`, `var(--font-*)`) et constantes SP.
+4. Zéro valeur inline (couleurs, polices, tailles, espacements) : uniquement les tokens de `src/theme/tokens.ts` et le thème (voir Règles absolues). Garde CI : `tests/unit/design-tokens-rn.test.ts`.
 5. Avant d'écrire une règle Coach, lire le schéma Zod de sa source de signal — vérifier le nom exact du champ (ex: `p` ≠ `proteinG`, `f` ≠ `fatG`, `whtr` ≠ `waist_height_ratio`).
 6. Tests obligatoires pour : toute règle Coach, le générateur de routine, tout nouveau service. Le test doit couvrir trigger=true ET trigger=false.
 7. Capture d'écran requise pour tout changement UI avant merge du sprint. Le workflow `UI Screenshots` n'est pas fonctionnel sous Expo bare (lancement manuel seulement, détail en tête de `.github/workflows/ui-screenshots.yml`) : en attendant sa réparation, la capture se fait sur téléphone et est jointe à la pull request.
