@@ -12,13 +12,19 @@ import { parseCommand } from '../modules/voice/commands';
 import { VoiceCommandService } from '../services/voiceCommandService';
 import { ds } from '../utils/storage';
 import { Sp, Clr, Br } from '../theme/tokens';
+import { IS_NATIVE } from '../platform/platform';
 
 /**
  * Bouton micro global (jalon vocal). Reconnaissance Android, sur l'appareil par
  * défaut ; en ligne (service Google) seulement si autorisé dans les Réglages.
  * Le texte reconnu est analysé localement (modules/voice/commands.ts).
  */
-export function VoiceButton({ onNavigate }: { onNavigate: (route: string) => void }): React.ReactElement {
+export function VoiceButton(props: { onNavigate: (route: string) => void }): React.ReactElement | null {
+  // Sur ordinateur, le moteur web enverrait la voix à un service en ligne : masqué.
+  return IS_NATIVE ? <NativeVoiceButton {...props} /> : null;
+}
+
+function NativeVoiceButton({ onNavigate }: { onNavigate: (route: string) => void }): React.ReactElement {
   const theme = useTheme();
   const { toast } = useToast();
   const online = useAppStore((st) => st.voiceOnline);

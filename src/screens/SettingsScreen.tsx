@@ -22,6 +22,7 @@ import { L } from '../constants/labels';
 import { SYMBOLS } from '../constants/symbols';
 import { FontMono } from '../constants/typography';
 import { Fs, Fw, Ls, Clr, Sp } from '../theme/tokens';
+import { IS_NATIVE } from '../platform/platform';
 
 const TextInput = RNTextInput as React.ComponentType<any>;
 
@@ -348,8 +349,8 @@ export default function SettingsScreen() {
             </View>
           </View>
 
-          {/* VOCAL */}
-          <View style={s.section}>
+          {/* VOCAL : téléphone seulement (bouton micro masqué sur ordinateur) */}
+          {IS_NATIVE && <View style={s.section}>
             <Heading level={4} mono subtitle="Commandes au micro" style={s.sectionHeading}>VOCAL</Heading>
             <View style={[s.card, { backgroundColor: theme.surface, borderColor: Clr.white5 }]}>
               <View style={s.switchRow}>
@@ -365,7 +366,7 @@ export default function SettingsScreen() {
                 />
               </View>
             </View>
-          </View>
+          </View>}
 
           {/* CONNECTIVITÉ */}
           <View style={s.section}>

@@ -5,6 +5,7 @@ import type { AwanTheme } from '../../hooks/useTheme';
 import { FontMono } from '../../constants/typography';
 import { Fs, Fw, Ls, Clr, Sp } from '../../theme/tokens';
 import type { MuscleId } from '../../components/BodySvg';
+import { IS_NATIVE } from '../../platform/platform';
 
 export const ACTIVE_SESSION_KEY = 'awan.sport.activeSession';
 export const ROUTINE_DRAFT_KEY = 'awan.sport.routineDraft';
@@ -39,6 +40,7 @@ export function computeOneRM(weightKg: number, reps: number): number {
 }
 
 export async function notifyRestEnd(): Promise<void> {
+  if (!IS_NATIVE) return;
   try {
     const Notifications = await import('expo-notifications');
     const { status } = await Notifications.getPermissionsAsync();

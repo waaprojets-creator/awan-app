@@ -33,3 +33,7 @@ jobs:
 
       - name: Tests unitaires (vitest)
         run: npm test
+
+      # J9 : AWAN ordinateur (Electron) affiche l'export web d'Expo. Il doit compiler à chaque push.
+      - name: Export web (AWAN ordinateur)
+        run: npx expo export --platform web --output-dir dist-web
