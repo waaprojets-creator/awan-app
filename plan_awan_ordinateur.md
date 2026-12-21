@@ -107,12 +107,26 @@ Limite : les pages « v52 » de docs.expo.dev affichaient la documentation du SD
 - [H8] Empaquetage Windows : electron-builder ou Electron Forge ; signature et SmartScreen.
 - [H9] Lecture d'un QR code sur le téléphone : expo-camera (module natif, recompilation).
 
+## Avancement
+
+### Phase 0 — faite le 21.12.2026 (branche `feat/j9-ordinateur`)
+- `@expo/metro-runtime@~4.0.1` installé : `npx expo export --platform web` passe (vérifié en local, ajouté à la CI).
+- AWAN s'affiche et fonctionne dans un navigateur sur PC (vérifié : écran de verrouillage, puis tableau de bord avec les données de démo, stockage IndexedDB).
+- `src/platform/platform.ts` : `IS_NATIVE` et liste fermée `DESKTOP_MODULE_POLICY` (9 modules Expo). Test `tests/unit/desktop-platform.test.ts` : tout module importé est listé, et tout fichier qui importe un module téléphone-seul teste la plateforme.
+- Gardes posées : notifications des tâches, des prières et du repos (sport) ; boussole Qibla (magnétomètre absent : angle fixe) ; bouton micro et réglage VOCAL masqués sur PC (le moteur vocal web enverrait la voix en ligne).
+
+### Écarts relevés en phase 0 (non corrigés)
+- **Polices** : `Cairo` et `JetBrains Mono` sont demandées mais aucun fichier de police n'est embarqué (ni `expo-font`, ni `assets/fonts`). Sur PC, rendu en police à empattements. Sur le téléphone, police système probable (déduction, non vérifié). Correction = embarquer les polices des deux côtés, donc recompilation du téléphone : décision de Walid.
+- **Avertissement « Unexpected text node »** (développement web seulement) : une chaîne vide rendue dans un conteneur. Aucun effet visible. Origine non localisée.
+- **Géolocalisation dans Electron** : non vérifiée. À défaut, position mémorisée ou Qibla par défaut (comportement existant).
+
 ## Décisions réservées à Walid
 
 1. Synchroniser ou non les données financières (D1). Recommandation : **non** par défaut, conformément à J6.
 2. Signature de code payante (D13).
 3. Chaque recompilation de l'application téléphone : caméra et socket TCP, regroupées en une seule si possible.
 4. Repli en trafic en clair chiffré si la socket TCP échoue (phase 2).
+5. Embarquer les polices Cairo et JetBrains Mono (PC et téléphone, recompilation).
 
 ## Critères de sortie
 

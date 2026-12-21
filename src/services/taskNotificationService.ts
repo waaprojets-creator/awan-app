@@ -4,6 +4,7 @@ import { Planner } from '@/modules/planning/api';
 import { ds } from '@/utils/date';
 import { TaskActionService } from './taskActionService';
 import { TaskDoneService } from './taskDoneService';
+import { IS_NATIVE } from '../platform/platform';
 
 export const TASK_CATEGORY = 'awan.task';
 export const ACTION_DONE = 'done';
@@ -104,6 +105,8 @@ export const TaskNotificationService = {
    * suivant), replanification sur planning.optimized et rappels du jour.
    */
   register(): () => void {
+    // Pas de notifications planifiées hors téléphone (expo-notifications sans support web).
+    if (!IS_NATIVE) return () => undefined;
     let removeListener: (() => void) | null = null;
     let disposed = false;
     const offOptimized = TaskNotificationService.subscribe();

@@ -4,6 +4,7 @@ import { View, Text, ScrollView, TextInput as RNTextInput, StyleSheet } from 're
 import { Compass, BookOpen, RefreshCcw, Clock, CheckCircle2, Plus, TrendingUp, ChevronLeft, ChevronRight } from 'lucide-react-native';
 import * as Location from 'expo-location';
 import { Magnetometer } from 'expo-sensors';
+import { IS_NATIVE } from '../platform/platform';
 import { SpiritualService } from '../utils/spiritualService';
 import arabicData from '../assets/data/1.json';
 import { ds } from '../utils/storage';
@@ -156,6 +157,7 @@ function HijriCalendar({ hijriYear, hijriMonth, onSelect, selectedDate, todayStr
 // ─── Prayer notifications ────────────────────────────────────────────────────────
 
 async function schedulePrayerNotifications(times: Record<string, unknown>): Promise<void> {
+  if (!IS_NATIVE) return;
   try {
     const Notifications = await import('expo-notifications');
     const { status } = await Notifications.getPermissionsAsync();
@@ -185,6 +187,7 @@ async function schedulePrayerNotifications(times: Record<string, unknown>): Prom
 }
 
 async function cancelPrayerNotifications(): Promise<void> {
+  if (!IS_NATIVE) return;
   try {
     const Notifications = await import('expo-notifications');
     for (const id of ['1001', '1002', '1003', '1004', '1005']) {
@@ -268,8 +271,12 @@ export default function IslamScreen() {
     }
   }, [showQibla]);
 
-  const startMagnetometer = () => {
+  const startMagnetometer = async () => {
     magnetoSub.current?.remove();
+    magnetoSub.current = null;
+    // Pas de magnétomètre sur ordinateur : la Qibla reste affichée en angle fixe.
+    if (!(await Magnetometer.isAvailableAsync().catch(() => false))) return;
+    if (qiblaCancelledRef.current) return;
     Magnetometer.setUpdateInterval(100);
     magnetoSub.current = Magnetometer.addListener(({ x, y }) => {
       // heading : 0° = Nord magnétique, 90° = Est (convention géographique)
@@ -329,7 +336,7 @@ export default function IslamScreen() {
       setPrayerTimesForDate(SpiritualService.getPrayerTimes(lat, lon));
     }
 
-    startMagnetometer();
+    void startMagnetometer();
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 

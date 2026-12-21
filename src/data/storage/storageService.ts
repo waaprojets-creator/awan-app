@@ -1,4 +1,4 @@
-import { Platform } from 'react-native';
+import { IS_NATIVE } from '@/platform/platform';
 import type { IStorage } from './IStorage';
 
 // Stub retained for API compat (LockScreen imports it); encryption handled by OS on expo-sqlite
@@ -11,7 +11,7 @@ let _userInstance: IStorage | null = null;
 let _migrationPromise: Promise<void> | null = null;
 
 function isNativePlatform(): boolean {
-  return Platform.OS === 'android' || Platform.OS === 'ios';
+  return IS_NATIVE;
 }
 
 async function createStorage(role: 'app' | 'user'): Promise<IStorage> {
