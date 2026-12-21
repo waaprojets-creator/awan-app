@@ -34,6 +34,10 @@ jobs:
       - name: Tests unitaires (vitest)
         run: npm test
 
-      # J9 : AWAN ordinateur (Electron) affiche l'export web d'Expo. Il doit compiler à chaque push.
+      # J9 : AWAN ordinateur (Electron) affiche l'export web d'Expo, en un seul fichier JS
+      # (le découpage cassait les imports dynamiques en production). Il doit compiler à chaque push.
       - name: Export web (AWAN ordinateur)
-        run: npx expo export --platform web --output-dir dist-web
+        run: |
+          npm run desktop:web
+          n=$(ls desktop/web/_expo/static/js/web/*.js | wc -l)
+          test "$n" -eq 1 || { echo "Export web : $n fichiers JS, 1 attendu"; exit 1; }

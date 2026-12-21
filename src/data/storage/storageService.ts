@@ -1,4 +1,4 @@
-import { IS_NATIVE } from '@/platform/platform';
+import { IS_NATIVE, desktopBridge } from '@/platform/platform';
 import type { IStorage } from './IStorage';
 
 // Stub retained for API compat (LockScreen imports it); encryption handled by OS on expo-sqlite
@@ -23,6 +23,12 @@ async function createStorage(role: 'app' | 'user'): Promise<IStorage> {
     });
     await sqlite.open();
     return sqlite;
+  }
+  // Logiciel Windows : SQLite du processus principal Electron (J9 phase 1).
+  const desktop = desktopBridge();
+  if (desktop) {
+    const { DesktopStorage } = await import('./DesktopStorage');
+    return new DesktopStorage(desktop, role);
   }
   if (typeof indexedDB !== 'undefined') {
     const { IndexedDBStorage } = await import('./IndexedDBStorage');
@@ -55,7 +61,7 @@ async function migrateLegacyData(userStorage: IStorage): Promise<void> {
         if (value !== null) await userStorage.set(key, value);
       }
       await legacy.close();
-    } else if (typeof indexedDB !== 'undefined') {
+    } else if (!desktopBridge() && typeof indexedDB !== 'undefined') {
       const { IndexedDBStorage, deleteIndexedDB } = await import('./IndexedDBStorage');
       const legacy = new IndexedDBStorage('awan-kv');
       legacyKeys = await legacy.list('');

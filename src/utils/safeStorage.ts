@@ -1,15 +1,17 @@
 import { Platform } from 'react-native';
+import { IS_DESKTOP } from '@/platform/platform';
 
 // ─── Durable key-value sync facade ───────────────────────────────────────────
 // API synchrone (get/set/remove) requise par les lectures au boot (appStore:
 // theme/jit/banner lus à la création du store Zustand) et divers initialiseurs.
 //
 // • web  : localStorage (déjà durable).
+// • PC   : comme le natif, vers SQLite du logiciel Windows (une seule base, synchronisable).
 // • natif: memCache (lecture sync) + write-through vers IStorage (SQLite) →
 //          durable au redémarrage à froid. Hydraté une fois au boot via
 //          hydrateSafeStorage(). Avant, memCache était volatil (perte de données).
 
-const isWeb = Platform.OS === 'web';
+const isWeb = Platform.OS === 'web' && !IS_DESKTOP;
 const KV_PREFIX = 'awan.kv.';
 const memCache: Record<string, string> = {};
 
