@@ -11,6 +11,7 @@ import LockScreen from '@/screens/LockScreen';
 import MainLayout from '@/components/MainLayout';
 import { importFromJson } from '@/utils/importJson';
 import { getStorage } from '@/data/storage/storageService';
+import { IS_DESKTOP } from '@/platform/platform';
 import { hydrateSafeStorage } from '@/utils/safeStorage';
 import { PeriodizationService } from '@/services/periodizationService';
 import { NutritionProfileService } from '@/services/nutritionProfileService';
@@ -148,7 +149,8 @@ function Root() {
   }, []);
 
   useEffect(() => {
-    if (!isUnlocked) return;
+    // PC : pas de données de démo, il reçoit celles du téléphone par la synchro (J9).
+    if (!isUnlocked || IS_DESKTOP) return;
     autoLoadSeed();
   }, [isUnlocked]);
 

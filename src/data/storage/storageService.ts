@@ -8,7 +8,7 @@ const MIGRATION_FLAG = 'awan.migration.multidb';
 
 let _appInstance: IStorage | null = null;
 let _userInstance: IStorage | null = null;
-let _migrationPromise: Promise<void> | null = null;
+let _userPromise: Promise<IStorage> | null = null;
 
 function isNativePlatform(): boolean {
   return IS_NATIVE;
@@ -80,9 +80,17 @@ async function migrateLegacyData(userStorage: IStorage): Promise<void> {
 /** Storage utilisateur (données perso, chiffré sur natif). Alias par défaut. */
 export async function getUserStorage(): Promise<IStorage> {
   if (_userInstance) return _userInstance;
-  _userInstance = await createStorage('user');
-  if (!_migrationPromise) _migrationPromise = migrateLegacyData(_userInstance);
-  await _migrationPromise;
+  if (!_userPromise) {
+    _userPromise = (async () => {
+      const raw = await createStorage('user');
+      await migrateLegacyData(raw);
+      // Suivi des modifications pour la synchro téléphone ↔ PC (J9 phase 2).
+      const { TrackedStorage } = await import('./TrackedStorage');
+      const { uuid } = await import('@/utils/id');
+      return TrackedStorage.open(raw, uuid);
+    })();
+  }
+  _userInstance = await _userPromise;
   return _userInstance;
 }
 
@@ -106,5 +114,5 @@ export function _setStorageForTest(storage: IStorage): void {
 export function _resetStorage(): void {
   _userInstance = null;
   _appInstance = null;
-  _migrationPromise = null;
+  _userPromise = null;
 }
