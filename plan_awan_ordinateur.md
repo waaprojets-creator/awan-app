@@ -124,6 +124,7 @@ Limite : les pages « v52 » de docs.expo.dev affichaient la documentation du SD
 - Sécurité (tutoriel Electron) : isolation, bac à sable, pas de Node dans la page (vérifié : `typeof require` = undefined), politique de contenu sans réseau, navigation, fenêtres et webview bloquées, aucune autorisation accordée, une seule instance. Version installée : fuses verrouillées (vérifié avec `@electron/fuses read`), port de débogage refusé (vérifié : le logiciel se ferme).
 - Vérifié sur PC : déverrouillage, tableau de bord, données de démo écrites dans SQLite (2873 entrées), toujours présentes après redémarrage.
 - Installeur : `npm run make` dans `desktop/` → `desktop/out/make/squirrel.windows/x64/AWAN-Setup.exe` (157 Mo, non signé). Non installé ni testé à l'installation.
+- Fabrication : `npm run desktop:web` (racine), puis dans `desktop/` : `npm ci` et `npm run make`. Lancement sans installer : `npm start` dans `desktop/` (sous l'application Claude, retirer la variable héritée `ELECTRON_RUN_AS_NODE`).
 - Non vérifié : l'affichage de la version empaquetée (processus lancé, fenêtre non capturée), les autres écrans que le tableau de bord sur PC.
 
 ### Écarts relevés en phase 0 (non corrigés)
