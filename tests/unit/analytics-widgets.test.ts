@@ -6,6 +6,7 @@ import {
   computeFluxDensity,
 } from '../../src/services/analyticsService';
 import type { WorkoutSessionLatest } from '../../src/data/schemas/sport/routine';
+import { ds } from '../../src/utils/date';
 
 // ─── Fixtures ─────────────────────────────────────────────────────────────────
 
@@ -49,7 +50,9 @@ function makeSession(
 }
 
 const TODAY = new Date();
-const fmt = (d: Date) => d.toISOString().slice(0, 10);
+// Heure locale, comme le code testé : toISOString (UTC) donnait la veille entre
+// 00:00 et 01:00 à Zurich, et le test échouait à cette heure-là.
+const fmt = (d: Date) => ds(d);
 const daysAgo = (n: number) => { const d = new Date(TODAY); d.setDate(d.getDate() - n); return fmt(d); };
 
 // ─── computeACWR ──────────────────────────────────────────────────────────────

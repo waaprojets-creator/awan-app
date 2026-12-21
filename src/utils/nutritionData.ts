@@ -21,10 +21,11 @@ let customFoodsCache: FoodEntry[] = [];
 export async function loadFoodDatabase(): Promise<FoodEntry[]> {
   if (foodsCache) return foodsCache;
   try {
-    const res = await fetch('/data/foods.json');
-    if (!res.ok) return [];
-    const data = (await res.json()) as FoodEntry[];
-    foodsCache = data;
+    // Intégré au bundle (comme le seed) : un fetch relatif n'a pas d'origine
+    // sous React Native et le dossier public/ n'est pas embarqué dans l'APK.
+    // require paresseux : le JSON n'est évalué qu'au premier accès.
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    foodsCache = require('../../public/data/foods.json') as FoodEntry[];
     return foodsCache;
   } catch (e) {
     console.warn('[nutritionData] failed to load foods:', e);

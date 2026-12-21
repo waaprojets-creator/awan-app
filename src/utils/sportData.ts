@@ -33,7 +33,7 @@ export const MUSCLE_FR: Record<string, string> = {
   triceps: 'Triceps',
 };
 
-// Catalogue chargé depuis /public/data/exercises.json (fetch au démarrage)
+// Catalogue intégré au bundle depuis public/data/exercises.json (chargé au premier accès)
 let _exercises: ExerciseEntry[] = [];
 let _loaded = false;
 let _loadPromise: Promise<void> | null = null;
@@ -41,10 +41,11 @@ let _loadPromise: Promise<void> | null = null;
 export async function loadExerciseCatalog(): Promise<void> {
   if (_loaded) return;
   if (_loadPromise) return _loadPromise;
-  _loadPromise = fetch('/data/exercises.json')
-    .then(r => r.json())
-    .then((data: ExerciseEntry[]) => {
-      _exercises = data;
+  // require et non fetch : voir nutritionData.loadFoodDatabase.
+  _loadPromise = Promise.resolve()
+    .then(() => {
+      // eslint-disable-next-line @typescript-eslint/no-require-imports
+      _exercises = require('../../public/data/exercises.json') as ExerciseEntry[];
       _loaded = true;
     })
     .catch((e) => { console.warn('[sportData] failed to load exercises:', e); });
