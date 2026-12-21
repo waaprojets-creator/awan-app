@@ -12,7 +12,8 @@
     "ios": "expo run:ios",
     "prebuild": "expo prebuild",
     "test": "vitest run",
-    "lint": "tsc --noEmit"
+    "lint": "tsc --noEmit",
+    "desktop:web": "node desktop/build-web.cjs"
   },
   "dependencies": {
     "@expo/metro-runtime": "~4.0.1",

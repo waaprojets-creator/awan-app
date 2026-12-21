@@ -22,7 +22,7 @@ import { L } from '../constants/labels';
 import { SYMBOLS } from '../constants/symbols';
 import { FontMono } from '../constants/typography';
 import { Fs, Fw, Ls, Clr, Sp } from '../theme/tokens';
-import { IS_NATIVE } from '../platform/platform';
+import { IS_NATIVE, IS_DESKTOP } from '../platform/platform';
 
 const TextInput = RNTextInput as React.ComponentType<any>;
 
@@ -129,7 +129,7 @@ async function loadDiagnostics(): Promise<DiagEntry[]> {
       entries.push({ label: 'NOTIFICATIONS', value: 'INDISPONIBLE', ok: false });
     }
   } else {
-    entries.push({ label: 'STOCKAGE', value: typeof indexedDB !== 'undefined' ? 'INDEXEDDB' : 'MÉMOIRE' });
+    entries.push({ label: 'STOCKAGE', value: IS_DESKTOP ? 'SQLITE (ORDINATEUR)' : typeof indexedDB !== 'undefined' ? 'INDEXEDDB' : 'MÉMOIRE' });
   }
 
   return entries;

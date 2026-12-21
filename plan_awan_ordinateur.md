@@ -115,6 +115,18 @@ Limite : les pages « v52 » de docs.expo.dev affichaient la documentation du SD
 - `src/platform/platform.ts` : `IS_NATIVE` et liste fermée `DESKTOP_MODULE_POLICY` (9 modules Expo). Test `tests/unit/desktop-platform.test.ts` : tout module importé est listé, et tout fichier qui importe un module téléphone-seul teste la plateforme.
 - Gardes posées : notifications des tâches, des prières et du repos (sport) ; boussole Qibla (magnétomètre absent : angle fixe) ; bouton micro et réglage VOCAL masqués sur PC (le moteur vocal web enverrait la voix en ligne).
 
+**Correction (21.12.2026, phase 1)** : l'export web de la phase 0 compilait, mais en production il échouait au démarrage (« Requiring unknown module » sur les imports dynamiques : stockage, données de démo, Coach). La vérification de la phase 0 avait été faite en mode développement, qui masquait le problème. Corrigé en phase 1 : export en un seul fichier (`EXPO_NO_BUNDLE_SPLITTING`, script `desktop/build-web.cjs`), contrôlé par la CI.
+
+### Phase 1 — faite le 21.12.2026 (branche `feat/j9-electron`)
+- Projet séparé `desktop/` (son propre `package.json`, car le point d'entrée de la racine appartient à Expo) : Electron 45.8.2, Electron Forge 8.1.2.
+- Stockage : `node:sqlite` (Node 24.24 intégré à Electron 45, SQLite 3.54.1, vérifié), aucun module natif. Bases `awan-user.db` et `awan-app.db` dans `%APPDATA%\AWAN`. Côté AWAN : `DesktopStorage` (transactions réelles, plafond 10 Mo, finances exclues de la sauvegarde). `safeStorage` passe aussi par SQLite sur PC (une seule base, synchronisable en phase 2).
+- Pont `awanDesktop` : 8 opérations de stockage seulement, chaque appel contrôlé (`desktop/ipc.cjs`) et accepté uniquement depuis `app://awan`.
+- Sécurité (tutoriel Electron) : isolation, bac à sable, pas de Node dans la page (vérifié : `typeof require` = undefined), politique de contenu sans réseau, navigation, fenêtres et webview bloquées, aucune autorisation accordée, une seule instance. Version installée : fuses verrouillées (vérifié avec `@electron/fuses read`), port de débogage refusé (vérifié : le logiciel se ferme).
+- Vérifié sur PC : déverrouillage, tableau de bord, données de démo écrites dans SQLite (2873 entrées), toujours présentes après redémarrage.
+- Installeur : `npm run make` dans `desktop/` → `desktop/out/make/squirrel.windows/x64/AWAN-Setup.exe` (157 Mo, non signé). Non installé ni testé à l'installation.
+- Fabrication : `npm run desktop:web` (racine), puis dans `desktop/` : `npm ci` et `npm run make`. Lancement sans installer : `npm start` dans `desktop/` (sous l'application Claude, retirer la variable héritée `ELECTRON_RUN_AS_NODE`).
+- Non vérifié : l'affichage de la version empaquetée (processus lancé, fenêtre non capturée), les autres écrans que le tableau de bord sur PC.
+
 ### Écarts relevés en phase 0 (non corrigés)
 - **Polices** : `Cairo` et `JetBrains Mono` sont demandées mais aucun fichier de police n'est embarqué (ni `expo-font`, ni `assets/fonts`). Sur PC, rendu en police à empattements. Sur le téléphone, police système probable (déduction, non vérifié). Correction = embarquer les polices des deux côtés, donc recompilation du téléphone : décision de Walid.
 - **Avertissement « Unexpected text node »** (développement web seulement) : une chaîne vide rendue dans un conteneur. Aucun effet visible. Origine non localisée.
