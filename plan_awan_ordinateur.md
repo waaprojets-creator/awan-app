@@ -126,7 +126,7 @@ Limite : les pages « v52 » de docs.expo.dev affichaient la documentation du SD
 2. Signature de code payante (D13).
 3. Chaque recompilation de l'application téléphone : caméra et socket TCP, regroupées en une seule si possible.
 4. Repli en trafic en clair chiffré si la socket TCP échoue (phase 2).
-5. Embarquer les polices Cairo et JetBrains Mono (PC et téléphone, recompilation).
+5. Embarquer les polices Cairo et JetBrains Mono (PC et téléphone, recompilation). **Accord de Walid le 21.12.2026, à faire plus tard** : à regrouper avec la prochaine recompilation du téléphone.
 
 ## Critères de sortie
 
