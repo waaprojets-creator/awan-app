@@ -149,7 +149,7 @@ describe('AWAN ordinateur — sécurité Electron (desktop/security.cjs, main.cj
     }
     expect(forge).toContain('asar: true');
     const keep = new RegExp(forge.match(/const KEEP = \/(.+)\/;/)![1]!);
-    for (const f of ['/main.cjs', '/preload.cjs', '/web/index.html']) expect(keep.test(f), f).toBe(true);
+    for (const f of ['/main.cjs', '/preload.cjs', '/syncServer.cjs', '/web/index.html']) expect(keep.test(f), f).toBe(true);
     for (const f of ['/forge.config.js', '/build-web.cjs', '/node_modules/electron/index.js', '/out/x']) expect(keep.test(f), f).toBe(false);
   });
 });

@@ -8,7 +8,7 @@ const { FusesPlugin } = require('@electron-forge/plugin-fuses');
 const { FuseV1Options, FuseVersion } = require('@electron/fuses');
 
 /** Seuls ces fichiers partent dans le logiciel. */
-const KEEP = /^\/(package\.json|main\.cjs|preload\.cjs|kvStore\.cjs|ipc\.cjs|security\.cjs|web(\/.*)?)?$/;
+const KEEP = /^\/(package\.json|main\.cjs|preload\.cjs|kvStore\.cjs|ipc\.cjs|security\.cjs|syncServer\.cjs|web(\/.*)?)?$/;
 
 module.exports = {
   packagerConfig: {

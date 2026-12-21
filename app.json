@@ -25,6 +25,14 @@
       "expo-notifications",
       "expo-secure-store",
       [
+        "expo-camera",
+        {
+          "cameraPermission": "AWAN utilise la caméra uniquement pour lire le QR code d'appairage affiché par AWAN sur votre ordinateur.",
+          "microphonePermission": false,
+          "recordAudioAndroid": false
+        }
+      ],
+      [
         "expo-speech-recognition",
         {
           "microphonePermission": "AWAN utilise le micro pour les commandes vocales, uniquement quand vous touchez le bouton micro.",

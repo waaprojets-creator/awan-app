@@ -15,6 +15,9 @@ import BottomNav from './BottomNav';
 import DashboardScreen from '../screens/DashboardScreen';
 import SanteScreen     from '../screens/SanteScreen';
 import { VoiceButton } from './VoiceButton';
+import { IS_DESKTOP } from '../platform/platform';
+import { DesktopSync } from '../modules/sync/desktopSync';
+import { PhoneSync } from '../modules/sync/phoneSync';
 
 // Level 2+ — lazy-loaded on first navigation
 const PlanningScreen    = lazy(() => import('../screens/PlanningScreen'));
@@ -66,6 +69,18 @@ function SuspenseFallback() {
       <ActivityIndicator size="small" color={theme.selected} />
     </View>
   );
+}
+
+/** Synchro Wi-Fi PC ↔ téléphone (J9 phase 2) : serveur sur PC, appels automatiques sur téléphone. */
+function SyncBridge() {
+  useEffect(() => {
+    if (IS_DESKTOP) {
+      DesktopSync.init().catch((e) => console.warn('[Sync] init PC :', e));
+      return undefined;
+    }
+    return PhoneSync.startAuto();
+  }, []);
+  return null;
 }
 
 function DbFullBridge() {
@@ -148,6 +163,7 @@ export default function MainLayout() {
   return (
     <ToastProvider>
       <DbFullBridge />
+      <SyncBridge />
       <NavigationContainer
         ref={navigationRef}
         onStateChange={() => {

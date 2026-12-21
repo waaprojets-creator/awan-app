@@ -23,6 +23,7 @@ import { SYMBOLS } from '../constants/symbols';
 import { FontMono } from '../constants/typography';
 import { Fs, Fw, Ls, Clr, Sp } from '../theme/tokens';
 import { IS_NATIVE, IS_DESKTOP } from '../platform/platform';
+import { SyncSection } from './settings/SyncSection';
 
 const TextInput = RNTextInput as React.ComponentType<any>;
 
@@ -106,10 +107,13 @@ async function loadDiagnostics(): Promise<DiagEntry[]> {
 
   if (Platform.OS !== 'web') {
     try {
-      const [{ SqliteStorage }, storage] = await Promise.all([
+      const [{ SqliteStorage }, { TrackedStorage }, tracked] = await Promise.all([
         import('../data/storage/SqliteStorage'),
+        import('../data/storage/TrackedStorage'),
         getStorage(),
       ]);
+      // Le stockage utilisateur est enveloppé par le suivi de synchro (J9).
+      const storage = tracked instanceof TrackedStorage ? tracked.inner : tracked;
       if (storage instanceof SqliteStorage) {
         entries.push({ label: 'STOCKAGE', value: 'SQLITE (NATIF)' });
         const mode = await storage.getJournalMode();
@@ -367,6 +371,9 @@ export default function SettingsScreen() {
               </View>
             </View>
           </View>}
+
+          {/* SYNCHRO (J9) : PC ↔ téléphone par le Wi-Fi */}
+          <SyncSection />
 
           {/* CONNECTIVITÉ */}
           <View style={s.section}>
