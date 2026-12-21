@@ -23,6 +23,7 @@ import { SYMBOLS } from '../constants/symbols';
 import { FontMono } from '../constants/typography';
 import { Fs, Fw, Ls, Clr, Sp } from '../theme/tokens';
 import { IS_NATIVE, IS_DESKTOP } from '../platform/platform';
+import { SyncSection } from './settings/SyncSection';
 
 const TextInput = RNTextInput as React.ComponentType<any>;
 
@@ -370,6 +371,9 @@ export default function SettingsScreen() {
               </View>
             </View>
           </View>}
+
+          {/* SYNCHRO (J9) : PC ↔ téléphone par le Wi-Fi */}
+          <SyncSection />
 
           {/* CONNECTIVITÉ */}
           <View style={s.section}>

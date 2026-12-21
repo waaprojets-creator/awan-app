@@ -1,11 +1,12 @@
 'use strict';
 /**
  * Pont minimal entre la fenêtre et le processus principal (J9 phase 1).
- * Seul le stockage est exposé ; aucune API Node ni ipcRenderer brut.
+ * Exposé : stockage, synchro Wi-Fi (J9 phase 2). Aucune API Node ni ipcRenderer brut.
  */
 const { contextBridge, ipcRenderer } = require('electron');
 
 const call = (op, db, ...params) => ipcRenderer.invoke('awan:kv', op, db, ...params);
+const sync = (op, ...params) => ipcRenderer.invoke('awan:sync', op, ...params);
 
 contextBridge.exposeInMainWorld('awanDesktop', Object.freeze({
   version: 1,
@@ -18,5 +19,21 @@ contextBridge.exposeInMainWorld('awanDesktop', Object.freeze({
     apply: (db, ops) => call('apply', db, ops),
     clear: (db) => call('clear', db),
     size: (db) => call('size', db),
+  }),
+  sync: Object.freeze({
+    start: () => sync('start'),
+    stop: () => sync('stop'),
+    send: (id, bytes) => sync('send', id, bytes),
+    close: (id) => sync('close', id),
+    secretSave: (b64) => sync('secretSave', b64),
+    secretLoad: () => sync('secretLoad'),
+    secretClear: () => sync('secretClear'),
+    backup: (json) => sync('backup', json),
+    /** Événements réseau ; seul l'objet événement est transmis, jamais l'objet IPC. */
+    onEvent: (cb) => {
+      const handler = (_e, event) => cb(event);
+      ipcRenderer.on('awan:sync-event', handler);
+      return () => ipcRenderer.removeListener('awan:sync-event', handler);
+    },
   }),
 }));

@@ -70,13 +70,13 @@
 | D8 | Module téléphone appelé sur PC : plantage | Garde de plateforme centralisée. Test qui liste les imports natifs et exige un repli |
 | D9 | Electron mal configuré : code distant exécuté | Liste de contrôle sécurité Electron vérifiée par un test sur la configuration |
 | D10 | Dérive du design system (valeurs en dur dans le studio) | Le studio ne manipule que des jetons. Garde CI existante inchangée |
-| D11 | Deux bases (`app`, `user`) mal synchronisées | Synchro par rôle, même règle pour les deux, test dédié |
+| D11 | Deux bases (`app`, `user`) mal synchronisées | Tranché en phase 2 : base `user` seule synchronisée |
 | D12 | Migrations de schéma différentes entre PC et téléphone (versions décalées) | Version d'application échangée à l'appairage. Synchro refusée si les schémas diffèrent, avec un message clair |
 | D13 | Windows SmartScreen bloque l'installeur non signé | Prévenir Walid. Signature de code en option payante, décision à lui |
 | D14 | Synchro impossible application fermée (limites Android) | Annoncé : synchro à l'ouverture et pendant l'usage seulement |
 | D15 | Thème appliqué trop tard : des écrans gardent l'ancien style | Module d'amorçage importé en premier dans `index.js`. Test qui vérifie l'ordre d'import et qu'aucun `StyleSheet.create` ne s'exécute avant |
 | D16 | Module natif sans compatibilité nouvelle architecture (tcp-socket, caméra) | Prototype isolé et test sur émulateur avant de construire dessus. Repli documenté pour chacun |
-| D17 | Trop de messages sous une même clé (limite AES-GCM à nonce aléatoire) | Compteur et rotation de clé |
+| D17 | Trop de messages sous une même clé (limite AES-GCM à nonce aléatoire) | Tranché en phase 2 : clés neuves à chaque échange |
 | D18 | Version d'Electron sans mises à jour de sécurité | Electron tenu à jour, version vérifiée à chaque jalon (doc sécurité Electron) |
 
 ## Vérifications (21.12.2026)
@@ -126,6 +126,18 @@ Limite : les pages « v52 » de docs.expo.dev affichaient la documentation du SD
 - Installeur : `npm run make` dans `desktop/` → `desktop/out/make/squirrel.windows/x64/AWAN-Setup.exe` (157 Mo, non signé). Non installé ni testé à l'installation.
 - Fabrication : `npm run desktop:web` (racine), puis dans `desktop/` : `npm ci` et `npm run make`. Lancement sans installer : `npm start` dans `desktop/` (sous l'application Claude, retirer la variable héritée `ELECTRON_RUN_AS_NODE`).
 - Non vérifié : l'affichage de la version empaquetée (processus lancé, fenêtre non capturée), les autres écrans que le tableau de bord sur PC.
+
+### Phase 2 — en cours le 21.12.2026 (branche `feat/j9-synchro`)
+- **Suivi des écritures** : `TrackedStorage` enveloppe la base utilisateur ; chaque clé reçoit une date (horloge hybride, `~sync.m.<clé>`), les suppressions laissent une trace. Existant sans date = plus ancien que tout.
+- **Périmètre (D11 tranché)** : seule la base utilisateur est synchronisée ; la base `app` ne sert pas hors stockage. Jamais envoyés : `finance.`, `~sync.`, marqueurs de migration et de démo.
+- **Chiffrement (D17 tranché)** : clés neuves à chaque échange (HKDF depuis la clé du QR code et deux aléas), une par sens ; numéro de message lié au chiffrement (rejeu, réordre, renvoi refusés). La limite de messages par clé ne peut plus être atteinte.
+- **Premier appairage** : le PC sauvegarde ses données (`%APPDATA%\AWAN\sauvegardes`), puis adopte celles du téléphone. Ensuite, la modification la plus récente l'emporte, clé par clé.
+- **Versions (D12)** : les numéros de schéma doivent être identiques des deux côtés, sinon refus avec message.
+- **PC** : serveur sur le port 47321, adresses du réseau local seulement, une connexion à la fois, 60 s d'inactivité, 64 Mo maximum. Clé d'appairage dans le coffre Windows (`safeStorage`). Le PC ne charge plus les données de démo.
+- **Téléphone** : `react-native-tcp-socket` 6.4.3, appel du PC à l'ouverture puis toutes les minutes au premier plan ; appairage dans `expo-secure-store` ; lecture du QR code par `expo-camera` (micro non demandé).
+- **Vérifié** : 2185 tests (dont dialogue complet sur une vraie connexion réseau locale, coupée en morceaux) ; sur PC, QR code affiché, serveur à l'écoute, arrêt après « oublier ».
+- **Non vérifié** : le téléphone (recompilation nécessaire, accord de Walid), le pare-feu Windows (une fenêtre demandera l'autorisation au premier démarrage du serveur), la synchro réelle PC ↔ téléphone.
+- **Écart connu** : sur le téléphone, le chargement automatique des données de démo, s'il se déclenche, sera synchronisé vers le PC.
 
 ### Écarts relevés en phase 0 (non corrigés)
 - **Polices** : `Cairo` et `JetBrains Mono` sont demandées mais aucun fichier de police n'est embarqué (ni `expo-font`, ni `assets/fonts`). Sur PC, rendu en police à empattements. Sur le téléphone, police système probable (déduction, non vérifié). Correction = embarquer les polices des deux côtés, donc recompilation du téléphone : décision de Walid.

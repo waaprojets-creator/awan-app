@@ -21,11 +21,40 @@ export interface DesktopKvBridge {
 }
 export type DesktopDb = 'user' | 'app';
 
-/** Pont du logiciel Windows, ou null hors de celui-ci. */
-export function desktopBridge(): DesktopKvBridge | null {
+/** Événement réseau de la synchro relayé par le processus principal. */
+export interface DesktopSyncEvent { type: 'open' | 'data' | 'close'; id: number; data?: Uint8Array }
+
+/** Pont de la synchro Wi-Fi du logiciel Windows (J9 phase 2). */
+export interface DesktopSyncBridge {
+  start(): Promise<{ port: number; hosts: string[] }>;
+  stop(): Promise<void>;
+  send(id: number, bytes: Uint8Array): Promise<void>;
+  close(id: number): Promise<void>;
+  /** Clé d'appairage (base64url) dans le coffre Windows. */
+  secretSave(b64: string): Promise<void>;
+  secretLoad(): Promise<string | null>;
+  secretClear(): Promise<void>;
+  /** Écrit une sauvegarde JSON ; retourne son chemin. */
+  backup(json: string): Promise<string>;
+  onEvent(cb: (event: DesktopSyncEvent) => void): () => void;
+}
+
+interface DesktopApi { version: number; kv: DesktopKvBridge; sync: DesktopSyncBridge }
+
+function desktopApi(): DesktopApi | null {
   if (IS_NATIVE || typeof window === 'undefined') return null;
-  const b = (window as unknown as { awanDesktop?: { version: number; kv: DesktopKvBridge } }).awanDesktop;
-  return b && b.version === 1 ? b.kv : null;
+  const b = (window as unknown as { awanDesktop?: DesktopApi }).awanDesktop;
+  return b && b.version === 1 ? b : null;
+}
+
+/** Pont de stockage du logiciel Windows, ou null hors de celui-ci. */
+export function desktopBridge(): DesktopKvBridge | null {
+  return desktopApi()?.kv ?? null;
+}
+
+/** Pont de synchro du logiciel Windows, ou null hors de celui-ci. */
+export function desktopSyncBridge(): DesktopSyncBridge | null {
+  return desktopApi()?.sync ?? null;
 }
 
 /** Vrai dans le logiciel Windows (Electron), faux sur téléphone et en navigateur. */
@@ -49,6 +78,8 @@ export const DESKTOP_MODULE_POLICY = {
   'expo-file-system':        { mode: 'native-only', note: 'PC : téléchargement du fichier' },
   'expo-sharing':            { mode: 'native-only', note: 'PC : téléchargement du fichier' },
   'expo-speech-recognition': { mode: 'native-only', note: 'masqué sur PC : le moteur web envoie la voix à un service en ligne' },
+  'expo-secure-store':       { mode: 'native-only', note: 'PC : coffre Windows (DPAPI) via le processus principal' },
+  'expo-camera':             { mode: 'native-only', note: 'PC : affiche le QR code, ne le lit pas' },
 } as const satisfies Record<string, { mode: 'web' | 'native-only'; note: string }>;
 
 export type ExpoModuleName = keyof typeof DESKTOP_MODULE_POLICY;

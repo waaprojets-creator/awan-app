@@ -6,9 +6,10 @@
  */
 const path = require('node:path');
 const fs = require('node:fs/promises');
-const { app, BrowserWindow, Menu, ipcMain, protocol, session } = require('electron');
+const { app, BrowserWindow, Menu, ipcMain, protocol, safeStorage, session } = require('electron');
 const { KvStore } = require('./kvStore.cjs');
-const { validateKvCall } = require('./ipc.cjs');
+const { validateKvCall, validateSyncCall } = require('./ipc.cjs');
+const { SyncServer } = require('./syncServer.cjs');
 const { APP_SCHEME, APP_ORIGIN, WEB_PREFERENCES, CSP, ALLOWED_PERMISSIONS, isAppUrl } = require('./security.cjs');
 
 const WEB_ROOT = path.join(__dirname, 'web');
@@ -34,6 +35,8 @@ if (!app.requestSingleInstanceLock()) app.quit();
 let stores = null;
 /** @type {BrowserWindow | null} */
 let win = null;
+/** @type {SyncServer | null} */
+let syncServer = null;
 
 async function serve(request) {
   const { pathname } = new URL(request.url);
@@ -107,11 +110,43 @@ app.whenReady().then(() => {
     return stores[db][op](...params);
   });
 
+  // Synchro Wi-Fi (J9 phase 2) : serveur réseau, clé d'appairage dans le coffre Windows, sauvegarde.
+  syncServer = new SyncServer((event) => win?.webContents.send('awan:sync-event', event));
+  const secretFile = path.join(dir, 'sync-secret.bin');
+  const syncOps = {
+    start: () => syncServer.start(),
+    stop: () => syncServer.stop(),
+    send: (id, bytes) => syncServer.send(id, bytes),
+    close: (id) => syncServer.close(id),
+    secretSave: async (b64) => {
+      // Coffre Windows (DPAPI) : la clé n'est jamais écrite en clair.
+      if (!safeStorage.isEncryptionAvailable()) throw new Error('coffre Windows indisponible');
+      await fs.writeFile(secretFile, safeStorage.encryptString(b64));
+    },
+    secretLoad: async () => {
+      try { return safeStorage.decryptString(await fs.readFile(secretFile)); } catch { return null; }
+    },
+    secretClear: () => fs.rm(secretFile, { force: true }),
+    backup: async (json) => {
+      const backups = path.join(dir, 'sauvegardes');
+      await fs.mkdir(backups, { recursive: true });
+      const file = path.join(backups, `awan-avant-appairage-${new Date().toISOString().replace(/[:.]/g, '-')}.json`);
+      await fs.writeFile(file, json, 'utf-8');
+      return file;
+    },
+  };
+  ipcMain.handle('awan:sync', (event, ...args) => {
+    if (!event.senderFrame || !isAppUrl(event.senderFrame.url)) throw new Error('appel refusé : origine inconnue');
+    const { op, params } = validateSyncCall(args);
+    return syncOps[op](...params);
+  });
+
   createWindow();
 });
 
 app.on('window-all-closed', () => app.quit());
 app.on('will-quit', () => {
+  syncServer?.stop();
   stores?.user.close();
   stores?.app.close();
   stores = null;
